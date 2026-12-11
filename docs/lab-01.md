@@ -31,6 +31,7 @@
 ## Артефакти
 
 - [Репозиторій Mini Issue Tracker](https://github.com/NureHlobaMaksym/mini-issue-tracker)
+- [Версія специфікації — `lab01-spec`](https://github.com/NureHlobaMaksym/mini-issue-tracker/tree/lab01-spec)
 - [Вимоги та бізнес-правила](requirements.md)
 - [Архітектура й ADR](architecture.md)
 - [API-контракт](api-contract.md)
