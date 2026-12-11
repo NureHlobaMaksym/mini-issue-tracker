@@ -1,0 +1,12 @@
+{
+  "name": "mini-issue-tracker", "private": true, "version": "1.0.0",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "npm run dev --workspace frontend",
+    "build": "npm run build --workspaces",
+    "check": "npm run check --workspaces",
+    "lint": "eslint backend frontend --max-warnings 0",
+    "test": "npm test --workspace backend"
+  },
+  "devDependencies": {"@eslint/js": "^9.39.1", "eslint": "^9.39.1", "typescript-eslint": "^8.48.1", "eslint-plugin-vue": "^10.6.2", "vue-eslint-parser": "^10.2.0"}
+}
