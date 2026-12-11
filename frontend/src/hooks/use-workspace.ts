@@ -1,0 +1,283 @@
+import type { SelectOption } from "../interfaces/select-option.interface";
+import { ISSUE_PRIORITY } from "../constants/priority-options";
+import {
+  ref,
+  reactive,
+  computed,
+  onMounted,
+  onBeforeUnmount,
+  watch,
+} from "vue";
+import type { Project } from "../interfaces/project.interface";
+import { PRIORITY_OPTIONS } from "../constants/priority-options";
+import { FIELD_LIMITS } from "../constants/field-limits";
+import { UI_TIMING } from "../constants/ui-timing";
+import type { BoardMove } from "../interfaces/board-move.interface";
+import { useIssueList } from "./use-issue-list";
+import { useComments } from "./use-comments";
+import { issueService } from "../services/issue.service";
+import { formatService } from "../services/format.service";
+import type { Issue } from "../interfaces/issue.interface";
+export function useWorkspace(userId: number, project: Project) {
+  const list = useIssueList(project.id),
+    selected = ref<Issue | null>(null),
+    creating = ref(false),
+    editing = ref(false),
+    saving = ref(false),
+    opening = ref(false),
+    detailError = ref(""),
+    notice = ref(""),
+    confirmingDelete = ref(false);
+  const draft = reactive(issueService.draft()),
+    comments = useComments(selected, userId);
+  const movingId = ref(0);
+  let selectionVersion = 0,
+    noticeTimer: ReturnType<typeof setTimeout>;
+  const panelOpen = computed(
+    () =>
+      creating.value ||
+      selected.value !== null ||
+      opening.value ||
+      !!detailError.value,
+  );
+  const userOptions = computed<SelectOption[]>(() => [
+    { value: "", label: "Не призначено" },
+    ...list.users.value.map((u) => ({
+      value: String(u.id),
+      label: u.name,
+      avatarName: u.name,
+    })),
+  ]);
+  const assigneeName = computed(
+    () =>
+      list.users.value.find((user) => user.id === selected.value?.assignee_id)
+        ?.name ?? "",
+  );
+  const cancelForm = () => (creating.value ? close() : cancelEdit());
+  const selectedAssignee = computed({
+    get: () => (draft.assignee_id === null ? "" : String(draft.assignee_id)),
+    set: (value: string) => (draft.assignee_id = value ? Number(value) : null),
+  });
+  function close() {
+    if (saving.value) return;
+    selectionVersion++;
+    selected.value = null;
+    creating.value = false;
+    editing.value = false;
+    confirmingDelete.value = false;
+    opening.value = false;
+    detailError.value = "";
+  }
+  function create() {
+    close();
+    Object.assign(draft, issueService.draft());
+    creating.value = true;
+  }
+  async function open(issue: Issue) {
+    if (saving.value) return;
+    close();
+    const current = ++selectionVersion;
+    opening.value = true;
+    try {
+      const fresh = await issueService.get(issue.id);
+      if (current === selectionVersion) {
+        selected.value = fresh;
+        Object.assign(draft, issueService.draft(fresh));
+      }
+    } catch (e) {
+      if (current === selectionVersion)
+        detailError.value = (e as Error).message;
+    } finally {
+      if (current === selectionVersion) opening.value = false;
+    }
+  }
+  function edit() {
+    if (!selected.value) return;
+    Object.assign(draft, issueService.draft(selected.value));
+    editing.value = true;
+    detailError.value = "";
+  }
+  function cancelEdit() {
+    if (saving.value) return;
+    editing.value = false;
+    detailError.value = "";
+  }
+  function notify(message: string) {
+    notice.value = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(
+      () => (notice.value = ""),
+      UI_TIMING.noticeDurationMs,
+    );
+  }
+  async function save() {
+    if (saving.value) return;
+    detailError.value = issueService.validate(draft);
+    if (detailError.value) return;
+    saving.value = true;
+    try {
+      const wasCreating = creating.value;
+      const issue = creating.value
+        ? await issueService.create(project.id, draft)
+        : await issueService.patch(selected.value!.id, {
+            title: draft.title,
+            description: draft.description,
+          });
+      selected.value = wasCreating ? null : issue;
+      creating.value = false;
+      editing.value = false;
+      notify("Заявку збережено");
+      await list.refresh();
+    } catch (e) {
+      detailError.value = (e as Error).message;
+    } finally {
+      saving.value = false;
+    }
+  }
+  async function moveIssue(move: BoardMove) {
+    if (movingId.value) return;
+    const issue = list.columns
+      .flatMap((column) => column.items)
+      .find((issue) => issue.id === move.id);
+    if (!issue || issue.status === move.status) return;
+    if (
+      !issueService
+        .availableStatuses(issue)
+        .some((option) => option.value === move.status)
+    ) {
+      list.error.value = "Цей перехід статусу заборонений.";
+      return;
+    }
+    movingId.value = issue.id;
+    list.error.value = "";
+    try {
+      const updated = await issueService.status(issue.id, move.status);
+      if (selected.value?.id === updated.id) selected.value = updated;
+      await list.refresh();
+    } catch (e) {
+      list.error.value = (e as Error).message;
+      await list.refresh();
+    } finally {
+      movingId.value = 0;
+    }
+  }
+  async function patch(changes: Parameters<typeof issueService.patch>[1]) {
+    if (!selected.value || saving.value) return;
+    saving.value = true;
+    detailError.value = "";
+    try {
+      selected.value = await issueService.patch(selected.value.id, changes);
+      await list.refresh();
+    } catch (e) {
+      detailError.value = (e as Error).message;
+    } finally {
+      saving.value = false;
+    }
+  }
+  const detailAssignee = computed({
+    get: () =>
+      selected.value?.assignee_id ? String(selected.value.assignee_id) : "",
+    set: (value: string) =>
+      void patch({ assignee_id: value ? Number(value) : null }),
+  });
+  const detailPriority = computed({
+    get: () => selected.value?.priority ?? ISSUE_PRIORITY.MEDIUM,
+    set: (value: string) =>
+      void patch({ priority: value as Issue["priority"] }),
+  });
+  function confirmRemove() {
+    confirmingDelete.value = true;
+    detailError.value = "";
+  }
+  function cancelRemove() {
+    if (!saving.value) {
+      confirmingDelete.value = false;
+      detailError.value = "";
+    }
+  }
+  async function remove() {
+    if (!selected.value || saving.value) return;
+    saving.value = true;
+    try {
+      await issueService.remove(selected.value.id);
+      saving.value = false;
+      close();
+      await list.refresh();
+    } catch (e) {
+      detailError.value = (e as Error).message;
+    } finally {
+      saving.value = false;
+    }
+  }
+  function commentKeydown(event: KeyboardEvent) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      void comments.send();
+    }
+  }
+  watch(list.users, (users) => {
+    if (
+      selected.value?.assignee_id &&
+      !users.some((user) => user.id === selected.value?.assignee_id)
+    )
+      selected.value = { ...selected.value, assignee_id: null };
+  });
+  const keydown = (event: KeyboardEvent) => {
+    if (
+      event.key === "Escape" &&
+      !(event.target as HTMLElement)?.closest(".custom-select")
+    )
+      close();
+  };
+  watchPanel();
+  function watchPanel() {
+    onMounted(() => window.addEventListener("keydown", keydown));
+    onBeforeUnmount(() => {
+      window.removeEventListener("keydown", keydown);
+      clearTimeout(noticeTimer);
+    });
+  }
+  return {
+    ...list,
+    limits: FIELD_LIMITS,
+    priorityOptions: PRIORITY_OPTIONS,
+    detailAssignee,
+    detailPriority,
+    confirmingDelete,
+    confirmRemove,
+    cancelRemove,
+    remove,
+    commentKeydown,
+    text: comments.text,
+    sending: comments.sending,
+    send: comments.send,
+    commentLoadMore: comments.loadMore,
+    commentReload: comments.reload,
+    commentError: comments.error,
+    commentLoading: comments.loading,
+    comments: comments.comments,
+    assigneeName,
+    cancelForm,
+    selected,
+    creating,
+    editing,
+    saving,
+    opening,
+    detailError,
+    notice,
+    draft,
+    panelOpen,
+    userOptions,
+    selectedAssignee,
+    close,
+    create,
+    open,
+    edit,
+    cancelEdit,
+    save,
+    moveIssue,
+    movingId,
+    project,
+    format: formatService,
+  };
+}

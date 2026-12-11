@@ -1,0 +1,16 @@
+export const ERROR_CODES = {
+  VALIDATION_ERROR: "validation_error",
+  ISSUE_NOT_FOUND: "issue_not_found",
+  PROJECT_NOT_FOUND: "project_not_found",
+  STATE_CONFLICT: "state_conflict",
+  ACCESS_DENIED: "access_denied",
+  EMAIL_TAKEN: "email_taken",
+  INVALID_CREDENTIALS: "invalid_credentials",
+  WORKSPACE_MISSING: "workspace_missing",
+  INVALID_INVITATION: "invalid_invitation",
+  ORIGIN_REJECTED: "origin_rejected",
+  RATE_LIMITED: "rate_limited",
+  AUTHENTICATION_REQUIRED: "authentication_required",
+  NOT_FOUND: "not_found",
+  INTERNAL_ERROR: "internal_error",
+} as const;

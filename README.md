@@ -1,12 +1,32 @@
 # Mini Issue Tracker
 
-Лабораторна робота 01 з дисципліни «Штучний інтелект у програмній інженерії». Підсумкова версія специфікації без програмного коду застосунку.
+A project and issue tracker with account registration, invitations, member management, a drag-and-drop board, assignment and comments.
 
-- [Вимоги та бізнес-правила](docs/requirements.md) — єдине джерело контракту даних і поведінки.
-- [Архітектура та ADR](docs/architecture.md).
-- [API-контракт](docs/api-contract.md) — дев’ять маршрутів.
-- [Матриця простежуваності](docs/traceability.csv).
-- [Журнал AI](docs/ai-log.md).
-- [Стислий звіт](docs/lab-01.md) і [оформлений PDF](docs/lab-01.pdf).
+Built with NestJS, TypeORM, SQLite, Vue 3 and TypeScript. Requires Node.js 24+ and Docker Compose.
 
-Поточні критерії: 34; рядки матриці без заголовка: 34; покриття FR-01–FR-07: 7/7 = 100%. Два критерії FR-08 стосуються ЛР4 і до поточного покриття не входять. Тести описані як майбутні, застосунок не запускався.
+## Setup
+
+```sh
+npm ci
+npm run setup:env
+```
+
+Configuration is stored in `.env`; available settings are listed in `.env.example`. The setup command generates the private invitation encryption key. Keep `.env` out of Git.
+
+## Run
+
+```sh
+docker compose up -d --build
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The backend and database run in Docker; the client runs locally. Stop the backend with `docker compose down`. Data persists in the `tracker-data` volume.
+
+## Checks
+
+```sh
+npm run check
+npm run lint
+npm test
+npm run build
+```

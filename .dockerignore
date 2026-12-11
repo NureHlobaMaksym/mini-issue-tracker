@@ -1,0 +1,10 @@
+node_modules
+.git
+.idea
+**/dist
+**/*.db
+**/node_modules
+
+.env
+.env.*
+!.env.example
