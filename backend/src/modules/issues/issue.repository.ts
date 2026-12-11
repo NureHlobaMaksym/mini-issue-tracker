@@ -56,7 +56,7 @@ export class IssueRepository {
     }
     if (query.search?.trim()) {
       conditions.push(
-        "(instr(lower(title), lower(?)) > 0 OR instr(lower(description), lower(?)) > 0 OR CAST(id AS TEXT) = ?)",
+        "(instr(unicode_lower(title), unicode_lower(?)) > 0 OR instr(unicode_lower(description), unicode_lower(?)) > 0 OR CAST(id AS TEXT) = ?)",
       );
       values.push(
         query.search.trim(),

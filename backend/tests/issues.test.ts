@@ -321,6 +321,11 @@ test("Client pages: stable offsets, totals and literal search", async (t) => {
     23,
   );
   assert.equal((await app.inject("/issues/page?search=%25")).json().total, 0);
+  const unicodeSearch = new URLSearchParams({ search: "зАяВкА" });
+  assert.equal(
+    (await app.inject(`/issues/page?${unicodeSearch}`)).json().total,
+    23,
+  );
   for (const query of ["limit=0", "offset=-1", "limit=101", "limit=1&limit=2"])
     assert.equal((await app.inject(`/issues/page?${query}`)).statusCode, 422);
 });

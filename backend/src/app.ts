@@ -1,4 +1,6 @@
 import Fastify from "fastify";
+import { apiDocumentation } from "./api-documentation.js";
+import { UserService } from "./modules/users/user.service.js";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import { issueController } from "./modules/issues/issue.controller.js";
@@ -17,6 +19,7 @@ export async function createApp(dbPath: string) {
     db.close();
   });
   await app.register(swagger, {
+    transform: apiDocumentation,
     openapi: {
       info: {
         title: "Mini Issue Tracker",
@@ -51,38 +54,32 @@ export async function createApp(dbPath: string) {
   });
   app.setErrorHandler((error, _request, reply) => {
     if (error instanceof ApiError)
-      return reply
-        .status(error.statusCode)
-        .send({
-          error: {
-            code: error.code,
-            message: error.message,
-            ...(error.field ? { field: error.field } : {}),
-          },
-        });
-    const status = (error as { statusCode?: number }).statusCode;
-    if (status === 400 || status === 415 || status === 413)
-      return reply
-        .status(422)
-        .send({
-          error: {
-            code: "validation_error",
-            message: "Передайте коректний JSON-об’єкт.",
-            field: "body",
-          },
-        });
-    app.log.error(error);
-    return reply
-      .status(500)
-      .send({
+      return reply.status(error.statusCode).send({
         error: {
-          code: "internal_error",
-          message: "Внутрішня помилка сервера.",
+          code: error.code,
+          message: error.message,
+          ...(error.field ? { field: error.field } : {}),
         },
       });
+    const status = (error as { statusCode?: number }).statusCode;
+    if (status === 400 || status === 415 || status === 413)
+      return reply.status(422).send({
+        error: {
+          code: "validation_error",
+          message: "Передайте коректний JSON-об’єкт.",
+          field: "body",
+        },
+      });
+    app.log.error(error);
+    return reply.status(500).send({
+      error: {
+        code: "internal_error",
+        message: "Внутрішня помилка сервера.",
+      },
+    });
   });
   healthController(app);
-  userController(app, db);
+  userController(app, new UserService(db));
   const issues = new IssueService(db);
   issueController(app, issues);
   commentController(app, new CommentService(db, issues));

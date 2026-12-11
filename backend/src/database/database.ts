@@ -20,6 +20,9 @@ export function openDatabase(path: string) {
     );
     CREATE INDEX IF NOT EXISTS issues_order ON issues(created_at, id);
     CREATE INDEX IF NOT EXISTS comments_order ON comments(issue_id, created_at, id);`);
+  db.function("unicode_lower", { deterministic: true }, (value) =>
+    typeof value === "string" ? value.toLocaleLowerCase("uk") : value,
+  );
   return db;
 }
 

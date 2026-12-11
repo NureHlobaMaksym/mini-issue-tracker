@@ -1,9 +1,9 @@
 import type { FastifyInstance } from "fastify";
-import type { DatabaseSync } from "node:sqlite";
-export function userController(app: FastifyInstance, db: DatabaseSync) {
+import type { UserService } from "./user.service.js";
+export function userController(app: FastifyInstance, service: UserService) {
   app.get(
     "/users",
     { schema: { tags: ["Users"], summary: "Тестові користувачі" } },
-    async () => db.prepare("SELECT * FROM users ORDER BY id").all(),
+    async () => service.list(),
   );
 }
