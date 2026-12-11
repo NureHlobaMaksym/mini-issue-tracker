@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.idea/
+.env
+*.db
+*.db-shm
+*.db-wal
+coverage/
+.DS_Store
