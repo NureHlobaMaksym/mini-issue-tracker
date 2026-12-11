@@ -18,6 +18,7 @@
 - Критерії: AC-06-01–06. Сценарії T11–12.
 
 ## D · Фільтри
+- Для пошуку клієнта дозволений також backend/src/database/database.ts (лише Unicode-функція, без міграцій контракту).
 - Файли: backend/src/modules/issues/issue.{controller,service,repository}.ts, schemas/; backend/tests/issues.test.ts.
 - Читати: docs/requirements.md — US-02, DEC-04/06; docs/api-contract.md#маршрути.
 - Критерії: AC-02-01/02/04/06. Сценарії T04–06.
