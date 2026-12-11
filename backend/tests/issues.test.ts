@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/app.js";
 import { context } from "./context.js";
+import { DatabaseService } from "../src/database/database.service.js";
+import { IssueEntity } from "../src/modules/issues/issue.entity.js";
 test("minimal creation trims title and sets defaults", async (t) => {
   const { app } = await context(t);
   const r = await app.inject({
@@ -36,6 +38,14 @@ for (const [length, status] of [
       payload: { title: `  ${"😀".repeat(length!)}  ` },
     });
     assert.equal(r.statusCode, status);
+    const list = await app.inject("/issues");
+    assert.equal(list.statusCode, 200);
+    if (status === 201) {
+      assert.equal(r.json().title, "😀".repeat(length!));
+      assert.deepEqual(list.json(), [r.json()]);
+    } else {
+      assert.deepEqual(list.json(), []);
+    }
   });
 test("list and details, missing and invalid IDs", async (t) => {
   const { app, create } = await context(t);
@@ -50,20 +60,26 @@ test("list and details, missing and invalid IDs", async (t) => {
 test("separate filters, AND, empty and invalid query", async (t) => {
   const { app, create } = await context(t);
   const a = await create({ title: "Перша заявка", priority: "high" });
-  await create({ title: "Друга заявка", priority: "low" });
+  const b = await create({ title: "Друга заявка", priority: "low" });
   const c = await create({ title: "Третя заявка", priority: "high" });
   await app.inject({
     method: "PATCH",
     url: `/issues/${c.id}/status`,
     payload: { status: "CLOSED" },
   });
-  assert.equal((await app.inject("/issues?status=OPEN")).json().length, 2);
-  assert.equal((await app.inject("/issues?priority=high")).json().length, 2);
+  assert.deepEqual((await app.inject("/issues?status=OPEN")).json(), [a, b]);
+  assert.deepEqual((await app.inject("/issues?priority=high")).json(), [
+    a,
+    { ...c, status: "CLOSED" },
+  ]);
   assert.deepEqual(
     (await app.inject("/issues?status=OPEN&priority=high")).json(),
     [a],
   );
   assert.deepEqual((await app.inject("/issues?status=IN_PROGRESS")).json(), []);
+  const empty = await app.inject("/issues?status=CLOSED&priority=low");
+  assert.equal(empty.statusCode, 200);
+  assert.deepEqual(empty.json(), []);
   for (const query of [
     "priority=urgent",
     "status=",
@@ -178,8 +194,11 @@ test("complete status matrix and CLOSED editing", async (t) => {
         url: `/issues/${id}/status`,
         payload: { status: to },
       });
-      assert.equal(response.statusCode, 200);
-      assert.equal((await app.inject(`/issues/${id}`)).json().status, to);
+      const allowed = from !== "CLOSED" || to === "CLOSED";
+      assert.equal(response.statusCode, allowed ? 200 : 409);
+      const stored = (await app.inject(`/issues/${id}`)).json();
+      assert.equal(stored.status, allowed ? to : from);
+      if (!allowed) assert.deepEqual(stored, before);
       if (from === to) assert.deepEqual(response.json(), before);
       if (from === "CLOSED")
         for (const payload of [
@@ -321,4 +340,122 @@ test("Client pages: stable offsets, totals and literal search", async (t) => {
   );
   for (const query of ["limit=0", "offset=-1", "limit=101", "limit=1&limit=2"])
     assert.equal((await app.inject(`/issues/page?${query}`)).statusCode, 422);
+});
+
+test("creation validates description boundaries without storing rejected requests", async (t) => {
+  const { app } = await context(t);
+  const accepted = [];
+  for (const description of ["", "😀".repeat(2000)]) {
+    const response = await app.inject({
+      method: "POST",
+      url: "/issues",
+      payload: { title: "Опис заявки", description },
+    });
+    assert.equal(response.statusCode, 201);
+    assert.equal(response.json().description, description);
+    accepted.push(response.json());
+  }
+  for (const description of ["a".repeat(2001), "😀".repeat(2001), null]) {
+    const response = await app.inject({
+      method: "POST",
+      url: "/issues",
+      payload: { title: "Невалідний опис", description },
+    });
+    assert.equal(response.statusCode, 422);
+    assert.equal(response.json().error.field, "body.description");
+    const list = await app.inject("/issues");
+    assert.equal(list.statusCode, 200);
+    assert.deepEqual(list.json(), accepted);
+  }
+});
+test("equal issue timestamps preserve id order with separate and combined filters", async (t) => {
+  const { app, create } = await context(t);
+  const a = await create({ title: "Перша заявка", priority: "high" });
+  const b = await create({ title: "Друга заявка", priority: "low" });
+  const c = await create({ title: "Третя заявка", priority: "high" });
+  const timestamp = "2026-01-01T00:00:00.000Z";
+  await app.nest
+    .get(DatabaseService)
+    .run((manager) =>
+      manager
+        .getRepository(IssueEntity)
+        .update([c.id, b.id, a.id], { created_at: timestamp }),
+    );
+  const expected = [a, b, c].map((issue) => ({
+    ...issue,
+    created_at: timestamp,
+  }));
+  for (const [url, items] of [
+    ["/issues", expected],
+    ["/issues?status=OPEN", expected],
+    ["/issues?priority=high", [expected[0], expected[2]]],
+    ["/issues?status=OPEN&priority=high", [expected[0], expected[2]]],
+  ] as const) {
+    const response = await app.inject(url);
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(response.json(), items);
+  }
+});
+test("empty description clears only the description", async (t) => {
+  const { app, create } = await context(t);
+  const issue = await create({
+    title: "Початкова назва",
+    description: "Прибрати опис",
+    priority: "high",
+    assignee_id: 2,
+  });
+  const response = await app.inject({
+    method: "PATCH",
+    url: `/issues/${issue.id}`,
+    payload: { description: "" },
+  });
+  assert.equal(response.statusCode, 200);
+  const expected = { ...issue, description: "" };
+  assert.deepEqual(response.json(), expected);
+  assert.deepEqual((await app.inject(`/issues/${issue.id}`)).json(), expected);
+});
+test("invalid status bodies leave the entire issue unchanged", async (t) => {
+  const { app, create } = await context(t);
+  const issue = await create();
+  for (const payload of [
+    { status: "RESOLVED" },
+    { status: "open" },
+    { status: null },
+    {},
+    { status: "CLOSED", priority: "high" },
+    null,
+    [],
+  ]) {
+    const response = await app.inject({
+      method: "PATCH",
+      url: `/issues/${issue.id}/status`,
+      headers: { "content-type": "application/json" },
+      payload: JSON.stringify(payload),
+    });
+    assert.equal(response.statusCode, 422);
+    const stored = await app.inject(`/issues/${issue.id}`);
+    assert.equal(stored.statusCode, 200);
+    assert.deepEqual(stored.json(), issue);
+  }
+});
+test("invalid creation priority stores no issue across restart", async (t) => {
+  const { app, create, dbPath } = await context(t);
+  const existing = await create();
+  const rejected = await app.inject({
+    method: "POST",
+    url: "/issues",
+    payload: { title: "Не створювати", priority: "HIGH" },
+  });
+  assert.equal(rejected.statusCode, 422);
+  assert.equal(rejected.json().error.field, "body.priority");
+  assert.deepEqual((await app.inject("/issues")).json(), [existing]);
+  await app.close();
+  const restarted = await createApp(dbPath, { authenticate: false });
+  try {
+    const list = await restarted.inject("/issues");
+    assert.equal(list.statusCode, 200);
+    assert.deepEqual(list.json(), [existing]);
+  } finally {
+    await restarted.close();
+  }
 });

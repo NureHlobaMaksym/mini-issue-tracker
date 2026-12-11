@@ -6,7 +6,7 @@ import type { IssueDraft } from "../interfaces/issue-draft.interface";
 import type { Page } from "../interfaces/page.interface";
 import type { User } from "../interfaces/user.interface";
 import { PAGE_SIZE } from "../constants/page-size";
-import { STATUS_OPTIONS } from "../constants/status-options";
+import { ISSUE_STATUS, STATUS_OPTIONS } from "../constants/status-options";
 export const issueService = {
   list(
     projectId: number,
@@ -50,7 +50,10 @@ export const issueService = {
       method: "PATCH",
       body: JSON.stringify({ status }),
     }),
-  availableStatuses: (_issue: Issue) => STATUS_OPTIONS,
+  availableStatuses: (issue: Issue) =>
+    issue.status === ISSUE_STATUS.CLOSED
+      ? STATUS_OPTIONS.filter((option) => option.value === ISSUE_STATUS.CLOSED)
+      : STATUS_OPTIONS,
   patch: (id: number, changes: Partial<IssueDraft>) =>
     httpService.request<Issue>(`/issues/${id}`, {
       method: "PATCH",

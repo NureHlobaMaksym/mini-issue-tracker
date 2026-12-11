@@ -1,3 +1,4 @@
+import { ISSUE_STATUS } from "../constants/status-options";
 import type { SelectOption } from "../interfaces/select-option.interface";
 import { ISSUE_PRIORITY } from "../constants/priority-options";
 import {
@@ -30,7 +31,9 @@ export function useWorkspace(userId: number, project: Project) {
     confirmingDelete = ref(false);
   const draft = reactive(issueService.draft()),
     comments = useComments(selected, userId);
-  const movingId = ref(0);
+  const movingId = ref(0),
+    closingIssue = ref<Issue | null>(null),
+    closingError = ref("");
   let selectionVersion = 0,
     noticeTimer: ReturnType<typeof setTimeout>;
   const panelOpen = computed(
@@ -135,7 +138,7 @@ export function useWorkspace(userId: number, project: Project) {
     }
   }
   async function moveIssue(move: BoardMove) {
-    if (movingId.value) return;
+    if (movingId.value || closingIssue.value) return;
     const issue = list.columns
       .flatMap((column) => column.items)
       .find((issue) => issue.id === move.id);
@@ -148,15 +151,43 @@ export function useWorkspace(userId: number, project: Project) {
       list.error.value = "Цей перехід статусу заборонений.";
       return;
     }
-    movingId.value = issue.id;
+    if (move.status === ISSUE_STATUS.CLOSED) {
+      closingIssue.value = issue;
+      closingError.value = "";
+      return;
+    }
+    await persistMove(move);
+  }
+  function cancelClose() {
+    if (movingId.value) return;
+    closingIssue.value = null;
+    closingError.value = "";
+  }
+  async function confirmClose() {
+    if (!closingIssue.value || movingId.value) return;
+    if (
+      await persistMove({
+        id: closingIssue.value.id,
+        status: ISSUE_STATUS.CLOSED,
+      })
+    ) {
+      closingIssue.value = null;
+      closingError.value = "";
+    }
+  }
+  async function persistMove(move: BoardMove) {
+    movingId.value = move.id;
     list.error.value = "";
     try {
-      const updated = await issueService.status(issue.id, move.status);
+      const updated = await issueService.status(move.id, move.status);
       if (selected.value?.id === updated.id) selected.value = updated;
       await list.refresh();
+      return true;
     } catch (e) {
       list.error.value = (e as Error).message;
+      if (closingIssue.value) closingError.value = list.error.value;
       await list.refresh();
+      return false;
     } finally {
       movingId.value = 0;
     }
@@ -277,6 +308,10 @@ export function useWorkspace(userId: number, project: Project) {
     save,
     moveIssue,
     movingId,
+    closingIssue,
+    closingError,
+    cancelClose,
+    confirmClose,
     project,
     format: formatService,
   };

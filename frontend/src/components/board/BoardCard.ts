@@ -22,7 +22,9 @@ export default defineComponent({
         props.users.find((user) => user.id === props.issue.assignee_id)?.name ??
         "",
     );
-    const draggable = computed(() => !props.busy);
+    const draggable = computed(
+      () => props.issue.status !== ISSUE_STATUS.CLOSED && !props.busy,
+    );
     const dragStart = (event: DragEvent) => {
       if (!draggable.value) {
         event.preventDefault();
