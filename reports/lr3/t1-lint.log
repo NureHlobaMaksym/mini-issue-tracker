@@ -1,0 +1,18 @@
+R0 HEAD = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+T0 git tree = c21bdaec82e7c9613df204e48b2cae1f37e8863c
+lr3-ai.test.ts SHA-256 = c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285
+lr3-supplemental.test.ts SHA-256 = b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51
+cwd = .
+command = npm.cmd run lint
+tracker-test-* before = 0
+start_utc = 2026-12-14T17:41:20.934Z
+--- stdout + stderr ---
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+
+
+--- end ---
+exit = 0
+wall_ms = 3597.050
+tracker-test-* after = 0

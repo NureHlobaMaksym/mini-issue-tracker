@@ -1,0 +1,14 @@
+R0 HEAD = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+backend/tests/lr3-ai.test.ts SHA-256 = c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285
+cwd = .
+command = npm.cmd run lint
+start_utc = 2026-12-14T17:29:53.628Z
+--- stdout + stderr ---
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+
+
+--- end ---
+exit = 0
+wall_ms = 3865.301

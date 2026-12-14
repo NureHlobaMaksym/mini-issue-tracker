@@ -1,0 +1,55 @@
+R0 HEAD = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+backend/tests/lr3-ai.test.ts SHA-256 = c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285
+cwd = .
+command = npm.cmd test
+start_utc = 2026-12-14T17:29:43.024Z
+--- stdout + stderr ---
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:22100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (830.4657ms)
+✔ T12: missing issue, CLOSED allows comments (48.0158ms)
+(node:40920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (826.0524ms)
+✔ T02: Unicode title boundary 2 (46.6709ms)
+✔ T02: Unicode title boundary 3 (36.9382ms)
+✔ T02: Unicode title boundary 120 (29.8786ms)
+✔ T02: Unicode title boundary 121 (25.1317ms)
+✔ T03: list and details, missing and invalid IDs (33.4155ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (36.9578ms)
+✔ T07: partial update, strict null and atomic validation (31.0654ms)
+✔ T08: assign, reassign, preserve omission and unassign (35.3093ms)
+✔ T09–T10: complete status matrix and CLOSED editing (64.7328ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (40.5256ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (29.7594ms)
+✔ Client pages: stable offsets, totals and literal search (56.8172ms)
+(node:42396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (838.5259ms)
+✔ AI-02: two valid filters have an empty intersection (39.5293ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (37.713ms)
+✔ AI-04: invalid status bodies preserve the entire issue (28.3776ms)
+✔ AI-05: rejected HIGH creates no issue across restart (38.2263ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (32.1024ms)
+✔ AI-07: unknown assignee prevents a valid priority change (30.648ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (34.3739ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1931.8774
+
+--- end ---
+exit = 0
+wall_ms = 3410.397

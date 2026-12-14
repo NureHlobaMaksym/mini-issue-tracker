@@ -1,0 +1,32 @@
+R0 HEAD = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+T0 git tree = c21bdaec82e7c9613df204e48b2cae1f37e8863c
+lr3-ai.test.ts SHA-256 = c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285
+lr3-supplemental.test.ts SHA-256 = b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51
+cwd = backend
+command = ..\node_modules\.bin\tsx.cmd --test tests/lr3-supplemental.test.ts
+tracker-test-* before = 0
+start_utc = 2026-12-14T17:41:04.354Z
+--- stdout + stderr ---
+(node:29380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (990.8881ms)
+✔ S-02: missing issue and field-specific filter errors (33.657ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (37.159ms)
+✔ S-04: clearing description preserves every other field (27.8735ms)
+✔ S-05: each self-transition preserves the full stored issue (38.3529ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (33.6657ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (33.0895ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (51.8602ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1987.7032
+
+--- end ---
+exit = 0
+wall_ms = 2253.271
+tracker-test-* after = 0

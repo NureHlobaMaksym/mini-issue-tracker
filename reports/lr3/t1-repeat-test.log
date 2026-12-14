@@ -1,0 +1,69 @@
+R0 HEAD = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+T0 git tree = c21bdaec82e7c9613df204e48b2cae1f37e8863c
+lr3-ai.test.ts SHA-256 = c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285
+lr3-supplemental.test.ts SHA-256 = b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51
+cwd = .
+command = npm.cmd test
+tracker-test-* before = 0
+start_utc = 2026-12-14T17:41:09.928Z
+--- stdout + stderr ---
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:23048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (876.7146ms)
+✔ T12: missing issue, CLOSED allows comments (47.0666ms)
+(node:28428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (851.2625ms)
+✔ T02: Unicode title boundary 2 (39.7437ms)
+✔ T02: Unicode title boundary 3 (40.0169ms)
+✔ T02: Unicode title boundary 120 (28.5213ms)
+✔ T02: Unicode title boundary 121 (34.9214ms)
+✔ T03: list and details, missing and invalid IDs (36.1053ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (40.5119ms)
+✔ T07: partial update, strict null and atomic validation (36.1044ms)
+✔ T08: assign, reassign, preserve omission and unassign (37.0752ms)
+✔ T09–T10: complete status matrix and CLOSED editing (58.2158ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (40.4905ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (32.7144ms)
+✔ Client pages: stable offsets, totals and literal search (56.9333ms)
+(node:40956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (842.4103ms)
+✔ AI-02: two valid filters have an empty intersection (51.7664ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (42.7923ms)
+✔ AI-04: invalid status bodies preserve the entire issue (42.367ms)
+✔ AI-05: rejected HIGH creates no issue across restart (50.4783ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (38.5746ms)
+✔ AI-07: unknown assignee prevents a valid priority change (36.318ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (44.3228ms)
+(node:28256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (836.5307ms)
+✔ S-02: missing issue and field-specific filter errors (47.1972ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (46.1802ms)
+✔ S-04: clearing description preserves every other field (39.7845ms)
+✔ S-05: each self-transition preserves the full stored issue (46.1834ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (47.2038ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (35.4923ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (48.1005ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1967.5914
+
+--- end ---
+exit = 0
+wall_ms = 3251.679
+tracker-test-* after = 0

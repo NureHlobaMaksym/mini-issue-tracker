@@ -1,0 +1,1095 @@
+{
+  "commit": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+  "tool": "istanbul-lib-instrument@6.0.3 + istanbul-lib-coverage@3.2.2",
+  "source": "backend/src/**/*.ts",
+  "command": "npm.cmd test",
+  "workers": 4,
+  "inventory": 27,
+  "loaded": 23,
+  "total": {
+    "lines": {
+      "covered": 167,
+      "total": 198,
+      "pct": 84.34
+    },
+    "branches": {
+      "covered": 65,
+      "total": 94,
+      "pct": 69.15
+    }
+  },
+  "files": {
+    "backend/src/api-documentation.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 20,
+        "pct": 5
+      },
+      "branches": {
+        "covered": 0,
+        "total": 17,
+        "pct": 0
+      },
+      "lineHits": {
+        "9": 4,
+        "10": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "24": 0,
+        "25": 0,
+        "36": 0,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "43": 0,
+        "45": 0,
+        "46": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "56": 0,
+        "62": 0
+      },
+      "missingLines": [
+        10,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        36,
+        37,
+        38,
+        39,
+        43,
+        45,
+        46,
+        52,
+        53,
+        54,
+        56,
+        62
+      ],
+      "branchHits": [
+        {
+          "type": "if",
+          "line": 18,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "if",
+          "line": 24,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "if",
+          "line": 36,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 36,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "if",
+          "line": 38,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 38,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "if",
+          "line": 45,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "if",
+          "line": 53,
+          "hits": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "backend/src/app.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 29,
+        "total": 31,
+        "pct": 93.55
+      },
+      "branches": {
+        "covered": 19,
+        "total": 23,
+        "pct": 82.61
+      },
+      "lineHits": {
+        "16": 35,
+        "17": 35,
+        "18": 35,
+        "19": 35,
+        "21": 35,
+        "32": 35,
+        "33": 35,
+        "34": 314,
+        "35": 314,
+        "37": 314,
+        "46": 314,
+        "47": 314,
+        "48": 44,
+        "49": 3,
+        "50": 41,
+        "51": 5,
+        "52": 36,
+        "55": 35,
+        "56": 86,
+        "57": 85,
+        "64": 1,
+        "65": 1,
+        "66": 1,
+        "73": 0,
+        "74": 0,
+        "81": 35,
+        "82": 35,
+        "83": 35,
+        "84": 35,
+        "85": 35,
+        "86": 35
+      },
+      "missingLines": [
+        73,
+        74
+      ],
+      "branchHits": [
+        {
+          "type": "if",
+          "line": 35,
+          "hits": [
+            0,
+            314
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 37,
+          "hits": [
+            179,
+            135
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 39,
+          "hits": [
+            33,
+            102
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 41,
+          "hits": [
+            8,
+            94
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 43,
+          "hits": [
+            1,
+            93
+          ]
+        },
+        {
+          "type": "if",
+          "line": 48,
+          "hits": [
+            3,
+            41
+          ]
+        },
+        {
+          "type": "if",
+          "line": 50,
+          "hits": [
+            5,
+            36
+          ]
+        },
+        {
+          "type": "if",
+          "line": 56,
+          "hits": [
+            85,
+            1
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 61,
+          "hits": [
+            64,
+            21
+          ]
+        },
+        {
+          "type": "if",
+          "line": 65,
+          "hits": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 65,
+          "hits": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "backend/src/database/database.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 13,
+        "total": 13,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 1,
+        "total": 2,
+        "pct": 50
+      },
+      "lineHits": {
+        "6": 35,
+        "7": 35,
+        "8": 35,
+        "23": 35,
+        "24": 141,
+        "26": 35,
+        "30": 175,
+        "31": 175,
+        "32": 175,
+        "33": 156,
+        "34": 156,
+        "36": 19,
+        "37": 19
+      },
+      "missingLines": [],
+      "branchHits": [
+        {
+          "type": "cond-expr",
+          "line": 24,
+          "hits": [
+            141,
+            0
+          ]
+        }
+      ]
+    },
+    "backend/src/modules/comments/comment.controller.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "10": 35,
+        "14": 17,
+        "15": 17,
+        "16": 11,
+        "19": 35,
+        "22": 12,
+        "24": 35,
+        "28": 1,
+        "29": 1,
+        "30": 1
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/comments/comment.repository.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "lineHits": {
+        "8": 9,
+        "13": 9,
+        "18": 11,
+        "23": 11,
+        "31": 11
+      },
+      "missingLines": [],
+      "branchHits": [
+        {
+          "type": "default-arg",
+          "line": 17,
+          "hits": [
+            10
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 25,
+          "hits": [
+            1,
+            10
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 29,
+          "hits": [
+            1,
+            10
+          ]
+        }
+      ]
+    },
+    "backend/src/modules/comments/comment.service.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 7,
+        "total": 7,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "12": 35,
+        "15": 11,
+        "16": 11,
+        "17": 9,
+        "21": 13,
+        "22": 13,
+        "23": 11
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/comments/interfaces/comment.interface.ts": {
+      "loaded": false,
+      "lines": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {},
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/comments/schemas/create-comment.schema.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 3,
+        "total": 3,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "3": 4,
+        "8": 17,
+        "11": 17
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/health/health.controller.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 2,
+        "pct": 50
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "3": 35,
+        "6": 0
+      },
+      "missingLines": [
+        6
+      ],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/constants/issue-priorities.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "1": 4
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/constants/issue-statuses.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "1": 4
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/constants/status-transitions.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "5": 4
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/interfaces/issue.interface.ts": {
+      "loaded": false,
+      "lines": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {},
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/issue.controller.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 18,
+        "total": 19,
+        "pct": 94.74
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "11": 245,
+        "15": 35,
+        "16": 84,
+        "20": 35,
+        "24": 27,
+        "26": 35,
+        "30": 7,
+        "32": 35,
+        "33": 0,
+        "35": 35,
+        "38": 78,
+        "40": 35,
+        "44": 46,
+        "45": 46,
+        "46": 26,
+        "49": 35,
+        "53": 32,
+        "54": 32,
+        "55": 28
+      },
+      "missingLines": [
+        33
+      ],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/issue.repository.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 27,
+        "total": 28,
+        "pct": 96.43
+      },
+      "branches": {
+        "covered": 13,
+        "total": 14,
+        "pct": 92.86
+      },
+      "lineHits": {
+        "11": 256,
+        "16": 72,
+        "26": 72,
+        "30": 14,
+        "32": 56,
+        "33": 14,
+        "35": 14,
+        "37": 14,
+        "38": 14,
+        "41": 19,
+        "44": 19,
+        "47": 25,
+        "48": 25,
+        "49": 25,
+        "50": 7,
+        "51": 7,
+        "53": 25,
+        "54": 6,
+        "55": 6,
+        "57": 25,
+        "58": 2,
+        "61": 2,
+        "67": 25,
+        "68": 25,
+        "73": 25,
+        "74": 25,
+        "82": 25,
+        "85": 0
+      },
+      "missingLines": [
+        85
+      ],
+      "branchHits": [
+        {
+          "type": "if",
+          "line": 49,
+          "hits": [
+            7,
+            18
+          ]
+        },
+        {
+          "type": "if",
+          "line": 53,
+          "hits": [
+            6,
+            19
+          ]
+        },
+        {
+          "type": "if",
+          "line": 57,
+          "hits": [
+            2,
+            23
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 67,
+          "hits": [
+            12,
+            13
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 73,
+          "hits": [
+            4,
+            21
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 80,
+          "hits": [
+            4,
+            21
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 80,
+          "hits": [
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    "backend/src/modules/issues/issue.service.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 16,
+        "total": 17,
+        "pct": 94.12
+      },
+      "branches": {
+        "covered": 8,
+        "total": 8,
+        "pct": 100
+      },
+      "lineHits": {
+        "13": 35,
+        "16": 151,
+        "17": 151,
+        "18": 6,
+        "19": 145,
+        "22": 72,
+        "25": 25,
+        "28": 0,
+        "31": 26,
+        "32": 26,
+        "33": 12,
+        "38": 14,
+        "42": 28,
+        "43": 28,
+        "44": 28,
+        "45": 3,
+        "50": 25
+      },
+      "missingLines": [
+        28
+      ],
+      "branchHits": [
+        {
+          "type": "if",
+          "line": 17,
+          "hits": [
+            6,
+            145
+          ]
+        },
+        {
+          "type": "if",
+          "line": 32,
+          "hits": [
+            12,
+            14
+          ]
+        },
+        {
+          "type": "if",
+          "line": 44,
+          "hits": [
+            3,
+            25
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 50,
+          "hits": [
+            6,
+            19
+          ]
+        }
+      ]
+    },
+    "backend/src/modules/issues/schemas/create-issue.schema.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "3": 4
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/schemas/issue-fields.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 8,
+        "total": 8,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 4,
+        "total": 4,
+        "pct": 100
+      },
+      "lineHits": {
+        "3": 4,
+        "5": 90,
+        "7": 90,
+        "10": 4,
+        "12": 11,
+        "13": 4,
+        "14": 4,
+        "17": 32
+      },
+      "missingLines": [],
+      "branchHits": [
+        {
+          "type": "binary-expr",
+          "line": 7,
+          "hits": [
+            90,
+            88
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 17,
+          "hits": [
+            32,
+            13
+          ]
+        }
+      ]
+    },
+    "backend/src/modules/issues/schemas/issue-query.schema.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 6,
+        "total": 6,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 3,
+        "total": 3,
+        "pct": 100
+      },
+      "lineHits": {
+        "4": 4,
+        "5": 8,
+        "9": 8,
+        "10": 4,
+        "14": 4,
+        "18": 4
+      },
+      "missingLines": [],
+      "branchHits": [
+        {
+          "type": "binary-expr",
+          "line": 9,
+          "hits": [
+            8,
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    "backend/src/modules/issues/schemas/update-issue.schema.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 2,
+        "total": 2,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "8": 4,
+        "16": 38
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/issues/schemas/update-status.schema.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "3": 4
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/users/user.controller.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 2,
+        "total": 2,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "4": 35,
+        "7": 2
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/modules/users/user.service.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "5": 2
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/server.ts": {
+      "loaded": false,
+      "lines": {
+        "covered": 0,
+        "total": 6,
+        "pct": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 6,
+        "pct": 0
+      },
+      "lineHits": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "7": 0,
+        "11": 0
+      },
+      "missingLines": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        11
+      ],
+      "branchHits": [
+        {
+          "type": "binary-expr",
+          "line": 2,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 8,
+          "hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 9,
+          "hits": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "backend/src/shared/errors/api-error.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 3,
+        "total": 3,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {
+        "8": 85,
+        "11": 4,
+        "12": 64
+      },
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/shared/interfaces/page.interface.ts": {
+      "loaded": false,
+      "lines": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "pct": null
+      },
+      "lineHits": {},
+      "missingLines": [],
+      "branchHits": []
+    },
+    "backend/src/shared/validation/parse.ts": {
+      "loaded": true,
+      "lines": {
+        "covered": 10,
+        "total": 10,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 12,
+        "total": 12,
+        "pct": 100
+      },
+      "lineHits": {
+        "8": 214,
+        "9": 214,
+        "10": 51,
+        "12": 51,
+        "13": 51,
+        "15": 163,
+        "18": 186,
+        "19": 186,
+        "20": 5,
+        "21": 181
+      },
+      "missingLines": [],
+      "branchHits": [
+        {
+          "type": "default-arg",
+          "line": 6,
+          "hits": [
+            179
+          ]
+        },
+        {
+          "type": "if",
+          "line": 9,
+          "hits": [
+            51,
+            163
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 12,
+          "hits": [
+            11,
+            40
+          ]
+        },
+        {
+          "type": "cond-expr",
+          "line": 13,
+          "hits": [
+            46,
+            5
+          ]
+        },
+        {
+          "type": "if",
+          "line": 19,
+          "hits": [
+            5,
+            181
+          ]
+        },
+        {
+          "type": "binary-expr",
+          "line": 19,
+          "hits": [
+            186,
+            183,
+            182
+          ]
+        }
+      ]
+    }
+  }
+}
