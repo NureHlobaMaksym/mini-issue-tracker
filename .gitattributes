@@ -1,0 +1,5 @@
+# Keep evidence byte-for-byte, including mixed line endings in raw logs.
+reports/lr3/** -text
+scripts/lr3/*.cjs text eol=lf
+scripts/lr3/tools-lock.json text eol=lf
+docs/lab-03.pdf binary

@@ -1,0 +1,49 @@
+worktree = ../lab03-m1
+branch = lab03-m1
+HEAD = f454d6af025aafd8ec1be0c0c1dcff5af4975b63
+package-lock.json SHA-256 = 10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac
+Initial status: clean
+$ npm.cmd run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+
+npm.cmd run check exit=0 wall_seconds=7.1992
+$ npm.cmd run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+
+> backend@1.0.0 build
+> tsc
+
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1611 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:  0.32 kB
+dist/assets/index-Bv-A4-QZ.css   18.48 kB │ gzip:  5.00 kB
+dist/assets/index-CsiGkXP0.js   116.48 kB │ gzip: 43.21 kB
+✓ built in 2.17s
+npm.cmd run build exit=0 wall_seconds=7.9202
+$ npm.cmd run lint
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+
+npm.cmd run lint exit=0 wall_seconds=2.9586
+Final status: clean

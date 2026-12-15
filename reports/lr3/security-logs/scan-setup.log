@@ -1,0 +1,71 @@
+UTC 2026-12-15T00:10:16.605Z
+node v24.12.0
+original security-r0.json SHA-256 2c80fe0f0772fc2bf48fcf75ca5512a71a23ff0a4f52cf6e42206494cae70830
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["git","diff","--exit-code","6f6007a460f350b74d2c0c37f854fd462266d36a","--","scripts/lr3/security.cjs"]
+stdout
+stderr
+exit 0
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["git","diff","--exit-code","6f6007a460f350b74d2c0c37f854fd462266d36a","--","scripts/lr3/tools-lock.json"]
+stdout
+stderr
+exit 0
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["git","rev-parse","b72512dc4ce1beafacfa08e7c57a44940c396a8f^{commit}"]
+stdout
+b72512dc4ce1beafacfa08e7c57a44940c396a8f
+stderr
+exit 0
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["git","rev-parse","bd4c77cf0c49df489782819b48cd8d5a549cad93^{commit}"]
+stdout
+bd4c77cf0c49df489782819b48cd8d5a549cad93
+stderr
+exit 0
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["git","rev-parse","2bc711dd2d3a1106815dbe5d661101f69d97dbe9^{commit}"]
+stdout
+2bc711dd2d3a1106815dbe5d661101f69d97dbe9
+stderr
+exit 0
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["C:\\WINDOWS\\system32\\cmd.exe","/d","/s","/c","npm.cmd --version"]
+stdout
+11.6.2
+stderr
+exit 0
+cwd C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+argv ["git","clone","--no-tags","--no-hardlinks","--no-checkout",".","C:\\Users\\Anna\\AppData\\Local\\Temp\\lr3-sec-CmiMx4\\snapshot"]
+stdout
+stderr
+Cloning into 'C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot'...
+done.
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","-c","core.autocrlf=false","switch","--detach","b72512dc4ce1beafacfa08e7c57a44940c396a8f"]
+stdout
+stderr
+HEAD is now at b72512d feat(client): add Orbit Vue workspace and reviewed API refinements
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["C:\\WINDOWS\\system32\\cmd.exe","/d","/s","/c","npm.cmd ci --no-audit --no-fund"]
+stdout
+
+added 250 packages in 8s
+stderr
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\isolated
+argv ["C:\\WINDOWS\\system32\\cmd.exe","/d","/s","/c","npm.cmd ci --ignore-scripts --no-audit --no-fund"]
+stdout
+
+added 47 packages in 2s
+stderr
+exit 0
+verified package versions and integrity 47
+config SHA-256 0a2ea95c0bbc7a7f071be8cd21044980c5e71fbc668a60407c87d18a101477f3
+recommended ["security/detect-buffer-noassert","security/detect-child-process","security/detect-disable-mustache-escape","security/detect-eval-with-expression","security/detect-new-buffer","security/detect-no-csrf-before-method-override","security/detect-non-literal-fs-filename","security/detect-non-literal-regexp","security/detect-non-literal-require","security/detect-object-injection","security/detect-possible-timing-attacks","security/detect-pseudoRandomBytes","security/detect-unsafe-regex","security/detect-bidi-characters","security/detect-invisible-characters"]
+additional no-restricted-syntax
+{"node":"v24.12.0","npm":"11.6.2","eslint":"9.39.5","typescriptEslint":"8.75.0","parser":"8.75.0","security":"4.2.1"}

@@ -1,0 +1,11 @@
+diff --git a/backend/src/modules/issues/constants/status-transitions.ts b/backend/src/modules/issues/constants/status-transitions.ts
+index 7bb0cb65b42e00ff22ebaa1d4c69fde0abcf877a..8936ef9bb292c8610053b109099ceb53bd458281 100644
+--- a/backend/src/modules/issues/constants/status-transitions.ts
++++ b/backend/src/modules/issues/constants/status-transitions.ts
+@@ -5,5 +5,5 @@ export const STATUS_TRANSITIONS: Record<
+ > = {
+   OPEN: ["OPEN", "IN_PROGRESS", "CLOSED"],
+   IN_PROGRESS: ["IN_PROGRESS", "CLOSED"],
+-  CLOSED: ["CLOSED", "OPEN"],
++  CLOSED: ["CLOSED"],
+ };

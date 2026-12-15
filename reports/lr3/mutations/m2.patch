@@ -1,0 +1,46 @@
+diff --git a/backend/src/modules/issues/issue.controller.ts b/backend/src/modules/issues/issue.controller.ts
+index 7fa3bfceff76e232045415737f22afbb2c44d842..d97242d22c0d2555a7963290087cbe8d8a934cbf 100644
+--- a/backend/src/modules/issues/issue.controller.ts
++++ b/backend/src/modules/issues/issue.controller.ts
+@@ -3,11 +3,17 @@ import type { IssueService } from "./issue.service.js";
+ import { parse, parseId } from "../../shared/validation/parse.js";
+ import { createIssueSchema } from "./schemas/create-issue.schema.js";
+ import { updateIssueSchema } from "./schemas/update-issue.schema.js";
++import { z } from "zod";
++import { priorityField } from "./schemas/issue-fields.js";
+ import { updateStatusSchema } from "./schemas/update-status.schema.js";
+ import {
+   issuePageQuerySchema,
+   issueQuerySchema,
+ } from "./schemas/issue-query.schema.js";
++const priorityPair = z.strictObject({
++  priority: priorityField,
++  assignee_id: z.number().int().positive(),
++});
+ const metadata = (summary: string) => ({
+   schema: { tags: ["Issues"], summary },
+ });
+@@ -42,6 +48,8 @@ export function issueController(app: FastifyInstance, service: IssueService) {
+     metadata("Редагування та призначення виконавця"),
+     async (request) => {
+       const id = parseId(request.params.id);
++      const pair = priorityPair.safeParse(request.body);
++      if (pair.success) service.updatePriorityFirst(id, pair.data.priority);
+       const data = parse(updateIssueSchema, request.body);
+       return service.update(id, data);
+     },
+diff --git a/backend/src/modules/issues/issue.service.ts b/backend/src/modules/issues/issue.service.ts
+index 9432f0c77296ca4fc32a5b288bf95adc87065835..50b524eca2dd7c5802defd42ce2dcc556f75d4be 100644
+--- a/backend/src/modules/issues/issue.service.ts
++++ b/backend/src/modules/issues/issue.service.ts
+@@ -27,6 +27,10 @@ export class IssueService {
+   statistics() {
+     return this.repository.statistics();
+   }
++  updatePriorityFirst(id: number, priority: Issue["priority"]) {
++    if (this.repository.find(id)?.status === "OPEN")
++      this.update(id, { priority });
++  }
+   update(id: number, data: UpdateIssue) {
+     return transaction(this.db, () => {
+       if (this.get(id).status === "CLOSED")

@@ -1,0 +1,69 @@
+node --import tsx scripts/lr3/nfr03.cjs
+NFR-03 UTC 2026-12-15T00:40:00.107Z Node v24.12.0 SQLite 3.50.4
+HEAD 6f6007a460f350b74d2c0c37f854fd462266d36a T1 6f6007a460f350b74d2c0c37f854fd462266d36a test hashes (LF) {"backend/tests/comments.test.ts":"11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a","backend/tests/context.ts":"33d427c28339d4db4a41d60129e0c769dcf989d0e41a62a8ff144088557ef5d3","backend/tests/issues.test.ts":"e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e","backend/tests/lr3-ai.test.ts":"c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285","backend/tests/lr3-supplemental.test.ts":"b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"}
+(node:39212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+before {"sha256":"1d11fe0a5fe75793ebfd74d563b18cbd5996cc8df1fd18e514f689db6ae4353b","schemaSha256":"981aadceffb202d7d31ebe90b57ce71a2864ca23fd61e98b2272ae959e03e563","data":{"comments":[{"id":1,"issue_id":1,"author_id":1,"text":"NFR-03 sentinel","created_at":"2026-12-15T00:40:01.163Z"}],"issues":[{"id":1,"title":"NFR-03 control","description":"Synthetic record","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-15T00:40:01.154Z"}],"sqlite_sequence":[{"name":"issues","seq":1},{"name":"comments","seq":1}],"users":[{"id":1,"name":"Agent A"},{"id":2,"name":"Agent B"}]}}
+cwd . | DATABASE_PATH=<private>/control/synthetic.db | TEMP=TMP=<private>/isolated
+cmd /d /s /c npm.cmd test
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:45564) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (651.1377ms)
+✔ T12: missing issue, CLOSED allows comments (37.15ms)
+(node:11092) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (634.0111ms)
+✔ T02: Unicode title boundary 2 (30.7111ms)
+✔ T02: Unicode title boundary 3 (36.4256ms)
+✔ T02: Unicode title boundary 120 (34.9219ms)
+✔ T02: Unicode title boundary 121 (25.846ms)
+✔ T03: list and details, missing and invalid IDs (32.0213ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (34.5308ms)
+✔ T07: partial update, strict null and atomic validation (30.6301ms)
+✔ T08: assign, reassign, preserve omission and unassign (37.9669ms)
+✔ T09–T10: complete status matrix and CLOSED editing (57.9029ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (31.5545ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (24.2485ms)
+✔ Client pages: stable offsets, totals and literal search (45.5582ms)
+(node:36680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (655.884ms)
+✔ AI-02: two valid filters have an empty intersection (45.4776ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (44.9809ms)
+✔ AI-04: invalid status bodies preserve the entire issue (30.1936ms)
+✔ AI-05: rejected HIGH creates no issue across restart (39.4012ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (26.7461ms)
+✔ AI-07: unknown assignee prevents a valid priority change (31.4362ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (41.0148ms)
+(node:3324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (668.2413ms)
+✔ S-02: missing issue and field-specific filter errors (40.9553ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (36.7092ms)
+✔ S-04: clearing description preserves every other field (29.7482ms)
+✔ S-05: each self-transition preserves the full stored issue (36.6184ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (37.5991ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (34.423ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (36.4006ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1683.7794
+npm test exit 0 
+after {"sha256":"1d11fe0a5fe75793ebfd74d563b18cbd5996cc8df1fd18e514f689db6ae4353b","schemaSha256":"981aadceffb202d7d31ebe90b57ce71a2864ca23fd61e98b2272ae959e03e563","data":{"comments":[{"id":1,"issue_id":1,"author_id":1,"text":"NFR-03 sentinel","created_at":"2026-12-15T00:40:01.163Z"}],"issues":[{"id":1,"title":"NFR-03 control","description":"Synthetic record","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-15T00:40:01.154Z"}],"sqlite_sequence":[{"name":"issues","seq":1},{"name":"comments","seq":1}],"users":[{"id":1,"name":"Agent A"},{"id":2,"name":"Agent B"}]}}
+SQLite paths 31 ["tracker-test-2tfG7A/test.db","tracker-test-6elmrL/test.db","tracker-test-8G0mc6/test.db","tracker-test-9j4QFZ/test.db","tracker-test-AS0Dyr/test.db","tracker-test-BGg2UN/test.db","tracker-test-D8DGOI/test.db","tracker-test-EPbhNd/test.db","tracker-test-Fe4ldy/test.db","tracker-test-Hbr1QR/test.db","tracker-test-LausXz/test.db","tracker-test-LewTij/test.db","tracker-test-MgxlQQ/test.db","tracker-test-Mo6TZI/test.db","tracker-test-T5q3OY/test.db","tracker-test-T6TOoS/test.db","tracker-test-ULdXhl/test.db","tracker-test-Wa4U4D/test.db","tracker-test-WueuX9/test.db","tracker-test-b0NzIN/test.db","tracker-test-bStGYW/test.db","tracker-test-bcO2aI/test.db","tracker-test-c9qr3z/test.db","tracker-test-l253sn/test.db","tracker-test-lghiP9/test.db","tracker-test-nEbaCk/test.db","tracker-test-sjoyqb/test.db","tracker-test-uaAFgS/test.db","tracker-test-wNVS2n/test.db","tracker-test-wYQwTD/test.db","tracker-test-xFv6Ut/test.db"] remaining []
+PASS NFR-03 | 31/31 | same T1 names, hashes, data, schema and database bytes
+Private fixture removed true
+exit 0

@@ -1,0 +1,377 @@
+{
+  "scenario": "m3",
+  "phase": "mutant",
+  "base": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+  "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+  "branch": "lab03-m3",
+  "worktree": "lab03-m3",
+  "changed": [
+    "backend/src/modules/issues/issue.repository.ts"
+  ],
+  "sha256": {
+    "backend/src/modules/issues/issue.repository.ts": "c633638f201b2719143a9dc6e35ba536096897d961883f6903e2c005112b67bc",
+    "backend/dist/modules/issues/issue.repository.js": "7e0f759be41916870853876f9cc4dc39ee09a0fb4b98e3f78757d30bb0fb6508",
+    "backend/dist/app.js": "dabc904c1c80d88d26801f2d2d810773d2933786996fb2f10437544138c0e94a",
+    "package-lock.json": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac"
+  },
+  "started": "2026-12-14T23:06:53.902Z",
+  "node": "v24.12.0",
+  "sqlite": "3.50.4",
+  "transport": "Fastify.inject",
+  "exchanges": [
+    {
+      "step": "title.post",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Save button"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "142",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.618Z"
+        }
+      }
+    },
+    {
+      "step": "title.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "142",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.618Z"
+        }
+      }
+    },
+    {
+      "step": "title.post",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "O'Brien"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "137",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "OBrien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.623Z"
+        }
+      }
+    },
+    {
+      "step": "title.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "137",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "OBrien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.623Z"
+        }
+      }
+    },
+    {
+      "step": "other.fields",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "  Control issue  ",
+          "description": "O'Brien",
+          "priority": "high"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "149",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Control issue",
+          "description": "O'Brien",
+          "status": "OPEN",
+          "priority": "high",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.625Z"
+        }
+      }
+    },
+    {
+      "step": "other.fields.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/3"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "149",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Control issue",
+          "description": "O'Brien",
+          "status": "OPEN",
+          "priority": "high",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.625Z"
+        }
+      }
+    },
+    {
+      "step": "edit.title",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/3",
+        "payload": {
+          "title": "O'Brien"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "143",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "O'Brien",
+          "description": "O'Brien",
+          "status": "OPEN",
+          "priority": "high",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.625Z"
+        }
+      }
+    },
+    {
+      "step": "edit.title.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/3"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "143",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "O'Brien",
+          "description": "O'Brien",
+          "status": "OPEN",
+          "priority": "high",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:54.625Z"
+        }
+      }
+    },
+    {
+      "step": "list.before",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "426",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": [
+          {
+            "id": 1,
+            "title": "Save button",
+            "description": "",
+            "status": "OPEN",
+            "priority": "medium",
+            "assignee_id": null,
+            "created_at": "2026-12-14T23:06:54.618Z"
+          },
+          {
+            "id": 2,
+            "title": "OBrien",
+            "description": "",
+            "status": "OPEN",
+            "priority": "medium",
+            "assignee_id": null,
+            "created_at": "2026-12-14T23:06:54.623Z"
+          },
+          {
+            "id": 3,
+            "title": "O'Brien",
+            "description": "O'Brien",
+            "status": "OPEN",
+            "priority": "high",
+            "assignee_id": null,
+            "created_at": "2026-12-14T23:06:54.625Z"
+          }
+        ]
+      }
+    },
+    {
+      "step": "short.title",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "AB"
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "159",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Назва має містити 3–120 символів після обрізання.",
+            "field": "body.title"
+          }
+        }
+      }
+    },
+    {
+      "step": "list.after",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "426",
+          "date": "Mon, 14 Dec 2026 23:06:54 GMT",
+          "connection": "keep-alive"
+        },
+        "body": [
+          {
+            "id": 1,
+            "title": "Save button",
+            "description": "",
+            "status": "OPEN",
+            "priority": "medium",
+            "assignee_id": null,
+            "created_at": "2026-12-14T23:06:54.618Z"
+          },
+          {
+            "id": 2,
+            "title": "OBrien",
+            "description": "",
+            "status": "OPEN",
+            "priority": "medium",
+            "assignee_id": null,
+            "created_at": "2026-12-14T23:06:54.623Z"
+          },
+          {
+            "id": 3,
+            "title": "O'Brien",
+            "description": "O'Brien",
+            "status": "OPEN",
+            "priority": "high",
+            "assignee_id": null,
+            "created_at": "2026-12-14T23:06:54.625Z"
+          }
+        ]
+      }
+    }
+  ],
+  "database": "lr3-control-68s1lv/control.db",
+  "ready": true,
+  "listening": false,
+  "observed": {
+    "names": [
+      {
+        "input": "Save button",
+        "statusCode": 201,
+        "returned": "Save button",
+        "id": 1,
+        "stored": "Save button"
+      },
+      {
+        "input": "O'Brien",
+        "statusCode": 201,
+        "returned": "OBrien",
+        "id": 2,
+        "stored": "OBrien"
+      }
+    ]
+  },
+  "passed": true,
+  "cleaned": true,
+  "finished": "2026-12-14T23:06:54.634Z"
+}

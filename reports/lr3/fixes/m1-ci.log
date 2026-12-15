@@ -1,0 +1,23 @@
+Branch = lab03-m1-fixed
+HEAD = f454d6af025aafd8ec1be0c0c1dcff5af4975b63
+Target git blob = 7bb0cb65b42e00ff22ebaa1d4c69fde0abcf877a
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m1-fixed
+cwd = .
+command = npm.cmd ci
+UTC start = 2026-12-14T23:33:11.295Z
+--- stdout + stderr ---
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 250 packages, and audited 253 packages in 9s
+
+77 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+--- end ---
+exit = 0
+wall_ms = 9198.4705
+UTC end = 2026-12-14T23:33:20.493Z

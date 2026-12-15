@@ -1,0 +1,1129 @@
+{
+  "scenario": "m1",
+  "phase": "mutant",
+  "base": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+  "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+  "branch": "lab03-m1",
+  "worktree": "lab03-m1",
+  "changed": [
+    "backend/src/modules/issues/constants/status-transitions.ts"
+  ],
+  "sha256": {
+    "backend/src/modules/issues/constants/status-transitions.ts": "abe7cd36817d59cadd5e85781b96bef767bb1c451494a5fcbd8f86578f9e733b",
+    "backend/dist/modules/issues/constants/status-transitions.js": "19a8fef0dc7f43e4d3b9afc136d9fbbb23bb054fe17286457e7d1868fcd872ae",
+    "backend/dist/app.js": "dabc904c1c80d88d26801f2d2d810773d2933786996fb2f10437544138c0e94a",
+    "package-lock.json": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac"
+  },
+  "started": "2026-12-14T23:06:51.621Z",
+  "node": "v24.12.0",
+  "sqlite": "3.50.4",
+  "transport": "Fastify.inject",
+  "exchanges": [
+    {
+      "step": "CLOSED -> OPEN.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow CLOSED -> OPEN"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "154",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Workflow CLOSED -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.324Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> OPEN.setup",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "156",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Workflow CLOSED -> OPEN",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.324Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> OPEN",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1/status",
+        "payload": {
+          "status": "OPEN"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "154",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Workflow CLOSED -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.324Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> OPEN.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "154",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Workflow CLOSED -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.324Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> IN_PROGRESS.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow CLOSED -> IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "161",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Workflow CLOSED -> IN_PROGRESS",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.332Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> IN_PROGRESS.setup",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "163",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Workflow CLOSED -> IN_PROGRESS",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.332Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> IN_PROGRESS",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2/status",
+        "payload": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "115",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "state_conflict",
+            "message": "Перехід із CLOSED до IN_PROGRESS заборонений."
+          }
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> IN_PROGRESS.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "163",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Workflow CLOSED -> IN_PROGRESS",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.332Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> CLOSED.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow CLOSED -> CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "156",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Workflow CLOSED -> CLOSED",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.336Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> CLOSED.setup",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/3/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "158",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Workflow CLOSED -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.336Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> CLOSED",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/3/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "158",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Workflow CLOSED -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.336Z"
+        }
+      }
+    },
+    {
+      "step": "CLOSED -> CLOSED.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/3"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "158",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Workflow CLOSED -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.336Z"
+        }
+      }
+    },
+    {
+      "step": "closed.title",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/3",
+        "payload": {
+          "title": "Still closed"
+        }
+      },
+      "response": {
+        "statusCode": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "113",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "state_conflict",
+            "message": "Закриту заявку не можна редагувати."
+          }
+        }
+      }
+    },
+    {
+      "step": "closed.title.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/3"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "158",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Workflow CLOSED -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.336Z"
+        }
+      }
+    },
+    {
+      "step": "closed.assignee",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/3",
+        "payload": {
+          "assignee_id": 1
+        }
+      },
+      "response": {
+        "statusCode": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "113",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "state_conflict",
+            "message": "Закриту заявку не можна редагувати."
+          }
+        }
+      }
+    },
+    {
+      "step": "closed.assignee.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/3"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "158",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 3,
+          "title": "Workflow CLOSED -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.336Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> OPEN.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow OPEN -> OPEN"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "152",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 4,
+          "title": "Workflow OPEN -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.341Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> OPEN",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/4/status",
+        "payload": {
+          "status": "OPEN"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "152",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 4,
+          "title": "Workflow OPEN -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.341Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> OPEN.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/4"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "152",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 4,
+          "title": "Workflow OPEN -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.341Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> IN_PROGRESS.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow OPEN -> IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "159",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 5,
+          "title": "Workflow OPEN -> IN_PROGRESS",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.343Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> IN_PROGRESS",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/5/status",
+        "payload": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "166",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 5,
+          "title": "Workflow OPEN -> IN_PROGRESS",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.343Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> IN_PROGRESS.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/5"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "166",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 5,
+          "title": "Workflow OPEN -> IN_PROGRESS",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.343Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> CLOSED.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow OPEN -> CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "154",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 6,
+          "title": "Workflow OPEN -> CLOSED",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.346Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> CLOSED",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/6/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "156",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 6,
+          "title": "Workflow OPEN -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.346Z"
+        }
+      }
+    },
+    {
+      "step": "OPEN -> CLOSED.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/6"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "156",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 6,
+          "title": "Workflow OPEN -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.346Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> OPEN.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow IN_PROGRESS -> OPEN"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "159",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 7,
+          "title": "Workflow IN_PROGRESS -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.348Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> OPEN.setup",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/7/status",
+        "payload": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "166",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 7,
+          "title": "Workflow IN_PROGRESS -> OPEN",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.348Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> OPEN",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/7/status",
+        "payload": {
+          "status": "OPEN"
+        }
+      },
+      "response": {
+        "statusCode": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "113",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "state_conflict",
+            "message": "Перехід із IN_PROGRESS до OPEN заборонений."
+          }
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> OPEN.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/7"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "166",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 7,
+          "title": "Workflow IN_PROGRESS -> OPEN",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.348Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> IN_PROGRESS.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow IN_PROGRESS -> IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "166",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 8,
+          "title": "Workflow IN_PROGRESS -> IN_PROGRESS",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.351Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> IN_PROGRESS.setup",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/8/status",
+        "payload": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "173",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 8,
+          "title": "Workflow IN_PROGRESS -> IN_PROGRESS",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.351Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> IN_PROGRESS",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/8/status",
+        "payload": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "173",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 8,
+          "title": "Workflow IN_PROGRESS -> IN_PROGRESS",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.351Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> IN_PROGRESS.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/8"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "173",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 8,
+          "title": "Workflow IN_PROGRESS -> IN_PROGRESS",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.351Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> CLOSED.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Workflow IN_PROGRESS -> CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "161",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 9,
+          "title": "Workflow IN_PROGRESS -> CLOSED",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.354Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> CLOSED.setup",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/9/status",
+        "payload": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "168",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 9,
+          "title": "Workflow IN_PROGRESS -> CLOSED",
+          "description": "",
+          "status": "IN_PROGRESS",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.354Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> CLOSED",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/9/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "163",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 9,
+          "title": "Workflow IN_PROGRESS -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.354Z"
+        }
+      }
+    },
+    {
+      "step": "IN_PROGRESS -> CLOSED.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/9"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "163",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 9,
+          "title": "Workflow IN_PROGRESS -> CLOSED",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.354Z"
+        }
+      }
+    },
+    {
+      "step": "invalid.status",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1/status",
+        "payload": {
+          "status": "UNKNOWN"
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "139",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Invalid option: expected one of \"OPEN\"|\"IN_PROGRESS\"|\"CLOSED\"",
+            "field": "body.status"
+          }
+        }
+      }
+    },
+    {
+      "step": "invalid.status.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "154",
+          "date": "Mon, 14 Dec 2026 23:06:52 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Workflow CLOSED -> OPEN",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:06:52.324Z"
+        }
+      }
+    }
+  ],
+  "database": "lr3-control-APuWdy/control.db",
+  "ready": true,
+  "listening": false,
+  "observed": {
+    "matrix": [
+      {
+        "from": "CLOSED",
+        "to": "OPEN",
+        "statusCode": 200,
+        "stored": "OPEN"
+      },
+      {
+        "from": "CLOSED",
+        "to": "IN_PROGRESS",
+        "statusCode": 409,
+        "stored": "CLOSED"
+      },
+      {
+        "from": "CLOSED",
+        "to": "CLOSED",
+        "statusCode": 200,
+        "stored": "CLOSED"
+      },
+      {
+        "from": "OPEN",
+        "to": "OPEN",
+        "statusCode": 200,
+        "stored": "OPEN"
+      },
+      {
+        "from": "OPEN",
+        "to": "IN_PROGRESS",
+        "statusCode": 200,
+        "stored": "IN_PROGRESS"
+      },
+      {
+        "from": "OPEN",
+        "to": "CLOSED",
+        "statusCode": 200,
+        "stored": "CLOSED"
+      },
+      {
+        "from": "IN_PROGRESS",
+        "to": "OPEN",
+        "statusCode": 409,
+        "stored": "IN_PROGRESS"
+      },
+      {
+        "from": "IN_PROGRESS",
+        "to": "IN_PROGRESS",
+        "statusCode": 200,
+        "stored": "IN_PROGRESS"
+      },
+      {
+        "from": "IN_PROGRESS",
+        "to": "CLOSED",
+        "statusCode": 200,
+        "stored": "CLOSED"
+      }
+    ]
+  },
+  "passed": true,
+  "cleaned": true,
+  "finished": "2026-12-14T23:06:52.361Z"
+}

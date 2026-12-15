@@ -1,0 +1,62 @@
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:20164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (654.6325ms)
+✔ T12: missing issue, CLOSED allows comments (32.1366ms)
+(node:21120) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (651.6673ms)
+✔ T02: Unicode title boundary 2 (31.4768ms)
+✔ T02: Unicode title boundary 3 (22.1891ms)
+✔ T02: Unicode title boundary 120 (22.3341ms)
+✔ T02: Unicode title boundary 121 (19.8841ms)
+✔ T03: list and details, missing and invalid IDs (24.0672ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (27.0965ms)
+✔ T07: partial update, strict null and atomic validation (25.6561ms)
+✔ T08: assign, reassign, preserve omission and unassign (33.4377ms)
+✖ T09–T10: complete status matrix and CLOSED editing (56.6108ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (49.8181ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (31.6738ms)
+✔ Client pages: stable offsets, totals and literal search (53.853ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1684.5487
+
+✖ failing tests:
+
+test at tests\issues.test.ts:164:1
+✖ T09–T10: complete status matrix and CLOSED editing (56.6108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (C:\KHNURE\ШІуПІ\lab03-m1\backend\tests\issues.test.ts:185:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\KHNURE\ШІуПІ\lab03-m1\backend
+npm error workspace backend@1.0.0
+npm error location C:\KHNURE\ШІуПІ\lab03-m1\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx --test tests/*.test.ts

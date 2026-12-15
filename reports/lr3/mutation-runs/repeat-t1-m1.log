@@ -1,0 +1,82 @@
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:22512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (690.2855ms)
+✔ T12: missing issue, CLOSED allows comments (35.3845ms)
+(node:37624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (676.526ms)
+✔ T02: Unicode title boundary 2 (27.5111ms)
+✔ T02: Unicode title boundary 3 (29.9667ms)
+✔ T02: Unicode title boundary 120 (27.5816ms)
+✔ T02: Unicode title boundary 121 (25.4828ms)
+✔ T03: list and details, missing and invalid IDs (29.4227ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (31.1085ms)
+✔ T07: partial update, strict null and atomic validation (29.4274ms)
+✔ T08: assign, reassign, preserve omission and unassign (32.33ms)
+✖ T09–T10: complete status matrix and CLOSED editing (43.164ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (34.9726ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (26.3525ms)
+✔ Client pages: stable offsets, totals and literal search (50.4467ms)
+(node:14356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (677.5949ms)
+✔ AI-02: two valid filters have an empty intersection (36.4609ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (37.6739ms)
+✔ AI-04: invalid status bodies preserve the entire issue (30.092ms)
+✔ AI-05: rejected HIGH creates no issue across restart (35.7647ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (27.3459ms)
+✔ AI-07: unknown assignee prevents a valid priority change (26.9ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (34.5502ms)
+(node:35440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (684.2352ms)
+✔ S-02: missing issue and field-specific filter errors (34.7278ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (37.0795ms)
+✔ S-04: clearing description preserves every other field (27.5976ms)
+✔ S-05: each self-transition preserves the full stored issue (36.4925ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (31.6521ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (27.8108ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (39.3769ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1914.9812
+
+✖ failing tests:
+
+test at tests\issues.test.ts:164:1
+✖ T09–T10: complete status matrix and CLOSED editing (43.164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (C:\KHNURE\ШІуПІ\lab03-m1\backend\tests\issues.test.ts:185:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\KHNURE\ШІуПІ\lab03-m1\backend
+npm error workspace backend@1.0.0
+npm error location C:\KHNURE\ШІуПІ\lab03-m1\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx --test tests/*.test.ts

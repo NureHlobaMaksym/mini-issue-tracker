@@ -1,0 +1,133 @@
+UTC 2026-12-15T00:10:33.680Z
+version m3-fixed 2bc711dd2d3a1106815dbe5d661101f69d97dbe9
+{"node":"v24.12.0","npm":"11.6.2","eslint":"9.39.5","typescriptEslint":"8.75.0","parser":"8.75.0","security":"4.2.1"}
+rules 15 recommended + no-restricted-syntax
+config SHA-256 0a2ea95c0bbc7a7f071be8cd21044980c5e71fbc668a60407c87d18a101477f3
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","-c","core.autocrlf=false","switch","--detach","2bc711dd2d3a1106815dbe5d661101f69d97dbe9"]
+stdout
+stderr
+Previous HEAD position was bd4c77c experiment(lr3): introduce M3 unsafe title persistence
+HEAD is now at 2bc711d fix(lr3): restore parameterized title persistence
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","diff","--exit-code","b72512dc4ce1beafacfa08e7c57a44940c396a8f","HEAD","--","package-lock.json","package.json","backend/package.json","frontend/package.json"]
+stdout
+stderr
+exit 0
+BEFORE
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","rev-parse","HEAD"]
+stdout
+2bc711dd2d3a1106815dbe5d661101f69d97dbe9
+stderr
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","status","--porcelain=v1","--untracked-files=all"]
+stdout
+stderr
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","diff","--exit-code","HEAD","--","backend/src"]
+stdout
+stderr
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","ls-tree","-r","--name-only","2bc711dd2d3a1106815dbe5d661101f69d97dbe9","--","backend/src"]
+stdout
+backend/src/api-documentation.ts
+backend/src/app.ts
+backend/src/database/database.ts
+backend/src/modules/comments/comment.controller.ts
+backend/src/modules/comments/comment.repository.ts
+backend/src/modules/comments/comment.service.ts
+backend/src/modules/comments/interfaces/comment.interface.ts
+backend/src/modules/comments/schemas/create-comment.schema.ts
+backend/src/modules/health/health.controller.ts
+backend/src/modules/issues/constants/issue-priorities.ts
+backend/src/modules/issues/constants/issue-statuses.ts
+backend/src/modules/issues/constants/status-transitions.ts
+backend/src/modules/issues/interfaces/issue.interface.ts
+backend/src/modules/issues/issue.controller.ts
+backend/src/modules/issues/issue.repository.ts
+backend/src/modules/issues/issue.service.ts
+backend/src/modules/issues/schemas/create-issue.schema.ts
+backend/src/modules/issues/schemas/issue-fields.ts
+backend/src/modules/issues/schemas/issue-query.schema.ts
+backend/src/modules/issues/schemas/update-issue.schema.ts
+backend/src/modules/issues/schemas/update-status.schema.ts
+backend/src/modules/users/user.controller.ts
+backend/src/modules/users/user.service.ts
+backend/src/server.ts
+backend/src/shared/errors/api-error.ts
+backend/src/shared/interfaces/page.interface.ts
+backend/src/shared/validation/parse.ts
+stderr
+exit 0
+backend/src SHA-256 {"backend/src/api-documentation.ts":"1cd15c86939f3000a7d0c01925c3ae46e518899f75c42fe99bcd73700678a1c1","backend/src/app.ts":"2d94474ccfa0509af3b928c4c91868d9ec055f78bcb6f91270bead7e0b158d92","backend/src/database/database.ts":"11b76dfdd18416f88612aebc4b968b0ca62c2d4a5b0d68ce2942adc54b9d5f7f","backend/src/modules/comments/comment.controller.ts":"fc704b3d1d36f7b1666043c3e06c9531e28685e2ad1898643d9358277d034434","backend/src/modules/comments/comment.repository.ts":"01ebd2c3d2534851facaa234bb6d40367fa25525c1f5c3a40a651418f4631596","backend/src/modules/comments/comment.service.ts":"f341e47551ee9472d10c00119e88b3be8355a87ee41364f105bfd6e52f859b34","backend/src/modules/comments/interfaces/comment.interface.ts":"5bdbd0cbd07fccf839a1efb7ae8c6d5f4e66c40b419e989ed506f57214037aff","backend/src/modules/comments/schemas/create-comment.schema.ts":"287cf40ce18168a5bb3e0375da7da45318cb5e0e9a9fa1aca07cfc58ad6a6b56","backend/src/modules/health/health.controller.ts":"7e180fb8ea6d2fe9074491e0498a60de30c5a59fc8a10331838b457ae7653891","backend/src/modules/issues/constants/issue-priorities.ts":"59afa7e659812d1da21b5ca8568177eac79b4c0cd4a524b90e38656e6bc455ea","backend/src/modules/issues/constants/issue-statuses.ts":"9e532b3d79456fa27add191665ebf438a58dac6576c82bf3ea81cfba5923e8eb","backend/src/modules/issues/constants/status-transitions.ts":"e6a0c03526c8bed902cde0bb2767ae783ce412503d25cb5860a90341c0ebff0b","backend/src/modules/issues/interfaces/issue.interface.ts":"b4a8d21cc5ae279b898e378f313beb024aa6e2abd7f3cb5ed8f14618b022af0b","backend/src/modules/issues/issue.controller.ts":"50262e6914d98ac362795529830430b12571dd62956fc10ac28ba152a3173973","backend/src/modules/issues/issue.repository.ts":"a6d97e789ea03a8ab29b0de7107d4cec6316e6ba7119d047f293d5271b159b9c","backend/src/modules/issues/issue.service.ts":"022b45257b22236f356f2d33ffd81d1ab688513b00eff23b1fd3c5befc3c9716","backend/src/modules/issues/schemas/create-issue.schema.ts":"188ed62a9e1ecdcdaf785f5565c264b38032a7d8ace7b7b73276cf0269d81fe6","backend/src/modules/issues/schemas/issue-fields.ts":"882d0f05fb28936bf7a685704ee995b30fbce21477e3a423dffb262c79445d75","backend/src/modules/issues/schemas/issue-query.schema.ts":"2261995f0e891312cad2cec11eba888b1def4fa931770fe13f56e66f1d1b8e6c","backend/src/modules/issues/schemas/update-issue.schema.ts":"aaea16f63b055bc99339f06059da54b06dad70c424f559d4c9433585482f8ed1","backend/src/modules/issues/schemas/update-status.schema.ts":"2fad173eb0d16ec3ab189922e4eaf7c15b5cd4ccb06befdc06390dba02617de2","backend/src/modules/users/user.controller.ts":"b57126a7c0bafc6c0b86a9f4fafdc871fbe740897bd531f6d1842fef7b1a64f2","backend/src/modules/users/user.service.ts":"c1d348ce7af9379b838b0b85c14680465decec0c01ba6434e89f6cdb320a965e","backend/src/server.ts":"26f299572154f6cc31ad845eb26fc3cb85ee7e13f1a2f3fa259ca039541fefc8","backend/src/shared/errors/api-error.ts":"2bbe3f86004b1f66ee56da94fbb6dbd2bca7188298f2f0d323f1b2d1f79075d1","backend/src/shared/interfaces/page.interface.ts":"046a321ee2f4851d3f080df046cb1568d85d40ccbbcd74a4abb616e4c5ae2b5a","backend/src/shared/validation/parse.ts":"42428aa4561dae29a286838675ec99e0e16b150f2d14d21d80e3b7c60b16f543"}
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["C:\\Program Files\\nodejs\\node.exe","node_modules/eslint/bin/eslint.js","--no-config-lookup","--no-inline-config","--config","C:\\Users\\Anna\\AppData\\Local\\Temp\\lr3-sec-CmiMx4\\isolated\\security.cjs","backend/src/**/*.ts","--format","json","--output-file","C:\\KHNURE\\ШІуПІ\\mini-issue-tracker-main\\reports\\lr3\\security-m3-fixed.json"]
+stdout
+stderr
+exit 0
+AFTER
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","rev-parse","HEAD"]
+stdout
+2bc711dd2d3a1106815dbe5d661101f69d97dbe9
+stderr
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","status","--porcelain=v1","--untracked-files=all"]
+stdout
+stderr
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","diff","--exit-code","HEAD","--","backend/src"]
+stdout
+stderr
+exit 0
+cwd C:\Users\Anna\AppData\Local\Temp\lr3-sec-CmiMx4\snapshot
+argv ["git","ls-tree","-r","--name-only","2bc711dd2d3a1106815dbe5d661101f69d97dbe9","--","backend/src"]
+stdout
+backend/src/api-documentation.ts
+backend/src/app.ts
+backend/src/database/database.ts
+backend/src/modules/comments/comment.controller.ts
+backend/src/modules/comments/comment.repository.ts
+backend/src/modules/comments/comment.service.ts
+backend/src/modules/comments/interfaces/comment.interface.ts
+backend/src/modules/comments/schemas/create-comment.schema.ts
+backend/src/modules/health/health.controller.ts
+backend/src/modules/issues/constants/issue-priorities.ts
+backend/src/modules/issues/constants/issue-statuses.ts
+backend/src/modules/issues/constants/status-transitions.ts
+backend/src/modules/issues/interfaces/issue.interface.ts
+backend/src/modules/issues/issue.controller.ts
+backend/src/modules/issues/issue.repository.ts
+backend/src/modules/issues/issue.service.ts
+backend/src/modules/issues/schemas/create-issue.schema.ts
+backend/src/modules/issues/schemas/issue-fields.ts
+backend/src/modules/issues/schemas/issue-query.schema.ts
+backend/src/modules/issues/schemas/update-issue.schema.ts
+backend/src/modules/issues/schemas/update-status.schema.ts
+backend/src/modules/users/user.controller.ts
+backend/src/modules/users/user.service.ts
+backend/src/server.ts
+backend/src/shared/errors/api-error.ts
+backend/src/shared/interfaces/page.interface.ts
+backend/src/shared/validation/parse.ts
+stderr
+exit 0
+backend/src SHA-256 {"backend/src/api-documentation.ts":"1cd15c86939f3000a7d0c01925c3ae46e518899f75c42fe99bcd73700678a1c1","backend/src/app.ts":"2d94474ccfa0509af3b928c4c91868d9ec055f78bcb6f91270bead7e0b158d92","backend/src/database/database.ts":"11b76dfdd18416f88612aebc4b968b0ca62c2d4a5b0d68ce2942adc54b9d5f7f","backend/src/modules/comments/comment.controller.ts":"fc704b3d1d36f7b1666043c3e06c9531e28685e2ad1898643d9358277d034434","backend/src/modules/comments/comment.repository.ts":"01ebd2c3d2534851facaa234bb6d40367fa25525c1f5c3a40a651418f4631596","backend/src/modules/comments/comment.service.ts":"f341e47551ee9472d10c00119e88b3be8355a87ee41364f105bfd6e52f859b34","backend/src/modules/comments/interfaces/comment.interface.ts":"5bdbd0cbd07fccf839a1efb7ae8c6d5f4e66c40b419e989ed506f57214037aff","backend/src/modules/comments/schemas/create-comment.schema.ts":"287cf40ce18168a5bb3e0375da7da45318cb5e0e9a9fa1aca07cfc58ad6a6b56","backend/src/modules/health/health.controller.ts":"7e180fb8ea6d2fe9074491e0498a60de30c5a59fc8a10331838b457ae7653891","backend/src/modules/issues/constants/issue-priorities.ts":"59afa7e659812d1da21b5ca8568177eac79b4c0cd4a524b90e38656e6bc455ea","backend/src/modules/issues/constants/issue-statuses.ts":"9e532b3d79456fa27add191665ebf438a58dac6576c82bf3ea81cfba5923e8eb","backend/src/modules/issues/constants/status-transitions.ts":"e6a0c03526c8bed902cde0bb2767ae783ce412503d25cb5860a90341c0ebff0b","backend/src/modules/issues/interfaces/issue.interface.ts":"b4a8d21cc5ae279b898e378f313beb024aa6e2abd7f3cb5ed8f14618b022af0b","backend/src/modules/issues/issue.controller.ts":"50262e6914d98ac362795529830430b12571dd62956fc10ac28ba152a3173973","backend/src/modules/issues/issue.repository.ts":"a6d97e789ea03a8ab29b0de7107d4cec6316e6ba7119d047f293d5271b159b9c","backend/src/modules/issues/issue.service.ts":"022b45257b22236f356f2d33ffd81d1ab688513b00eff23b1fd3c5befc3c9716","backend/src/modules/issues/schemas/create-issue.schema.ts":"188ed62a9e1ecdcdaf785f5565c264b38032a7d8ace7b7b73276cf0269d81fe6","backend/src/modules/issues/schemas/issue-fields.ts":"882d0f05fb28936bf7a685704ee995b30fbce21477e3a423dffb262c79445d75","backend/src/modules/issues/schemas/issue-query.schema.ts":"2261995f0e891312cad2cec11eba888b1def4fa931770fe13f56e66f1d1b8e6c","backend/src/modules/issues/schemas/update-issue.schema.ts":"aaea16f63b055bc99339f06059da54b06dad70c424f559d4c9433585482f8ed1","backend/src/modules/issues/schemas/update-status.schema.ts":"2fad173eb0d16ec3ab189922e4eaf7c15b5cd4ccb06befdc06390dba02617de2","backend/src/modules/users/user.controller.ts":"b57126a7c0bafc6c0b86a9f4fafdc871fbe740897bd531f6d1842fef7b1a64f2","backend/src/modules/users/user.service.ts":"c1d348ce7af9379b838b0b85c14680465decec0c01ba6434e89f6cdb320a965e","backend/src/server.ts":"26f299572154f6cc31ad845eb26fc3cb85ee7e13f1a2f3fa259ca039541fefc8","backend/src/shared/errors/api-error.ts":"2bbe3f86004b1f66ee56da94fbb6dbd2bca7188298f2f0d323f1b2d1f79075d1","backend/src/shared/interfaces/page.interface.ts":"046a321ee2f4851d3f080df046cb1568d85d40ccbbcd74a4abb616e4c5ae2b5a","backend/src/shared/validation/parse.ts":"42428aa4561dae29a286838675ec99e0e16b150f2d14d21d80e3b7c60b16f543"}
+{"file":"backend/src/database/database.ts","ruleId":"security/detect-non-literal-fs-filename","severity":1,"message":"Found mkdirSync from package \"node:fs\" with non literal argument at index 0","line":6,"column":3,"nodeType":"CallExpression","endLine":6,"endColumn":48}
+{"file":"backend/src/modules/comments/comment.repository.ts","ruleId":"no-restricted-syntax","severity":1,"message":"SQLite: review nonliteral SQL and verify value binding.","line":23,"column":19,"nodeType":"CallExpression","messageId":"restrictedSyntax","endLine":26,"endColumn":8}
+{"file":"backend/src/modules/issues/issue.repository.ts","ruleId":"security/detect-object-injection","severity":1,"message":"Generic Object Injection Sink","line":32,"column":23,"nodeType":"MemberExpression","endLine":32,"endColumn":32}
+{"file":"backend/src/modules/issues/issue.repository.ts","ruleId":"no-restricted-syntax","severity":1,"message":"SQLite: review nonliteral SQL and verify value binding.","line":33,"column":5,"nodeType":"CallExpression","messageId":"restrictedSyntax","endLine":36,"endColumn":8}
+{"file":"backend/src/modules/issues/issue.repository.ts","ruleId":"security/detect-object-injection","severity":1,"message":"Generic Object Injection Sink","line":37,"column":33,"nodeType":"MemberExpression","endLine":37,"endColumn":42}
+{"file":"backend/src/modules/issues/issue.repository.ts","ruleId":"no-restricted-syntax","severity":1,"message":"SQLite: review nonliteral SQL and verify value binding.","line":69,"column":7,"nodeType":"CallExpression","messageId":"restrictedSyntax","endLine":70,"endColumn":65}
+{"file":"backend/src/modules/issues/issue.repository.ts","ruleId":"no-restricted-syntax","severity":1,"message":"SQLite: review nonliteral SQL and verify value binding.","line":74,"column":19,"nodeType":"CallExpression","messageId":"restrictedSyntax","endLine":77,"endColumn":8}
+JSON SHA-256 1f6c3579b90691d13579a12a6b8b0458a09566e44335e309a0434ae8108d1a10
+{"files":27,"errors":0,"warnings":7,"suppressed":0,"byRule":{"security/detect-non-literal-fs-filename":1,"no-restricted-syntax":4,"security/detect-object-injection":2}}
+sources unchanged, clean before and after
+identical to original after path and CRLF normalization

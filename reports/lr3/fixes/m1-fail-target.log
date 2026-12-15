@@ -1,0 +1,47 @@
+Branch = lab03-m1-fixed
+HEAD = f454d6af025aafd8ec1be0c0c1dcff5af4975b63
+Target git blob = 7bb0cb65b42e00ff22ebaa1d4c69fde0abcf877a
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m1-fixed
+cwd = backend
+command = ..\node_modules\.bin\tsx.cmd --test --test-name-pattern=T09.T10 tests/issues.test.ts
+UTC start = 2026-12-14T23:33:56.057Z
+Tests: SHA-256, LF and Git blobs verified before run. Isolated TEMP and TMP = m1-fail-target-36vqz6i_
+--- stdout + stderr ---
+(node:23668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ T09–T10: complete status matrix and CLOSED editing (692.5434ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1318.134
+
+✖ failing tests:
+
+test at tests\issues.test.ts:164:1
+✖ T09–T10: complete status matrix and CLOSED editing (692.5434ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (C:\KHNURE\ШІуПІ\lab03-m1-fixed\backend\tests\issues.test.ts:185:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+--- end ---
+exit = 1
+wall_ms = 1497.6428
+UTC end = 2026-12-14T23:33:57.554Z
+Test and target files verified after run. Remaining temporary SQLite directories = 0

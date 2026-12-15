@@ -1,0 +1,27 @@
+Branch = lab03-m3-fixed
+HEAD = bd4c77cf0c49df489782819b48cd8d5a549cad93
+Target git blob = 551b993c44b048969ffcf9032e2f045fa191734e
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m3-fixed
+cwd = backend
+command = ..\node_modules\.bin\tsx.cmd --test --test-name-pattern=AI-06 tests/lr3-ai.test.ts
+UTC start = 2026-12-14T23:53:39.955Z
+Tests: SHA-256, LF and Git blobs verified before run. Isolated TEMP and TMP = m3-pass-target-gkyw7w3h
+--- stdout + stderr ---
+(node:25968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (696.6461ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1292.713
+
+--- end ---
+exit = 0
+wall_ms = 1472.0926
+UTC end = 2026-12-14T23:53:41.427Z
+Test and target files verified after run. Remaining temporary SQLite directories = 0

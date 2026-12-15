@@ -1,0 +1,3 @@
+Suite,M1,M2,M3,Killed,Valid mutants,Mutation Score (%)
+T0,KILLED,SURVIVED,SURVIVED,1,3,33.33
+T1,KILLED,KILLED,KILLED,3,3,100.00
