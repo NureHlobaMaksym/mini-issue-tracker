@@ -1,32 +1,98 @@
 # Mini Issue Tracker
 
-A project and issue tracker with account registration, invitations, member management, a drag-and-drop board, assignment and comments.
+Лабораторна робота №3 з дисципліни «Штучний інтелект у програмній інженерії».
 
-Built with NestJS, TypeORM, SQLite, Vue 3 and TypeScript. Requires Node.js 24+ and Docker Compose.
+**Тема:** Тестування, діагностика та виправлення дефектів. Перевірка AI-пропозицій тестами, покриттям і контрольованими мутаціями.
 
-## Setup
+## Автори
 
-```sh
+Студенти групи ПЗПІ-23-6, ХНУРЕ:
+
+- Ананьєв Несторіан Сергійович
+- Бєлік Єгор Васильович
+- Дубіна Станіслав Геннадійович
+- Кілярова Анна Павлівна
+- Глоба Максим Валерійович
+
+## Про проєкт
+
+Mini Issue Tracker — вебзастосунок для створення та редагування заявок, керування їхніми статусами, призначення виконавців, фільтрації та коментування.
+
+Технології: TypeScript, Fastify, SQLite, Zod, Vue 3, Vite, Node.js Test Runner, Istanbul, ESLint.
+
+## Запуск проєкту
+
+Потрібні Node.js 24 та npm.
+
+Встановлення залежностей:
+
+```powershell
 npm ci
-npm run setup:env
 ```
 
-Configuration is stored in `.env`; available settings are listed in `.env.example`. The setup command generates the private invitation encryption key. Keep `.env` out of Git.
+Запуск серверної частини:
 
-## Run
+```powershell
+$env:PORT = '3100'
+npm run dev --workspace backend
+```
 
-```sh
-docker compose up -d --build
+Запуск клієнтської частини в окремому терміналі:
+
+```powershell
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The backend and database run in Docker; the client runs locally. Stop the backend with `docker compose down`. Data persists in the `tracker-data` volume.
+- Вебзастосунок: http://localhost:5173
+- API: http://127.0.0.1:3100
+- Swagger: http://127.0.0.1:3100/docs
 
-## Checks
+## Перевірка проєкту
 
-```sh
+```powershell
+npm test
 npm run check
 npm run lint
-npm test
 npm run build
 ```
+
+## Результати лабораторної роботи №3
+
+| Показник | T0 | T1 |
+|---|---:|---:|
+| Успішні тести | 15/15 | 31/31 |
+| Покриття рядків | 84,34% | 84,34% |
+| Покриття гілок | 69,15% | 69,15% |
+| Перевірені критерії приймання | 12/34 | 34/34 |
+| Виявлені мутації | 1/3 | 3/3 |
+| Mutation Score | 33,33% | 100% |
+
+Виконано цикли fail → fix → pass для M1 та M3, проаналізовано порушення атомарності M2, застосовано Skill tracker-slice v1 та проведено порівняльний статичний аналіз безпеки.
+
+## Матеріали лабораторної роботи
+
+- [Звіт лабораторної роботи (PDF)](docs/lab-03.pdf)
+- [Технічний звіт](docs/lab-03.md)
+- [Специфікація вимог](docs/requirements.md)
+- [API-контракт](docs/api-contract.md)
+- [AI-журнал](docs/ai-log.md)
+- [Матриця простежуваності](docs/traceability.csv)
+- [Результати експерименту](reports/lr3/)
+- [Матриця виявлення мутацій](reports/lr3/mutation-matrix.csv)
+- [Порівняння статичного аналізу](reports/lr3/security-comparison.md)
+
+## Відтворення експерименту
+
+```powershell
+node scripts/lr3/replay.cjs --all
+```
+
+Детальні інструкції: [скрипти відтворення](scripts/lr3/README.md).
+
+## Версії проєкту
+
+- [Репозиторій](https://github.com/NureHlobaMaksym/mini-issue-tracker)
+- [Початкова реалізація ЛР2](https://github.com/NureHlobaMaksym/mini-issue-tracker/tree/lab02-implemented)
+- [Гілка лабораторної роботи №3](https://github.com/NureHlobaMaksym/mini-issue-tracker/tree/lab03-testing)
+
+Проєкт призначений для локального навчального використання із синтетичними даними.
