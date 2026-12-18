@@ -1,0 +1,346 @@
+$ docker run --rm lr3integrationtg49vto6-test npm test
+
+> mini-issue-tracker@1.0.0 test
+> npm run test:all
+
+
+> mini-issue-tracker@1.0.0 test:all
+> npm run test:backend && npm run test:e2e
+
+
+> mini-issue-tracker@1.0.0 test:backend
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> node --import ./test-env.mjs --import tsx --test --test-concurrency=1 tests/*.test.ts tests-acceptance/*.test.ts tests-remaining/*.test.ts
+
+✔ S1 | login errors, real session, logout and replay of retired cookie (526.627027ms)
+ℹ Login errors 401, login and logout 200, old session 401 on identity, project and write. Registration session still valid.
+✔ S2 | guest and outsider cannot read or change private project, issue or comments (387.455598ms)
+ℹ 19 protected operations per identity. Guest 401, outsider 404, forged author 403. Owner read-back unchanged.
+✔ S3 | owner invitation, public preview, authenticated acceptance, single use and role limits (310.052854ms)
+ℹ Preview 200, unauthenticated acceptance 401, acceptance 200, reuse 410. Member writes allowed, owner actions 403, owner removal 409.
+✔ S4 | invite at registration, per-project membership and loss of access after removal (164.700015ms)
+ℹ Unshared project 404. Removal 200, assignee cleared, comment preserved. Valid session, direct project and issue access revoked.
+✔ F1 AC-03-07 | OPEN, priority alone, full PATCH and GET twice (333.027986ms)
+ℹ medium -> high -> low. HTTP 200 on both PATCH and GET. All seven other fields preserved.
+✔ F2 OPEN | assign, reassign, preserve on rename, reject non-member, clear (237.494835ms)
+✔ F3 CLOSED | editable, reassignable, commentable, terminal (167.888903ms)
+ℹ CLOSED owner -> member -> null saved. Repeat 200, both exit attempts 409. Issue and comment unchanged.
+✔ F4 T13 AC-07-03 | baseline BEFORE mixed PATCH, immediate read and SQLite restart (174.974469ms)
+ℹ 422 validation_error body.priority. Full issue, comments and project users equal before, after and after restart.
+✔ F5 AC-02-03/05 | issue path ID on seven routes, errors and state (230.84683ms)
+ℹ 7 routes. Missing 1 and 9007199254740991 -> 404. Eight invalid forms incl. 9007199254740992 -> 422 path.id. Existing 1 and 01 resolved.
+✔ P6 | README links the current guide and the guide lists the actual Nest operations (188.756627ms)
+ℹ Nest operations=34 guide rows=34 README link=true
+✔ P7 | interactive docs and the generated OpenAPI document are public (73.311736ms)
+ℹ /docs -> 200
+ℹ /docs/ -> 200
+ℹ /docs/json -> 200
+✔ P7 | check generated routes, query and path parameters, auth, schemas and real responses (325.816463ms)
+ℹ 34 live operations verified against generated paths. 42 actual responses checked with Ajv.
+✔ P8 | search #2 keeps the original issue after soft deletion, creation and restart (494.547478ms)
+ℹ before #2 expected id=2, actual ids=2
+ℹ after DELETE #2 expected id=2, actual ids=2
+ℹ after restart #2 expected id=2, actual ids=2
+✔ P8 | two projects, two sessions, repeated concurrent POST and restart (506.943412ms)
+ℹ Batch 1: 18 unique IDs. Both projects verified.
+ℹ Batch 2: 34 unique IDs. Both projects verified.
+ℹ Batch 3: 50 unique IDs. Both projects verified.
+ℹ Batch 4: 66 unique IDs. Both projects verified.
+ℹ Batch 5: 82 unique IDs. Both projects verified.
+✔ P10 | code points, no normalization, UTF-8 round trip after SQLite restart (455.329206ms)
+ℹ Title 2/3/120/121, description 2000/2001, comment 1000/1001. Full GET and restart preserved apostrophes, combining marks, emoji and edge spaces.
+✔ valid comments preserve text, order, strict author and length (304.656298ms)
+✔ missing issue, CLOSED allows comments (57.841172ms)
+✔ equal comment timestamps preserve id order and exact whitespace (55.308915ms)
+✔ minimal creation trims title and sets defaults (321.245599ms)
+✔ Unicode title boundary 2 (48.687873ms)
+✔ Unicode title boundary 3 (49.393554ms)
+✔ Unicode title boundary 120 (58.983619ms)
+✔ Unicode title boundary 121 (55.136426ms)
+✔ list and details, missing and invalid IDs (50.104953ms)
+✔ separate filters, AND, empty and invalid query (60.45673ms)
+✔ partial update, strict null and atomic validation (58.752886ms)
+✔ assign, reassign, preserve omission and unassign (52.332966ms)
+✔ complete status matrix and CLOSED editing (103.734488ms)
+✔ file persistence, idempotent init and failed PATCH across restart (59.79158ms)
+✔ forbidden properties, invalid JSON and validation precedence (64.592331ms)
+✔ Client pages: stable offsets, totals and literal search (73.418209ms)
+✔ creation validates description boundaries without storing rejected requests (39.946736ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (48.597553ms)
+✔ empty description clears only the description (40.711213ms)
+✔ invalid status bodies leave the entire issue unchanged (49.863992ms)
+✔ invalid creation priority stores no issue across restart (68.02629ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13152.966908
+
+> mini-issue-tracker@1.0.0 test:e2e
+> npm run build && node scripts/e2e.mjs
+
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces --if-present
+
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> backend@1.0.0 build
+> tsc
+
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-CS8-WFH3.js   150.96 kB │ gzip: 51.54 kB
+✓ built in 2.10s
+✔ P1 NestJS: the owner's title and the invited member's description both persist (3706.07648ms)
+ℹ Browser 158.0.8127.0, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+ℹ B PATCH /api/issues/1 {"description":"Description from B"} → 200 {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+ℹ A PATCH /api/issues/1 {"title":"Title from A"} → 200 {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-18T12:03:44.092Z","display_number":1,"status":"OPEN"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:44.092Z"}
+✔ P1: cancel, no changes, both fields and clearing the description (7182.064311ms)
+ℹ Browser 158.0.8127.0, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=5
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=6
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/3 → 404
+ℹ A POST /api/projects/3/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/3 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/3 → 200
+ℹ Two distinct contexts, project_id=3, owner=5, member=6
+ℹ A POST /api/projects/3/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ A GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ PATCH requests after cancel, unmodified and reverted forms: 0
+ℹ A PATCH /api/issues/2 {"title":"Two edits","description":"  Keep spaces  "} → 200 {"id":2,"display_number":1,"title":"Two edits","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Two edits","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ A PATCH /api/issues/2 {"description":""} → 200 {"id":2,"display_number":1,"title":"Two edits","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Two edits","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ A PATCH /api/issues/2 {"title":"New title"} → 200 {"id":2,"display_number":1,"title":"New title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"New title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ A PATCH /api/issues/2 {"description":"New description"} → 200 {"id":2,"display_number":1,"title":"New title","description":"New description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"New title","description":"New description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:48.141Z"}
+✔ P1: reopening IN_PROGRESS, CLOSED editing and separate assignee/priority updates (3790.185836ms)
+ℹ Browser 158.0.8127.0, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=7
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=8
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/4 → 404
+ℹ A POST /api/projects/4/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/4 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/4 → 200
+ℹ Two distinct contexts, project_id=4, owner=7, member=8
+ℹ A POST /api/projects/4/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status IN_PROGRESS
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"IN_PROGRESS","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status OPEN
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status CLOSED
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3 {"title":"Updated while closed"} → 200 {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3 {"assignee_id":8} → 200
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":8,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3 {"priority":"high"} → 200
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ A PATCH /api/issues/3 {"description":"Still closed"} → 200 {"id":3,"display_number":1,"title":"Updated while closed","description":"Still closed","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Still closed","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-18T12:03:55.324Z"}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15483.749074
+✔ P9 | open cards converge, preserve draft and do not duplicate replies (31421.683941ms)
+ℹ Browser 158.0.8127.0, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:59.556Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:03:59.556Z"}
+ℹ A GET /api/issues/1/comments → 200
+ℹ B open thread expected=1 actual=1
+ℹ A open thread expected=1 actual=1
+ℹ A GET /api/issues/1/comments → 200
+ℹ A open thread expected=22 actual=22
+ℹ B GET /api/issues/1/comments → 200
+ℹ B open thread expected=22 actual=22
+ℹ 22 distinct comments in server order in both contexts, including a full intervening page.
+✔ P10 | LR2 profile, project, search and registration match actual Zod limits (1178.008366ms)
+ℹ API accepted 80/500/500/120 code points, rejected +1. Registration password 7/128/129 -> 422/201/422.
+ℹ Registration form retained 80/80 and 128/128 code points.
+ℹ Full values from Vue matched API reads for profile and project.
+✔ P7 | Swagger UI loads local assets and executes GET /health through the proxy (689.310485ms)
+ℹ Swagger UI rendered 34 operations. GET /api/health 200. No third-party requests.
+✔ P10 | actual typing in create, edit and comment controls, validation and GET (3328.166932ms)
+ℹ Browser 158.0.8127.0, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=7
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=8
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/5 → 404
+ℹ A POST /api/projects/5/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/5 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/5 → 200
+ℹ Two distinct contexts, project_id=5, owner=7, member=8
+ℹ A POST /api/projects/5/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:04:33.937Z"}
+ℹ A GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-18T12:04:33.937Z"}
+ℹ Typed 120 code points, retained 120
+ℹ Typed 2001 code points, retained 2001
+ℹ Typed 2000 code points, retained 2000
+ℹ B GET /api/issues/3 → 200
+ℹ Typed 2 code points, retained 2
+ℹ Typed 121 code points, retained 121
+ℹ Typed 123 code points, retained 123
+ℹ Typed 2000 code points, retained 2000
+ℹ B GET /api/issues/2 → 200
+ℹ Typed 1001 code points, retained 1001
+ℹ Typed 1000 code points, retained 1000
+ℹ B GET /api/issues/2/comments → 200
+ℹ Three valid writes only. Exact cross-session GET for title, description and comment.
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38133.056988
+Read-only SQLite: exact titles and descriptions on both created and edited issues, one matching comment with edge spaces and combining mark.
+
+exit=0

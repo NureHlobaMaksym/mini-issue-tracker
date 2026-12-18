@@ -1,0 +1,133 @@
+2026-12-17T18:36:07.916+00:00
+Static inspection only. No NestJS launch.
+$ git rev-parse lab02-final^{commit}
+90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Exit code: 0
+$ git show lab02-final:frontend/src/components/issues/EditIssueDialog.vue [exit 0, selected lines]
+  8      ><form class="panel-body issue-form" @submit.prevent="save">
+  9        <AppInput
+ 10          v-model="draft.title"
+ 11          label="Назва"
+ 12          :maxlength="limits.issueTitle.max"
+ 13          :minlength="limits.issueTitle.min"
+ 14          required
+ 15          :disabled="saving"
+ 16        /><AppInput
+ 17          v-model="draft.description"
+ 18          label="Опис"
+ 19          multiline
+ 20          :rows="5"
+$ git show lab02-final:frontend/src/components/issues/IssueDetail.vue [exit 0, selected lines]
+ 20        <div class="detail-badges">
+ 21          <StatusBadge :status="selected.status" /><AppSelect
+ 22            v-model="detailPriority"
+ 23            variant="badge"
+ 24            :options="priorityOptions"
+ 42        <div class="detail-properties">
+ 43          <AppSelect
+ 44            v-model="detailAssignee"
+ 45            variant="assignee"
+$ git show lab02-final:frontend/src/hooks/use-workspace.ts [exit 0, selected lines]
+ 95      }
+ 96    }
+ 97    function edit() {
+ 98      if (!selected.value) return;
+ 99      Object.assign(draft, issueService.draft(selected.value));
+100      editing.value = true;
+101      detailError.value = "";
+118      detailError.value = issueService.validate(draft);
+119      if (detailError.value) return;
+120      saving.value = true;
+121      try {
+122        const wasCreating = creating.value;
+123        const issue = creating.value
+124          ? await issueService.create(project.id, draft)
+125          : await issueService.patch(selected.value!.id, {
+126              title: draft.title,
+127              description: draft.description,
+128            });
+129        selected.value = wasCreating ? null : issue;
+130        creating.value = false;
+131        editing.value = false;
+132        notify("Заявку збережено");
+133        await list.refresh();
+134      } catch (e) {
+135        detailError.value = (e as Error).message;
+195    async function patch(changes: Parameters<typeof issueService.patch>[1]) {
+196      if (!selected.value || saving.value) return;
+197      saving.value = true;
+198      detailError.value = "";
+199      try {
+200        selected.value = await issueService.patch(selected.value.id, changes);
+201        await list.refresh();
+202      } catch (e) {
+203        detailError.value = (e as Error).message;
+204      } finally {
+205        saving.value = false;
+206      }
+207    }
+208    const detailAssignee = computed({
+209      get: () =>
+210        selected.value?.assignee_id ? String(selected.value.assignee_id) : "",
+211      set: (value: string) =>
+212        void patch({ assignee_id: value ? Number(value) : null }),
+213    });
+214    const detailPriority = computed({
+215      get: () => selected.value?.priority ?? ISSUE_PRIORITY.MEDIUM,
+216      set: (value: string) =>
+217        void patch({ priority: value as Issue["priority"] }),
+218    });
+$ git show lab02-final:frontend/src/services/issue.service.ts [exit 0, selected lines]
+ 32      httpService.request<User[]>(`/projects/${projectId}/users`),
+ 33    create: (projectId: number, draft: IssueDraft) =>
+ 34      httpService.request<Issue>(`/projects/${projectId}/issues`, {
+ 35        method: "POST",
+ 36        body: JSON.stringify({
+ 37          title: draft.title,
+ 38          description: draft.description,
+ 39          priority: draft.priority,
+ 40          assignee_id: draft.assignee_id,
+ 41        }),
+ 57    patch: (id: number, changes: Partial<IssueDraft>) =>
+ 58      httpService.request<Issue>(`/issues/${id}`, {
+ 59        method: "PATCH",
+ 60        body: JSON.stringify(changes),
+ 61      }),
+$ git show lab02-final:backend/src/modules/issues/issue.controller.ts [exit 0, selected lines]
+111    @Patch("issues/:id")
+112    update(
+113      @Req()
+114      request: FastifyRequest,
+115      @Param("id")
+116      id: string,
+117      @Body()
+118      body: unknown,
+119    ) {
+120      validateQuery(request);
+121      const issueId = parseId(id),
+122        data = parse(updateIssueSchema, body);
+123      return this.service.update(issueId, request.identity!, data);
+124    }
+$ git show lab02-final:backend/src/modules/issues/issue.service.ts [exit 0, selected lines]
+ 87    update(id: number, identity: Identity, data: UpdateIssue) {
+ 88      return this.database.run(async (manager) => {
+ 89        const issue = await this.require(manager, id, identity);
+ 90        if (
+ 91          data.assignee_id !== undefined &&
+ 92          data.assignee_id !== null &&
+ 93          !(await manager.getRepository(ProjectMemberEntity).existsBy({
+ 94            project_id: issue.project_id,
+ 95            user_id: data.assignee_id,
+ 96          }))
+ 97        )
+ 98          throw validationError(
+ 99            "Виконавець не є учасником цього проєкту.",
+100            "body.assignee_id",
+101          );
+102        return this.repository.update(manager, id, data);
+103      });
+$ git show lab02-final:backend/src/modules/issues/issue.repository.ts [exit 0, selected lines]
+ 67    async update(manager: EntityManager, id: number, data: UpdateIssue) {
+ 68      await manager.getRepository(IssueEntity).update({ id }, data);
+ 69      return this.view(manager, (await this.find(manager, id))!);
+ 70    }

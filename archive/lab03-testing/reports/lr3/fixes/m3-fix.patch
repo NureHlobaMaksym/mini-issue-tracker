@@ -1,0 +1,21 @@
+diff --git a/backend/src/modules/issues/issue.repository.ts b/backend/src/modules/issues/issue.repository.ts
+index f6f4f32755eb1b61238351c0aa6821eb3be51486..551b993c44b048969ffcf9032e2f045fa191734e 100644
+--- a/backend/src/modules/issues/issue.repository.ts
++++ b/backend/src/modules/issues/issue.repository.ts
+@@ -15,9 +15,14 @@ export class IssueRepository {
+   create(data: CreateIssue): Issue {
+     const result = this.db
+       .prepare(
+-        `INSERT INTO issues (title, description, priority, created_at) VALUES ('${data.title.replaceAll("'", "")}', ?, ?, ?)`,
++        "INSERT INTO issues (title, description, priority, created_at) VALUES (?, ?, ?, ?)",
+       )
+-      .run(data.description, data.priority, new Date().toISOString());
++      .run(
++        data.title,
++        data.description,
++        data.priority,
++        new Date().toISOString(),
++      );
+     return this.find(Number(result.lastInsertRowid))!;
+   }
+   update(id: number, data: UpdateIssue): Issue {

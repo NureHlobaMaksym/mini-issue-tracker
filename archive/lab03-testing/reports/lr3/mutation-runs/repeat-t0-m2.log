@@ -1,0 +1,35 @@
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:26672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (642.4824ms)
+✔ T12: missing issue, CLOSED allows comments (25.9295ms)
+(node:36496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (622.72ms)
+✔ T02: Unicode title boundary 2 (23.5208ms)
+✔ T02: Unicode title boundary 3 (23.2106ms)
+✔ T02: Unicode title boundary 120 (22.3613ms)
+✔ T02: Unicode title boundary 121 (19.185ms)
+✔ T03: list and details, missing and invalid IDs (26.4305ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (28.7035ms)
+✔ T07: partial update, strict null and atomic validation (26.3715ms)
+✔ T08: assign, reassign, preserve omission and unassign (28.0031ms)
+✔ T09–T10: complete status matrix and CLOSED editing (49.2869ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (31.242ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (22.5364ms)
+✔ Client pages: stable offsets, totals and literal search (48.5932ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1582.9279

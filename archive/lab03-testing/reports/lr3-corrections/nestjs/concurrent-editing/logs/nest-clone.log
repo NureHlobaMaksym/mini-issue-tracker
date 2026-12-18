@@ -1,0 +1,8 @@
+UTC 2026-12-17T18:49:51.092+00:00
+Working directory: <ROOT>
+$ git clone --no-checkout --no-hardlinks --no-tags --local . <TEMP>\nest
+Cloning into '<TEMP>\nest'...
+done.
+
+Exit code: 0
+UTC 2026-12-17T18:49:51.513+00:00

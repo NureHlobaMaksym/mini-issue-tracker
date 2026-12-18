@@ -1,0 +1,7 @@
+2026-12-17T18:35:58.074+00:00
+$ node frontend/node_modules/typescript/bin/tsc -p <TOOLS>\tsconfig.json --listFilesOnly
+Filtered to frontend/tests-corrections/ from 419 files:
+frontend/tests-corrections/workspace.ts
+frontend/tests-corrections/concurrent-editing.test.ts
+frontend/tests-corrections/editing.test.ts
+Exit code: 0

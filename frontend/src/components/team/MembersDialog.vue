@@ -11,7 +11,7 @@
         icon="Search"
         placeholder="Пошук учасників"
         aria-label="Пошук учасників"
-        :maxlength="limits.search"
+        :search-limit="limits.search"
       />
       <div class="members-list">
         <div v-for="user in model.items" :key="user.id" class="member-row">

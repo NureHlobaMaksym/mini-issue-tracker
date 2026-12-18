@@ -1,0 +1,50 @@
+UTC 2026-12-17T18:35:48.900+00:00
+Working directory: project root
+$ node frontend/node_modules/typescript/bin/tsc -p <TOOLS>\tsconfig.json --showConfig
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "strict": true,
+        "skipLibCheck": true,
+        "lib": [
+            "es2022",
+            "dom",
+            "dom.iterable"
+        ],
+        "types": [
+            "node"
+        ],
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "typeRoots": [
+            "<ROOT>/node_modules/@types"
+        ],
+        "paths": {
+            "playwright-core": [
+                "./node_modules/playwright-core/index"
+            ]
+        },
+        "allowSyntheticDefaultImports": true,
+        "resolvePackageJsonExports": true,
+        "resolvePackageJsonImports": true,
+        "resolveJsonModule": true,
+        "useDefineForClassFields": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strictBindCallApply": true,
+        "strictPropertyInitialization": true,
+        "strictBuiltinIteratorReturn": true,
+        "alwaysStrict": true,
+        "useUnknownInCatchVariables": true
+    },
+    "include": [
+        "<ROOT>/frontend/tests-corrections/*.ts"
+    ]
+}
+
+Exit code: 0
+UTC 2026-12-17T18:35:48.987+00:00

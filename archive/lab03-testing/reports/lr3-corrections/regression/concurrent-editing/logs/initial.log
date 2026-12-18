@@ -1,0 +1,39 @@
+2026-12-17T18:26:59.915+00:00
+$ git status --short --branch -uall
+## lab03-testing...origin/lab03-testing
+?? backend/tests-corrections/issue-id.test.ts
+?? backend/tests-corrections/priority.test.ts
+?? backend/tsconfig.corrections.json
+?? docs/lab-03-addendum.md
+?? reports/lr3-corrections/.gitattributes
+?? reports/lr3-corrections/README.md
+?? reports/lr3-corrections/audit/README.md
+?? reports/lr3-corrections/audit/baseline.log
+?? reports/lr3-corrections/audit/integrity.log
+?? reports/lr3-corrections/logs/build.log
+?? reports/lr3-corrections/logs/check-backend-corrections.log
+?? reports/lr3-corrections/logs/check-corrections.log
+?? reports/lr3-corrections/logs/check.log
+?? reports/lr3-corrections/logs/control-after.log
+?? reports/lr3-corrections/logs/control-before.log
+?? reports/lr3-corrections/logs/control-fail.log
+?? reports/lr3-corrections/logs/control-install.log
+?? reports/lr3-corrections/logs/control-t1.log
+?? reports/lr3-corrections/logs/install.log
+?? reports/lr3-corrections/logs/lint-corrections.log
+?? reports/lr3-corrections/logs/lint.log
+?? reports/lr3-corrections/logs/regression.log
+?? reports/lr3-corrections/logs/t1.log
+?? reports/lr3-corrections/logs/type-scope.log
+?? reports/lr3-corrections/sensitivity/control.log
+?? reports/lr3-corrections/sensitivity/priority-no-write.patch
+Exit code: 0
+Tracked and index diffs empty. 244 raw files and all refs match stage 1 baseline.
+Scanned 26 UTF-8 files for absolute local paths, common credential formats, binary bytes and temporary artifacts. No hits.
+Checked attribute scopes:
+reports/lr3-corrections/logs/control-fail.log: text: set
+reports/lr3-corrections/logs/control-fail.log: eol: lf
+reports/lr3-corrections/sensitivity/priority-no-write.patch: text: set
+reports/lr3-corrections/sensitivity/priority-no-write.patch: eol: lf
+Stage 1 SHA-256 manifest digest = 2b89b00fdf13722ae3ee6bf344db68c888f99d9a3a8eaf96b5e279e0fe776f49
+Stage 1: 15/15 log exit codes verified, sole expected failure = control-fail.log.

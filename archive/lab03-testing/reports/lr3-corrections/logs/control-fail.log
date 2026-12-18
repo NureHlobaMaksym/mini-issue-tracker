@@ -1,0 +1,40 @@
+UTC 2026-12-17T14:09:51.830+00:00
+Working directory: isolated export of 1874968
+$ node --import tsx --test backend/tests-corrections/priority.test.ts
+(node:36304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ AC-03-07: priority-only PATCH persists medium -> high -> low (621.0782ms)
+ℹ GET /issues/1 before: {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"medium","assignee_id":2,"created_at":"2026-12-17T14:09:53.034Z"}
+ℹ PATCH /issues/1 priority=high: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T14:09:53.034Z"}
+ℹ GET /issues/1: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"medium","assignee_id":2,"created_at":"2026-12-17T14:09:53.034Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1194.8965
+
+✖ failing tests:
+
+test at backend\tests-corrections\priority.test.ts:1:109
+✖ AC-03-07: priority-only PATCH persists medium -> high -> low (621.0782ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'medium' !== 'high'
+  
+      at TestContext.<anonymous> (<ROOT>\backend\tests-corrections\priority.test.ts:59:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'medium',
+    expected: 'high',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Exit code: 1
+UTC 2026-12-17T14:09:53.079+00:00

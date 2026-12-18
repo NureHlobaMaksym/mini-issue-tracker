@@ -1,0 +1,147 @@
+UTC 2026-12-17T22:11:37.032+00:00
+$ python -u replay.py --repo <CLONE> --browser <CHROME> --phase before
+Verified input manifest SHA-256 fdf5cbf64fb9ee2de7dd69392511803b0566632b27006bbb69f4f29235ce9f81
+Verified test, fixture, configuration, tooling lock and patch.
+$ npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+added 4 packages in 1s
+Exit 0
+$ npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+added 15 packages in 1s
+Exit 0
+$ node node_modules/typescript/bin/tsc -p tsconfig.json
+
+Exit 0
+BEFORE 90910cad0267ac2a63dc4e8c9caf1274a48dd907 node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331
+Verified in container 1 files, batch SHA-256 90825153e7eba8f3e0e37fdc30cf022899a5568f69710c189d267e6f49495278
+$ docker exec <CID> git apply --no-index --check fix.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index fix.patch
+
+Exit 0
+Stage 3 hook d612ce77971ccaf44606afba35f7a75902690892f14cc6ce3582317b8afdb801
+Verified in container 4 files, batch SHA-256 4837cb20aea447cd76e2b8f7f338ce499c60c2461a4f42920db8e96bcc653db0
+$ docker exec <CID> node --version
+v24.12.0
+Exit 0
+$ docker exec <CID> npm --version
+11.6.2
+Exit 0
+$ docker exec <CID> npm ci --no-audit --no-fund --fetch-retries=2
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 276 packages in 40s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+Exit 0
+$ docker exec <CID> npm run setup:env
+
+> mini-issue-tracker@1.0.0 setup:env
+> node scripts/ensure-env.mjs
+Exit 0
+Verified in container 11 files, batch SHA-256 7eb78c496fd79cd6a7cb4d8e31597049f7c95962dc551f9f37096f84b227c6a3
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-remaining/numbering.test.ts tests-remaining/unicode.test.ts
+✖ P8 | search #2 keeps the original issue after soft deletion, creation and restart (364.153303ms)
+ℹ before #2 expected id=2, actual ids=2
+ℹ after DELETE #2 expected id=2, actual ids=3
+✔ P8 | two projects, two sessions, repeated concurrent POST and restart (411.022996ms)
+ℹ Batch 1: 18 unique IDs. Both projects verified.
+ℹ Batch 2: 34 unique IDs. Both projects verified.
+ℹ Batch 3: 50 unique IDs. Both projects verified.
+ℹ Batch 4: 66 unique IDs. Both projects verified.
+ℹ Batch 5: 82 unique IDs. Both projects verified.
+✔ P10 | code points, no normalization, UTF-8 round trip after SQLite restart (410.074179ms)
+ℹ Title 2/3/120/121, description 2000/2001, comment 1000/1001. Full GET and restart preserved apostrophes, combining marks, emoji and edge spaces.
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3176.479989
+
+[duplicate failure report and stack traces omitted]
+Exit 1
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-remaining/contract.test.ts
+✖ P6 | README links the current guide and the guide lists the actual Nest operations (210.074888ms)
+ℹ Nest operations=34 guide rows=0 README link=false
+✖ P7 | interactive docs and the generated OpenAPI document are public (59.089715ms)
+ℹ /docs -> 404
+ℹ /docs/ -> 404
+ℹ /docs/json -> 404
+✖ P7 | check generated routes, query and path parameters, auth, schemas and real responses (29.1341ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1196.208429
+
+[duplicate failure report and stack traces omitted]
+Exit 1
+$ docker exec <CID> npm run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+> backend@1.0.0 build
+> tsc
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-REY54nmk.js   150.76 kB │ gzip: 51.40 kB
+✓ built in 1.75s
+Exit 0
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3001 -e DATABASE_PATH=/tmp/browser-5174.db -e ALLOWED_ORIGINS=http://127.0.0.1:63758 <CID> node backend/dist/server.js
+
+Exit 0
+$ docker exec -d -e API_TARGET=http://127.0.0.1:3001 <CID> node node_modules/vite/bin/vite.js preview frontend --host 0.0.0.0 --port 5174 --strictPort
+
+Exit 0
+Frontend 200. Anonymous /api/auth/me 401.
+$ node --test --test-concurrency=1 --test-reporter=spec comments.test.ts unicode-ui.test.ts extensions.test.ts swagger.test.ts
+✖ P9 | open cards converge, preserve draft and do not duplicate replies (18717.2507ms)
+ℹ B open thread expected=1 actual=1
+ℹ A open thread expected=1 actual=0
+✖ P10 | LR2 profile, project, search and registration match actual Zod limits (1024.1528ms)
+ℹ API accepted 80/500/500/120 code points, rejected +1. Registration password 7/128/129 -> 422/201/422.
+ℹ Registration form retained 40/80 and 80/128 code points.
+✖ P7 | Swagger UI loads local assets and executes GET /health through the proxy (447.2291ms)
+✖ P10 | actual typing in create, edit and comment controls, validation and GET (2298.4535ms)
+ℹ Typed 120 code points, retained 60
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24229.6696
+
+[duplicate failure report and stack traces omitted]
+Exit 1
+Removed disposable container
+Verified before on 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+
+Exit 0
+UTC 2026-12-17T22:13:19.892+00:00

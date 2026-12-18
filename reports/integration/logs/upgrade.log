@@ -1,0 +1,8 @@
+$ docker exec -w /work -e LR3_BROWSER_PATH=/tmp/chromium -e LD_LIBRARY_PATH=/tmp/al/lib lr3-ci-tg49vto6 node scripts/check-upgrade.mjs /old
+90910ca after DELETE 1: id=2 #1, id=3 #2, search #2 -> id=3
+Closed database copied and SHA-256 verified: 966ddb619e770747f2c256d127037bc66436701d229b5a436e67bbd592f30507
+upgrade id=2 #2, id=3 #3, search #2 -> id=2. Session, login, owner, members, invitation, issue data and comments OK
+restart id=2 #2, id=3 #3, search #2 -> id=2. Session, login, owner, members, invitation, issue data and comments OK
+Original unchanged
+
+exit=0

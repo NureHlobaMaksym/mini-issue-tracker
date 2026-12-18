@@ -1,0 +1,6 @@
+$ npm.cmd ci --workspace frontend --include-workspace-root=false --no-fund --no-audit
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 56 packages in 8s
+
+exit=0

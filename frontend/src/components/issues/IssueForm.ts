@@ -1,4 +1,3 @@
-import { FIELD_LIMITS } from "../../constants/field-limits";
 import { defineComponent } from "vue";
 import AppInput from "../ui/AppInput.vue";
 import AppSelect from "../ui/AppSelect.vue";
@@ -11,7 +10,6 @@ export default defineComponent({
     return {
       workspace: useWorkspaceContext(),
       priorityOptions: PRIORITY_OPTIONS,
-      limits: FIELD_LIMITS,
     };
   },
 });

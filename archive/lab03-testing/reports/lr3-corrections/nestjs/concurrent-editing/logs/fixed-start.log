@@ -1,0 +1,7 @@
+UTC 2026-12-17T18:57:49.155+00:00
+Working directory: <TEMP>
+$ docker run --rm -d --name lr3-nest-8tavvd5z-fixed --log-driver none --publish 127.0.0.1::5173 -w /project node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331 sleep infinity
+12820e66ad4d5227a8ad7106b366a07e05b8ec50caa4b691592f14fd773c52bf
+
+Exit code: 0
+UTC 2026-12-17T18:57:50.103+00:00

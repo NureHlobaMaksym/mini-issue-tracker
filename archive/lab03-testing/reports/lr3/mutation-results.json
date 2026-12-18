@@ -1,0 +1,4415 @@
+{
+  "commits": {
+    "R0": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+    "T1": "6f6007a460f350b74d2c0c37f854fd462266d36a",
+    "M1": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+    "M2": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+    "M3": "bd4c77cf0c49df489782819b48cd8d5a549cad93"
+  },
+  "preflight": {
+    "T1": {
+      "status": [
+        "?? reports/lr3/mutations-preparation.md",
+        "?? reports/lr3/mutations/candidate-m1.json",
+        "?? reports/lr3/mutations/candidate-m2.json",
+        "?? reports/lr3/mutations/candidate-m3.json",
+        "?? reports/lr3/mutations/m1-candidate-build.log",
+        "?? reports/lr3/mutations/m1-final.log",
+        "?? reports/lr3/mutations/m1-r0-build.log",
+        "?? reports/lr3/mutations/m1.patch",
+        "?? reports/lr3/mutations/m2-candidate-build.log",
+        "?? reports/lr3/mutations/m2-final.log",
+        "?? reports/lr3/mutations/m2-r0-build.log",
+        "?? reports/lr3/mutations/m2.patch",
+        "?? reports/lr3/mutations/m3-candidate-build.log",
+        "?? reports/lr3/mutations/m3-final.log",
+        "?? reports/lr3/mutations/m3-r0-build.log",
+        "?? reports/lr3/mutations/m3.patch",
+        "?? reports/lr3/mutations/mutant-m1.json",
+        "?? reports/lr3/mutations/mutant-m2.json",
+        "?? reports/lr3/mutations/mutant-m3.json",
+        "?? reports/lr3/mutations/r0-m1.json",
+        "?? reports/lr3/mutations/r0-m2.json",
+        "?? reports/lr3/mutations/r0-m3.json",
+        "?? scripts/lr3/mutation-control.cjs",
+        "?? scripts/lr3/run-mutation-experiment.cjs"
+      ],
+      "tests": {
+        "backend/tests/comments.test.ts": {
+          "blob": "50c0dacb37d5c0087292191436efa63188001844",
+          "sha256": "b4efe93942e6967a34771c404423f9658011ec5aee1f5d3294421f195a410ccd",
+          "lfSha256": "11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a"
+        },
+        "backend/tests/context.ts": {
+          "blob": "9e5ba4491f47242635bcf80419c25aa281e15b6f",
+          "sha256": "c6070937b81951d1a50c49597f61ce84ea186c89d92d75df87fb51b9db83ea28",
+          "lfSha256": "33d427c28339d4db4a41d60129e0c769dcf989d0e41a62a8ff144088557ef5d3"
+        },
+        "backend/tests/issues.test.ts": {
+          "blob": "1b3a889ea9cfdb3074aff141ba706093159dc54d",
+          "sha256": "9d4dd1403bacc255d5665fffcfad539a35780914e07e456070b3abdf200a7c0e",
+          "lfSha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+        },
+        "backend/tests/lr3-ai.test.ts": {
+          "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd",
+          "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285",
+          "lfSha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+        },
+        "backend/tests/lr3-supplemental.test.ts": {
+          "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6",
+          "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51",
+          "lfSha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+        }
+      },
+      "draft": {
+        "blob": "f02be1e444b44205802feec7ac761b6cfa750496",
+        "sha256": "f5dec016c9bc4c8f45a03cf7261a5e4f45fea140eb71d15a3a3d04671b85d22a",
+        "lfSha256": "f5dec016c9bc4c8f45a03cf7261a5e4f45fea140eb71d15a3a3d04671b85d22a"
+      },
+      "config": {
+        ".nvmrc": {
+          "blob": "a45fd52cc5891570d6299fab38643103c3955474",
+          "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53",
+          "lfSha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+        },
+        "backend/package.json": {
+          "blob": "ff6db8bf19fd955a059124252c0ff252ba25ca29",
+          "sha256": "8e0f30effd70be56988bcf66e7784c8d550396351613d3b9bb879235550c604c",
+          "lfSha256": "682a91a15d5d355e6a8bd1417381e81fc0e603bfd6449e0d0e87abf23ca37b25"
+        },
+        "backend/tsconfig.json": {
+          "blob": "d5cc0388871f1e84de35fc6eb8d089a9dd9e7546",
+          "sha256": "9741627f69be443927203662e8a31beb71afac06d270c74e3d1110c78f96abfd",
+          "lfSha256": "404187f58afcd763c3b7117d2664153d101b54542e8a9f199c9ac2fea039cf93"
+        },
+        "backend/tsconfig.tests.json": {
+          "blob": "709ad3f1d0ca3dc5a49bf1c660e0d3706294be54",
+          "sha256": "64c55bde940bf182e21c282cead74d5a35329aa6d1b002e9896488f4af1f1a52",
+          "lfSha256": "fcb440046bb57d42a2c1976aece808221a85a485ca3b43885926f123509250db"
+        },
+        "frontend/package.json": {
+          "blob": "a3af29ab261bd1b46290e5f9b729d8be072b7281",
+          "sha256": "ee5a67784b07ada505119494017e35e8ffa62ae4cc5efe59f11e4ec046b5a5fb",
+          "lfSha256": "5cac84369eaa809bf5da732d9c1c205f76699d1ec07f03f4693f9cc747bc644f"
+        },
+        "frontend/tsconfig.json": {
+          "blob": "616fc925531b69656c4fbe2028d4b7e00bfd20ed",
+          "sha256": "30ce456082dcbcc0b7ca235807d3cf70d98cdeacae150114883f730c38d6d5d2",
+          "lfSha256": "30ce456082dcbcc0b7ca235807d3cf70d98cdeacae150114883f730c38d6d5d2"
+        },
+        "package-lock.json": {
+          "blob": "418d55c562ba8f0da733e9891d5ecaabbee0df76",
+          "sha256": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac",
+          "lfSha256": "a3692f4f6eff06c3fae943f7071e6c5d704f944808f2cfeefdbf57f38e839acb"
+        },
+        "package.json": {
+          "blob": "68f9272693a5e9ed374301ebcdbbe34d5e9e918b",
+          "sha256": "d795a209283c557cda4ab409bedb08b861fe629b9561127ee94342382376048d",
+          "lfSha256": "2cec57f10faf9ba9358f6ebd4f73a15ac8a06a53e927e66655030a5ea91a15df"
+        }
+      },
+      "sourceSha256": "6f918aad57d3150dee90e04ea4ff542c8a583024d74dff4bc654f70a337d7329"
+    },
+    "M1": {
+      "branch": "lab03-m1",
+      "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+      "parent": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+      "status": [],
+      "changes": [
+        "backend/src/modules/issues/constants/status-transitions.ts"
+      ],
+      "tree": "afa1a7e90f8084816c1c090d93c774a5f028d12f",
+      "source": {
+        "backend/src/api-documentation.ts": {
+          "blob": "3bf8b4acdc19f7baa0fdda59d70a2b12aa95f1ca",
+          "sha256": "f81b624e74ed6325ee15b863f01e607c3464d05364016284f76f5f539cce8d8a",
+          "lfSha256": "1cd15c86939f3000a7d0c01925c3ae46e518899f75c42fe99bcd73700678a1c1"
+        },
+        "backend/src/app.ts": {
+          "blob": "bfe6cea0448d704f9f3df3253c7e46e56b1c6d3f",
+          "sha256": "f9dd88fba5c9bcd5f0bd55ed0cf6790b6462dde0a76c0e152b54ad73cf910c52",
+          "lfSha256": "2d94474ccfa0509af3b928c4c91868d9ec055f78bcb6f91270bead7e0b158d92"
+        },
+        "backend/src/database/database.ts": {
+          "blob": "65f75435905b42212f4500637e09862f2be0cd23",
+          "sha256": "54450d8c3f0591f44f2159e4e6fa211e281607e591ee43ecce567ac48ef49daa",
+          "lfSha256": "11b76dfdd18416f88612aebc4b968b0ca62c2d4a5b0d68ce2942adc54b9d5f7f"
+        },
+        "backend/src/modules/comments/comment.controller.ts": {
+          "blob": "837555d8a03542301c7e27ba68636f6e6b16d619",
+          "sha256": "ffee2caec68a202003dc609b47fa55f76b6b8708a9e18f7c2f1f1845c97779eb",
+          "lfSha256": "fc704b3d1d36f7b1666043c3e06c9531e28685e2ad1898643d9358277d034434"
+        },
+        "backend/src/modules/comments/comment.repository.ts": {
+          "blob": "781073d7222c1a4c523830e622b84a3f2b3d688c",
+          "sha256": "459b4035d41b05344c712c2b77f3f292e4d662db897259e35c4dedd1dfb75839",
+          "lfSha256": "01ebd2c3d2534851facaa234bb6d40367fa25525c1f5c3a40a651418f4631596"
+        },
+        "backend/src/modules/comments/comment.service.ts": {
+          "blob": "e41d4c841319bf2de380b6a1c68451807d7722f5",
+          "sha256": "c3d18fba6ae8dbedb0c68b55f3e73fa9e50d908c46188b5751c1b063c3be7df1",
+          "lfSha256": "f341e47551ee9472d10c00119e88b3be8355a87ee41364f105bfd6e52f859b34"
+        },
+        "backend/src/modules/comments/interfaces/comment.interface.ts": {
+          "blob": "38686c7f980b56b950b56df44b080c88de9dfb24",
+          "sha256": "fe0e9aeb6d4f999674c1392b771f701b766b8eebd47244bc961261fd771b0bda",
+          "lfSha256": "5bdbd0cbd07fccf839a1efb7ae8c6d5f4e66c40b419e989ed506f57214037aff"
+        },
+        "backend/src/modules/comments/schemas/create-comment.schema.ts": {
+          "blob": "5d511114211825ac8ef84f2fc1106c3c7f266b2e",
+          "sha256": "b410df4df54e9eaf34ab2422d860109a95e8e34d78b9cfe8df15b0da4dec2dd7",
+          "lfSha256": "287cf40ce18168a5bb3e0375da7da45318cb5e0e9a9fa1aca07cfc58ad6a6b56"
+        },
+        "backend/src/modules/health/health.controller.ts": {
+          "blob": "55647464d0443b4a8d533d002a01eefd2d0604ee",
+          "sha256": "5f944531104656463ac8af80e106657871efb4f508b74a3ff59925c1642405ee",
+          "lfSha256": "7e180fb8ea6d2fe9074491e0498a60de30c5a59fc8a10331838b457ae7653891"
+        },
+        "backend/src/modules/issues/constants/issue-priorities.ts": {
+          "blob": "d0c6a1985119de2b55d4a464c55feafcdd351d01",
+          "sha256": "ef36858f32594a24f833484e98b7cbb4786001669934c9897a21f1e29cc10aaa",
+          "lfSha256": "59afa7e659812d1da21b5ca8568177eac79b4c0cd4a524b90e38656e6bc455ea"
+        },
+        "backend/src/modules/issues/constants/issue-statuses.ts": {
+          "blob": "9e1af306645000859d532cdca8c6e734c50be121",
+          "sha256": "799b3e8e1d22fc8edfc81c571d599dd1eb69160e71c7330220b7a22204174a92",
+          "lfSha256": "9e532b3d79456fa27add191665ebf438a58dac6576c82bf3ea81cfba5923e8eb"
+        },
+        "backend/src/modules/issues/constants/status-transitions.ts": {
+          "blob": "7bb0cb65b42e00ff22ebaa1d4c69fde0abcf877a",
+          "sha256": "abe7cd36817d59cadd5e85781b96bef767bb1c451494a5fcbd8f86578f9e733b",
+          "lfSha256": "a8b86744c830890db86a862a3bdbb54944c08dff1cd06af61837d25a826b1f08"
+        },
+        "backend/src/modules/issues/interfaces/issue.interface.ts": {
+          "blob": "d3d4e80b141c507d600095e1b4e739bb0f613a04",
+          "sha256": "aca7d19be29c08678163148f90d520815efb03ef2deb4b6134b2467fbdaa6f4d",
+          "lfSha256": "b4a8d21cc5ae279b898e378f313beb024aa6e2abd7f3cb5ed8f14618b022af0b"
+        },
+        "backend/src/modules/issues/issue.controller.ts": {
+          "blob": "7fa3bfceff76e232045415737f22afbb2c44d842",
+          "sha256": "72236b7f53a447e2fb6cfee43c4b22d51af6a1ece53831a3173f2afcca66a4d5",
+          "lfSha256": "50262e6914d98ac362795529830430b12571dd62956fc10ac28ba152a3173973"
+        },
+        "backend/src/modules/issues/issue.repository.ts": {
+          "blob": "551b993c44b048969ffcf9032e2f045fa191734e",
+          "sha256": "aaa91757a2f416790fbb4b1663e0a973147f02294b276b57572c597e5249881d",
+          "lfSha256": "a6d97e789ea03a8ab29b0de7107d4cec6316e6ba7119d047f293d5271b159b9c"
+        },
+        "backend/src/modules/issues/issue.service.ts": {
+          "blob": "9432f0c77296ca4fc32a5b288bf95adc87065835",
+          "sha256": "a414bed40a807a2aecb1f10493f3a3cf305cac51cb2e9ccb4118ffe2c83cc365",
+          "lfSha256": "022b45257b22236f356f2d33ffd81d1ab688513b00eff23b1fd3c5befc3c9716"
+        },
+        "backend/src/modules/issues/schemas/create-issue.schema.ts": {
+          "blob": "a30d8f4c55cbdecb8488285f7c055e6b6faf25c7",
+          "sha256": "c623efeed5b36c8871aec17c1c7d2853839eddec67f43e5404baa0f99ea91fdb",
+          "lfSha256": "188ed62a9e1ecdcdaf785f5565c264b38032a7d8ace7b7b73276cf0269d81fe6"
+        },
+        "backend/src/modules/issues/schemas/issue-fields.ts": {
+          "blob": "a17773d9ebecb34effe57bdd7914792c8a074ce9",
+          "sha256": "0964d6f71fa8ca8c1b1382faa44bfd0b705e03d7fb120c4351095a6cbaf4eebc",
+          "lfSha256": "882d0f05fb28936bf7a685704ee995b30fbce21477e3a423dffb262c79445d75"
+        },
+        "backend/src/modules/issues/schemas/issue-query.schema.ts": {
+          "blob": "fdf9c052bc4666ff016b5ef0c19d69f8d01680eb",
+          "sha256": "ee1c29e7a446bd631a5aa6c8135f9ef7705adadd0d87ec4b5ca31088e7ccb2cd",
+          "lfSha256": "2261995f0e891312cad2cec11eba888b1def4fa931770fe13f56e66f1d1b8e6c"
+        },
+        "backend/src/modules/issues/schemas/update-issue.schema.ts": {
+          "blob": "25e41ba098334853dbf884666d317d6fd5a8d72c",
+          "sha256": "a20e3b5efc5324b3c0193f82922d291ef466ece33b3791c89a53cf0a845997a3",
+          "lfSha256": "aaea16f63b055bc99339f06059da54b06dad70c424f559d4c9433585482f8ed1"
+        },
+        "backend/src/modules/issues/schemas/update-status.schema.ts": {
+          "blob": "1872828b943711224c2e6ad0c6255fdabb428e60",
+          "sha256": "20a28c8bf32845ee135928807b2f7d11b9c575dab91367e5190009a93879858e",
+          "lfSha256": "2fad173eb0d16ec3ab189922e4eaf7c15b5cd4ccb06befdc06390dba02617de2"
+        },
+        "backend/src/modules/users/user.controller.ts": {
+          "blob": "3373fefd76a3e189e5af57842f6be9193e2e0f9e",
+          "sha256": "962d17e3e9898c92b12bbebe9a2f0883348ee4be57ca9b2eb86116a989633871",
+          "lfSha256": "b57126a7c0bafc6c0b86a9f4fafdc871fbe740897bd531f6d1842fef7b1a64f2"
+        },
+        "backend/src/modules/users/user.service.ts": {
+          "blob": "ab4e733e8655e97fc253afe1b8959d718bac49f1",
+          "sha256": "0723cbecee3c886fe0b1a8f6d766b7d476ead795acf64ee284af8e962852f9f3",
+          "lfSha256": "c1d348ce7af9379b838b0b85c14680465decec0c01ba6434e89f6cdb320a965e"
+        },
+        "backend/src/server.ts": {
+          "blob": "a131b5d74760f8d12606bb4a5e16bbdc8a4d1f5b",
+          "sha256": "56987dc02ab735c0a832f286931e8a1adc950ea82bbe6eab714743dae9b7efb0",
+          "lfSha256": "26f299572154f6cc31ad845eb26fc3cb85ee7e13f1a2f3fa259ca039541fefc8"
+        },
+        "backend/src/shared/errors/api-error.ts": {
+          "blob": "4c084390fcd0ea726c84bb989f29eadcceb2d7e4",
+          "sha256": "2f5ccdc73086b88a2ff8c5d27af13c445122e63578ec2099b4e1dfe07fdf2c11",
+          "lfSha256": "2bbe3f86004b1f66ee56da94fbb6dbd2bca7188298f2f0d323f1b2d1f79075d1"
+        },
+        "backend/src/shared/interfaces/page.interface.ts": {
+          "blob": "ef5c65330e8aa169c6a8a7373ecb609b2f34808c",
+          "sha256": "7f5001a1968984775218c746dd216f1a024ed9780741f207bac4e380d5231764",
+          "lfSha256": "046a321ee2f4851d3f080df046cb1568d85d40ccbbcd74a4abb616e4c5ae2b5a"
+        },
+        "backend/src/shared/validation/parse.ts": {
+          "blob": "b034fd2255691e30e6ec4616199c0b111132d687",
+          "sha256": "8b1c39e6b2e89bcb208b1f65f6198448b6b0ac9fcce72e80e0f173c5f2a04fcc",
+          "lfSha256": "42428aa4561dae29a286838675ec99e0e16b150f2d14d21d80e3b7c60b16f543"
+        }
+      },
+      "tests": {
+        "backend/tests/comments.test.ts": {
+          "blob": "50c0dacb37d5c0087292191436efa63188001844",
+          "sha256": "b4efe93942e6967a34771c404423f9658011ec5aee1f5d3294421f195a410ccd",
+          "lfSha256": "11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a"
+        },
+        "backend/tests/context.ts": {
+          "blob": "9e5ba4491f47242635bcf80419c25aa281e15b6f",
+          "sha256": "c6070937b81951d1a50c49597f61ce84ea186c89d92d75df87fb51b9db83ea28",
+          "lfSha256": "33d427c28339d4db4a41d60129e0c769dcf989d0e41a62a8ff144088557ef5d3"
+        },
+        "backend/tests/issues.test.ts": {
+          "blob": "1b3a889ea9cfdb3074aff141ba706093159dc54d",
+          "sha256": "9d4dd1403bacc255d5665fffcfad539a35780914e07e456070b3abdf200a7c0e",
+          "lfSha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+        }
+      },
+      "config": {
+        ".nvmrc": {
+          "blob": "a45fd52cc5891570d6299fab38643103c3955474",
+          "sha256": "f6bca0e7f46a94bd3349fdb86511cbec4a9091e409b62dd2d6b8c1fdb9a3ce00",
+          "lfSha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+        },
+        "backend/package.json": {
+          "blob": "ff6db8bf19fd955a059124252c0ff252ba25ca29",
+          "sha256": "8e0f30effd70be56988bcf66e7784c8d550396351613d3b9bb879235550c604c",
+          "lfSha256": "682a91a15d5d355e6a8bd1417381e81fc0e603bfd6449e0d0e87abf23ca37b25"
+        },
+        "backend/tsconfig.json": {
+          "blob": "d5cc0388871f1e84de35fc6eb8d089a9dd9e7546",
+          "sha256": "9741627f69be443927203662e8a31beb71afac06d270c74e3d1110c78f96abfd",
+          "lfSha256": "404187f58afcd763c3b7117d2664153d101b54542e8a9f199c9ac2fea039cf93"
+        },
+        "backend/tsconfig.tests.json": {
+          "blob": "709ad3f1d0ca3dc5a49bf1c660e0d3706294be54",
+          "sha256": "64c55bde940bf182e21c282cead74d5a35329aa6d1b002e9896488f4af1f1a52",
+          "lfSha256": "fcb440046bb57d42a2c1976aece808221a85a485ca3b43885926f123509250db"
+        },
+        "frontend/package.json": {
+          "blob": "a3af29ab261bd1b46290e5f9b729d8be072b7281",
+          "sha256": "ee5a67784b07ada505119494017e35e8ffa62ae4cc5efe59f11e4ec046b5a5fb",
+          "lfSha256": "5cac84369eaa809bf5da732d9c1c205f76699d1ec07f03f4693f9cc747bc644f"
+        },
+        "frontend/tsconfig.json": {
+          "blob": "616fc925531b69656c4fbe2028d4b7e00bfd20ed",
+          "sha256": "ee3323144548f770d600b82cb1624c5b51124a24800d1a137723956b0f5a8e59",
+          "lfSha256": "30ce456082dcbcc0b7ca235807d3cf70d98cdeacae150114883f730c38d6d5d2"
+        },
+        "package-lock.json": {
+          "blob": "418d55c562ba8f0da733e9891d5ecaabbee0df76",
+          "sha256": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac",
+          "lfSha256": "a3692f4f6eff06c3fae943f7071e6c5d704f944808f2cfeefdbf57f38e839acb"
+        },
+        "package.json": {
+          "blob": "68f9272693a5e9ed374301ebcdbbe34d5e9e918b",
+          "sha256": "d795a209283c557cda4ab409bedb08b861fe629b9561127ee94342382376048d",
+          "lfSha256": "2cec57f10faf9ba9358f6ebd4f73a15ac8a06a53e927e66655030a5ea91a15df"
+        }
+      },
+      "dependencies": {
+        "installedEntries": 252,
+        "packages": 250,
+        "versionMapSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "tsx": "4.23.15",
+        "fastify": "5.12.8",
+        "zod": "4.6.7",
+        "typescriptBackend": "5.9.3",
+        "tsxShimSha256": "8d5a61df13caacc23abd35ad8923ef3dcb2c87807560d7b8e4b010fd7f82304d"
+      },
+      "control": {
+        "path": "reports/lr3/mutations/mutant-m1.json",
+        "sha256": "54d69cd9481ee0e69e29d92d480d50d23a6c6b5ca399f0ba22f91c67ebba0b89",
+        "observed": {
+          "matrix": [
+            {
+              "from": "CLOSED",
+              "to": "OPEN",
+              "statusCode": 200,
+              "stored": "OPEN"
+            },
+            {
+              "from": "CLOSED",
+              "to": "IN_PROGRESS",
+              "statusCode": 409,
+              "stored": "CLOSED"
+            },
+            {
+              "from": "CLOSED",
+              "to": "CLOSED",
+              "statusCode": 200,
+              "stored": "CLOSED"
+            },
+            {
+              "from": "OPEN",
+              "to": "OPEN",
+              "statusCode": 200,
+              "stored": "OPEN"
+            },
+            {
+              "from": "OPEN",
+              "to": "IN_PROGRESS",
+              "statusCode": 200,
+              "stored": "IN_PROGRESS"
+            },
+            {
+              "from": "OPEN",
+              "to": "CLOSED",
+              "statusCode": 200,
+              "stored": "CLOSED"
+            },
+            {
+              "from": "IN_PROGRESS",
+              "to": "OPEN",
+              "statusCode": 409,
+              "stored": "IN_PROGRESS"
+            },
+            {
+              "from": "IN_PROGRESS",
+              "to": "IN_PROGRESS",
+              "statusCode": 200,
+              "stored": "IN_PROGRESS"
+            },
+            {
+              "from": "IN_PROGRESS",
+              "to": "CLOSED",
+              "statusCode": 200,
+              "stored": "CLOSED"
+            }
+          ]
+        }
+      }
+    },
+    "M2": {
+      "branch": "lab03-m2",
+      "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+      "parent": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+      "status": [],
+      "changes": [
+        "backend/src/modules/issues/issue.controller.ts",
+        "backend/src/modules/issues/issue.service.ts"
+      ],
+      "tree": "e6577eaf5c40fedff0e2d865217373a7c72325ed",
+      "source": {
+        "backend/src/api-documentation.ts": {
+          "blob": "3bf8b4acdc19f7baa0fdda59d70a2b12aa95f1ca",
+          "sha256": "f81b624e74ed6325ee15b863f01e607c3464d05364016284f76f5f539cce8d8a",
+          "lfSha256": "1cd15c86939f3000a7d0c01925c3ae46e518899f75c42fe99bcd73700678a1c1"
+        },
+        "backend/src/app.ts": {
+          "blob": "bfe6cea0448d704f9f3df3253c7e46e56b1c6d3f",
+          "sha256": "f9dd88fba5c9bcd5f0bd55ed0cf6790b6462dde0a76c0e152b54ad73cf910c52",
+          "lfSha256": "2d94474ccfa0509af3b928c4c91868d9ec055f78bcb6f91270bead7e0b158d92"
+        },
+        "backend/src/database/database.ts": {
+          "blob": "65f75435905b42212f4500637e09862f2be0cd23",
+          "sha256": "54450d8c3f0591f44f2159e4e6fa211e281607e591ee43ecce567ac48ef49daa",
+          "lfSha256": "11b76dfdd18416f88612aebc4b968b0ca62c2d4a5b0d68ce2942adc54b9d5f7f"
+        },
+        "backend/src/modules/comments/comment.controller.ts": {
+          "blob": "837555d8a03542301c7e27ba68636f6e6b16d619",
+          "sha256": "ffee2caec68a202003dc609b47fa55f76b6b8708a9e18f7c2f1f1845c97779eb",
+          "lfSha256": "fc704b3d1d36f7b1666043c3e06c9531e28685e2ad1898643d9358277d034434"
+        },
+        "backend/src/modules/comments/comment.repository.ts": {
+          "blob": "781073d7222c1a4c523830e622b84a3f2b3d688c",
+          "sha256": "459b4035d41b05344c712c2b77f3f292e4d662db897259e35c4dedd1dfb75839",
+          "lfSha256": "01ebd2c3d2534851facaa234bb6d40367fa25525c1f5c3a40a651418f4631596"
+        },
+        "backend/src/modules/comments/comment.service.ts": {
+          "blob": "e41d4c841319bf2de380b6a1c68451807d7722f5",
+          "sha256": "c3d18fba6ae8dbedb0c68b55f3e73fa9e50d908c46188b5751c1b063c3be7df1",
+          "lfSha256": "f341e47551ee9472d10c00119e88b3be8355a87ee41364f105bfd6e52f859b34"
+        },
+        "backend/src/modules/comments/interfaces/comment.interface.ts": {
+          "blob": "38686c7f980b56b950b56df44b080c88de9dfb24",
+          "sha256": "fe0e9aeb6d4f999674c1392b771f701b766b8eebd47244bc961261fd771b0bda",
+          "lfSha256": "5bdbd0cbd07fccf839a1efb7ae8c6d5f4e66c40b419e989ed506f57214037aff"
+        },
+        "backend/src/modules/comments/schemas/create-comment.schema.ts": {
+          "blob": "5d511114211825ac8ef84f2fc1106c3c7f266b2e",
+          "sha256": "b410df4df54e9eaf34ab2422d860109a95e8e34d78b9cfe8df15b0da4dec2dd7",
+          "lfSha256": "287cf40ce18168a5bb3e0375da7da45318cb5e0e9a9fa1aca07cfc58ad6a6b56"
+        },
+        "backend/src/modules/health/health.controller.ts": {
+          "blob": "55647464d0443b4a8d533d002a01eefd2d0604ee",
+          "sha256": "5f944531104656463ac8af80e106657871efb4f508b74a3ff59925c1642405ee",
+          "lfSha256": "7e180fb8ea6d2fe9074491e0498a60de30c5a59fc8a10331838b457ae7653891"
+        },
+        "backend/src/modules/issues/constants/issue-priorities.ts": {
+          "blob": "d0c6a1985119de2b55d4a464c55feafcdd351d01",
+          "sha256": "ef36858f32594a24f833484e98b7cbb4786001669934c9897a21f1e29cc10aaa",
+          "lfSha256": "59afa7e659812d1da21b5ca8568177eac79b4c0cd4a524b90e38656e6bc455ea"
+        },
+        "backend/src/modules/issues/constants/issue-statuses.ts": {
+          "blob": "9e1af306645000859d532cdca8c6e734c50be121",
+          "sha256": "799b3e8e1d22fc8edfc81c571d599dd1eb69160e71c7330220b7a22204174a92",
+          "lfSha256": "9e532b3d79456fa27add191665ebf438a58dac6576c82bf3ea81cfba5923e8eb"
+        },
+        "backend/src/modules/issues/constants/status-transitions.ts": {
+          "blob": "8936ef9bb292c8610053b109099ceb53bd458281",
+          "sha256": "6f465f02e84a585f69fa0e2cfaeae63f028a197761a9d6c62932aa7619ae170e",
+          "lfSha256": "e6a0c03526c8bed902cde0bb2767ae783ce412503d25cb5860a90341c0ebff0b"
+        },
+        "backend/src/modules/issues/interfaces/issue.interface.ts": {
+          "blob": "d3d4e80b141c507d600095e1b4e739bb0f613a04",
+          "sha256": "aca7d19be29c08678163148f90d520815efb03ef2deb4b6134b2467fbdaa6f4d",
+          "lfSha256": "b4a8d21cc5ae279b898e378f313beb024aa6e2abd7f3cb5ed8f14618b022af0b"
+        },
+        "backend/src/modules/issues/issue.controller.ts": {
+          "blob": "d97242d22c0d2555a7963290087cbe8d8a934cbf",
+          "sha256": "94886f0b8e509307fbe98e9e7c0f3e629168ec434696d18c2df8ed0bba786308",
+          "lfSha256": "bc86ca3e0760836517fae60ef140411a8f43110d6544c8a40f7c0c26c1183bba"
+        },
+        "backend/src/modules/issues/issue.repository.ts": {
+          "blob": "551b993c44b048969ffcf9032e2f045fa191734e",
+          "sha256": "aaa91757a2f416790fbb4b1663e0a973147f02294b276b57572c597e5249881d",
+          "lfSha256": "a6d97e789ea03a8ab29b0de7107d4cec6316e6ba7119d047f293d5271b159b9c"
+        },
+        "backend/src/modules/issues/issue.service.ts": {
+          "blob": "50b524eca2dd7c5802defd42ce2dcc556f75d4be",
+          "sha256": "d5d51a74d7b15742ded00c5d8957f0b322fbd5190afe620b3caa082a135cd044",
+          "lfSha256": "6f9a6605fcfe2ca131a8f8d5a8a95bd2082040f43ee74952541d231aaf5ab5ba"
+        },
+        "backend/src/modules/issues/schemas/create-issue.schema.ts": {
+          "blob": "a30d8f4c55cbdecb8488285f7c055e6b6faf25c7",
+          "sha256": "c623efeed5b36c8871aec17c1c7d2853839eddec67f43e5404baa0f99ea91fdb",
+          "lfSha256": "188ed62a9e1ecdcdaf785f5565c264b38032a7d8ace7b7b73276cf0269d81fe6"
+        },
+        "backend/src/modules/issues/schemas/issue-fields.ts": {
+          "blob": "a17773d9ebecb34effe57bdd7914792c8a074ce9",
+          "sha256": "0964d6f71fa8ca8c1b1382faa44bfd0b705e03d7fb120c4351095a6cbaf4eebc",
+          "lfSha256": "882d0f05fb28936bf7a685704ee995b30fbce21477e3a423dffb262c79445d75"
+        },
+        "backend/src/modules/issues/schemas/issue-query.schema.ts": {
+          "blob": "fdf9c052bc4666ff016b5ef0c19d69f8d01680eb",
+          "sha256": "ee1c29e7a446bd631a5aa6c8135f9ef7705adadd0d87ec4b5ca31088e7ccb2cd",
+          "lfSha256": "2261995f0e891312cad2cec11eba888b1def4fa931770fe13f56e66f1d1b8e6c"
+        },
+        "backend/src/modules/issues/schemas/update-issue.schema.ts": {
+          "blob": "25e41ba098334853dbf884666d317d6fd5a8d72c",
+          "sha256": "a20e3b5efc5324b3c0193f82922d291ef466ece33b3791c89a53cf0a845997a3",
+          "lfSha256": "aaea16f63b055bc99339f06059da54b06dad70c424f559d4c9433585482f8ed1"
+        },
+        "backend/src/modules/issues/schemas/update-status.schema.ts": {
+          "blob": "1872828b943711224c2e6ad0c6255fdabb428e60",
+          "sha256": "20a28c8bf32845ee135928807b2f7d11b9c575dab91367e5190009a93879858e",
+          "lfSha256": "2fad173eb0d16ec3ab189922e4eaf7c15b5cd4ccb06befdc06390dba02617de2"
+        },
+        "backend/src/modules/users/user.controller.ts": {
+          "blob": "3373fefd76a3e189e5af57842f6be9193e2e0f9e",
+          "sha256": "962d17e3e9898c92b12bbebe9a2f0883348ee4be57ca9b2eb86116a989633871",
+          "lfSha256": "b57126a7c0bafc6c0b86a9f4fafdc871fbe740897bd531f6d1842fef7b1a64f2"
+        },
+        "backend/src/modules/users/user.service.ts": {
+          "blob": "ab4e733e8655e97fc253afe1b8959d718bac49f1",
+          "sha256": "0723cbecee3c886fe0b1a8f6d766b7d476ead795acf64ee284af8e962852f9f3",
+          "lfSha256": "c1d348ce7af9379b838b0b85c14680465decec0c01ba6434e89f6cdb320a965e"
+        },
+        "backend/src/server.ts": {
+          "blob": "a131b5d74760f8d12606bb4a5e16bbdc8a4d1f5b",
+          "sha256": "56987dc02ab735c0a832f286931e8a1adc950ea82bbe6eab714743dae9b7efb0",
+          "lfSha256": "26f299572154f6cc31ad845eb26fc3cb85ee7e13f1a2f3fa259ca039541fefc8"
+        },
+        "backend/src/shared/errors/api-error.ts": {
+          "blob": "4c084390fcd0ea726c84bb989f29eadcceb2d7e4",
+          "sha256": "2f5ccdc73086b88a2ff8c5d27af13c445122e63578ec2099b4e1dfe07fdf2c11",
+          "lfSha256": "2bbe3f86004b1f66ee56da94fbb6dbd2bca7188298f2f0d323f1b2d1f79075d1"
+        },
+        "backend/src/shared/interfaces/page.interface.ts": {
+          "blob": "ef5c65330e8aa169c6a8a7373ecb609b2f34808c",
+          "sha256": "7f5001a1968984775218c746dd216f1a024ed9780741f207bac4e380d5231764",
+          "lfSha256": "046a321ee2f4851d3f080df046cb1568d85d40ccbbcd74a4abb616e4c5ae2b5a"
+        },
+        "backend/src/shared/validation/parse.ts": {
+          "blob": "b034fd2255691e30e6ec4616199c0b111132d687",
+          "sha256": "8b1c39e6b2e89bcb208b1f65f6198448b6b0ac9fcce72e80e0f173c5f2a04fcc",
+          "lfSha256": "42428aa4561dae29a286838675ec99e0e16b150f2d14d21d80e3b7c60b16f543"
+        }
+      },
+      "tests": {
+        "backend/tests/comments.test.ts": {
+          "blob": "50c0dacb37d5c0087292191436efa63188001844",
+          "sha256": "b4efe93942e6967a34771c404423f9658011ec5aee1f5d3294421f195a410ccd",
+          "lfSha256": "11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a"
+        },
+        "backend/tests/context.ts": {
+          "blob": "9e5ba4491f47242635bcf80419c25aa281e15b6f",
+          "sha256": "c6070937b81951d1a50c49597f61ce84ea186c89d92d75df87fb51b9db83ea28",
+          "lfSha256": "33d427c28339d4db4a41d60129e0c769dcf989d0e41a62a8ff144088557ef5d3"
+        },
+        "backend/tests/issues.test.ts": {
+          "blob": "1b3a889ea9cfdb3074aff141ba706093159dc54d",
+          "sha256": "9d4dd1403bacc255d5665fffcfad539a35780914e07e456070b3abdf200a7c0e",
+          "lfSha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+        }
+      },
+      "config": {
+        ".nvmrc": {
+          "blob": "a45fd52cc5891570d6299fab38643103c3955474",
+          "sha256": "f6bca0e7f46a94bd3349fdb86511cbec4a9091e409b62dd2d6b8c1fdb9a3ce00",
+          "lfSha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+        },
+        "backend/package.json": {
+          "blob": "ff6db8bf19fd955a059124252c0ff252ba25ca29",
+          "sha256": "8e0f30effd70be56988bcf66e7784c8d550396351613d3b9bb879235550c604c",
+          "lfSha256": "682a91a15d5d355e6a8bd1417381e81fc0e603bfd6449e0d0e87abf23ca37b25"
+        },
+        "backend/tsconfig.json": {
+          "blob": "d5cc0388871f1e84de35fc6eb8d089a9dd9e7546",
+          "sha256": "9741627f69be443927203662e8a31beb71afac06d270c74e3d1110c78f96abfd",
+          "lfSha256": "404187f58afcd763c3b7117d2664153d101b54542e8a9f199c9ac2fea039cf93"
+        },
+        "backend/tsconfig.tests.json": {
+          "blob": "709ad3f1d0ca3dc5a49bf1c660e0d3706294be54",
+          "sha256": "64c55bde940bf182e21c282cead74d5a35329aa6d1b002e9896488f4af1f1a52",
+          "lfSha256": "fcb440046bb57d42a2c1976aece808221a85a485ca3b43885926f123509250db"
+        },
+        "frontend/package.json": {
+          "blob": "a3af29ab261bd1b46290e5f9b729d8be072b7281",
+          "sha256": "ee5a67784b07ada505119494017e35e8ffa62ae4cc5efe59f11e4ec046b5a5fb",
+          "lfSha256": "5cac84369eaa809bf5da732d9c1c205f76699d1ec07f03f4693f9cc747bc644f"
+        },
+        "frontend/tsconfig.json": {
+          "blob": "616fc925531b69656c4fbe2028d4b7e00bfd20ed",
+          "sha256": "ee3323144548f770d600b82cb1624c5b51124a24800d1a137723956b0f5a8e59",
+          "lfSha256": "30ce456082dcbcc0b7ca235807d3cf70d98cdeacae150114883f730c38d6d5d2"
+        },
+        "package-lock.json": {
+          "blob": "418d55c562ba8f0da733e9891d5ecaabbee0df76",
+          "sha256": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac",
+          "lfSha256": "a3692f4f6eff06c3fae943f7071e6c5d704f944808f2cfeefdbf57f38e839acb"
+        },
+        "package.json": {
+          "blob": "68f9272693a5e9ed374301ebcdbbe34d5e9e918b",
+          "sha256": "d795a209283c557cda4ab409bedb08b861fe629b9561127ee94342382376048d",
+          "lfSha256": "2cec57f10faf9ba9358f6ebd4f73a15ac8a06a53e927e66655030a5ea91a15df"
+        }
+      },
+      "dependencies": {
+        "installedEntries": 252,
+        "packages": 250,
+        "versionMapSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "tsx": "4.23.15",
+        "fastify": "5.12.8",
+        "zod": "4.6.7",
+        "typescriptBackend": "5.9.3",
+        "tsxShimSha256": "8d5a61df13caacc23abd35ad8923ef3dcb2c87807560d7b8e4b010fd7f82304d"
+      },
+      "control": {
+        "path": "reports/lr3/mutations/mutant-m2.json",
+        "sha256": "df5be203c709099b9ad93f5606fb542d54e9f818aeb0150cc2fef56682e7b036",
+        "observed": {
+          "before": {
+            "id": 1,
+            "title": "Priority control",
+            "description": "",
+            "status": "OPEN",
+            "priority": "medium",
+            "assignee_id": 1,
+            "created_at": "2026-12-14T23:06:53.344Z"
+          },
+          "statusCode": 422,
+          "after": {
+            "id": 1,
+            "title": "Priority control",
+            "description": "",
+            "status": "OPEN",
+            "priority": "high",
+            "assignee_id": 1,
+            "created_at": "2026-12-14T23:06:53.344Z"
+          },
+          "persisted": {
+            "id": 1,
+            "title": "Priority control",
+            "description": "",
+            "status": "OPEN",
+            "priority": "high",
+            "assignee_id": 1,
+            "created_at": "2026-12-14T23:06:53.344Z"
+          }
+        }
+      }
+    },
+    "M3": {
+      "branch": "lab03-m3",
+      "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+      "parent": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+      "status": [],
+      "changes": [
+        "backend/src/modules/issues/issue.repository.ts"
+      ],
+      "tree": "c6e53c41e1574e75446e34b6884fe8d0ed292b82",
+      "source": {
+        "backend/src/api-documentation.ts": {
+          "blob": "3bf8b4acdc19f7baa0fdda59d70a2b12aa95f1ca",
+          "sha256": "f81b624e74ed6325ee15b863f01e607c3464d05364016284f76f5f539cce8d8a",
+          "lfSha256": "1cd15c86939f3000a7d0c01925c3ae46e518899f75c42fe99bcd73700678a1c1"
+        },
+        "backend/src/app.ts": {
+          "blob": "bfe6cea0448d704f9f3df3253c7e46e56b1c6d3f",
+          "sha256": "f9dd88fba5c9bcd5f0bd55ed0cf6790b6462dde0a76c0e152b54ad73cf910c52",
+          "lfSha256": "2d94474ccfa0509af3b928c4c91868d9ec055f78bcb6f91270bead7e0b158d92"
+        },
+        "backend/src/database/database.ts": {
+          "blob": "65f75435905b42212f4500637e09862f2be0cd23",
+          "sha256": "54450d8c3f0591f44f2159e4e6fa211e281607e591ee43ecce567ac48ef49daa",
+          "lfSha256": "11b76dfdd18416f88612aebc4b968b0ca62c2d4a5b0d68ce2942adc54b9d5f7f"
+        },
+        "backend/src/modules/comments/comment.controller.ts": {
+          "blob": "837555d8a03542301c7e27ba68636f6e6b16d619",
+          "sha256": "ffee2caec68a202003dc609b47fa55f76b6b8708a9e18f7c2f1f1845c97779eb",
+          "lfSha256": "fc704b3d1d36f7b1666043c3e06c9531e28685e2ad1898643d9358277d034434"
+        },
+        "backend/src/modules/comments/comment.repository.ts": {
+          "blob": "781073d7222c1a4c523830e622b84a3f2b3d688c",
+          "sha256": "459b4035d41b05344c712c2b77f3f292e4d662db897259e35c4dedd1dfb75839",
+          "lfSha256": "01ebd2c3d2534851facaa234bb6d40367fa25525c1f5c3a40a651418f4631596"
+        },
+        "backend/src/modules/comments/comment.service.ts": {
+          "blob": "e41d4c841319bf2de380b6a1c68451807d7722f5",
+          "sha256": "c3d18fba6ae8dbedb0c68b55f3e73fa9e50d908c46188b5751c1b063c3be7df1",
+          "lfSha256": "f341e47551ee9472d10c00119e88b3be8355a87ee41364f105bfd6e52f859b34"
+        },
+        "backend/src/modules/comments/interfaces/comment.interface.ts": {
+          "blob": "38686c7f980b56b950b56df44b080c88de9dfb24",
+          "sha256": "fe0e9aeb6d4f999674c1392b771f701b766b8eebd47244bc961261fd771b0bda",
+          "lfSha256": "5bdbd0cbd07fccf839a1efb7ae8c6d5f4e66c40b419e989ed506f57214037aff"
+        },
+        "backend/src/modules/comments/schemas/create-comment.schema.ts": {
+          "blob": "5d511114211825ac8ef84f2fc1106c3c7f266b2e",
+          "sha256": "b410df4df54e9eaf34ab2422d860109a95e8e34d78b9cfe8df15b0da4dec2dd7",
+          "lfSha256": "287cf40ce18168a5bb3e0375da7da45318cb5e0e9a9fa1aca07cfc58ad6a6b56"
+        },
+        "backend/src/modules/health/health.controller.ts": {
+          "blob": "55647464d0443b4a8d533d002a01eefd2d0604ee",
+          "sha256": "5f944531104656463ac8af80e106657871efb4f508b74a3ff59925c1642405ee",
+          "lfSha256": "7e180fb8ea6d2fe9074491e0498a60de30c5a59fc8a10331838b457ae7653891"
+        },
+        "backend/src/modules/issues/constants/issue-priorities.ts": {
+          "blob": "d0c6a1985119de2b55d4a464c55feafcdd351d01",
+          "sha256": "ef36858f32594a24f833484e98b7cbb4786001669934c9897a21f1e29cc10aaa",
+          "lfSha256": "59afa7e659812d1da21b5ca8568177eac79b4c0cd4a524b90e38656e6bc455ea"
+        },
+        "backend/src/modules/issues/constants/issue-statuses.ts": {
+          "blob": "9e1af306645000859d532cdca8c6e734c50be121",
+          "sha256": "799b3e8e1d22fc8edfc81c571d599dd1eb69160e71c7330220b7a22204174a92",
+          "lfSha256": "9e532b3d79456fa27add191665ebf438a58dac6576c82bf3ea81cfba5923e8eb"
+        },
+        "backend/src/modules/issues/constants/status-transitions.ts": {
+          "blob": "8936ef9bb292c8610053b109099ceb53bd458281",
+          "sha256": "6f465f02e84a585f69fa0e2cfaeae63f028a197761a9d6c62932aa7619ae170e",
+          "lfSha256": "e6a0c03526c8bed902cde0bb2767ae783ce412503d25cb5860a90341c0ebff0b"
+        },
+        "backend/src/modules/issues/interfaces/issue.interface.ts": {
+          "blob": "d3d4e80b141c507d600095e1b4e739bb0f613a04",
+          "sha256": "aca7d19be29c08678163148f90d520815efb03ef2deb4b6134b2467fbdaa6f4d",
+          "lfSha256": "b4a8d21cc5ae279b898e378f313beb024aa6e2abd7f3cb5ed8f14618b022af0b"
+        },
+        "backend/src/modules/issues/issue.controller.ts": {
+          "blob": "7fa3bfceff76e232045415737f22afbb2c44d842",
+          "sha256": "72236b7f53a447e2fb6cfee43c4b22d51af6a1ece53831a3173f2afcca66a4d5",
+          "lfSha256": "50262e6914d98ac362795529830430b12571dd62956fc10ac28ba152a3173973"
+        },
+        "backend/src/modules/issues/issue.repository.ts": {
+          "blob": "f6f4f32755eb1b61238351c0aa6821eb3be51486",
+          "sha256": "c633638f201b2719143a9dc6e35ba536096897d961883f6903e2c005112b67bc",
+          "lfSha256": "828a3eefebca7440da2b3c4473933d295949eb19170e5ca0a869713d4a4580b9"
+        },
+        "backend/src/modules/issues/issue.service.ts": {
+          "blob": "9432f0c77296ca4fc32a5b288bf95adc87065835",
+          "sha256": "a414bed40a807a2aecb1f10493f3a3cf305cac51cb2e9ccb4118ffe2c83cc365",
+          "lfSha256": "022b45257b22236f356f2d33ffd81d1ab688513b00eff23b1fd3c5befc3c9716"
+        },
+        "backend/src/modules/issues/schemas/create-issue.schema.ts": {
+          "blob": "a30d8f4c55cbdecb8488285f7c055e6b6faf25c7",
+          "sha256": "c623efeed5b36c8871aec17c1c7d2853839eddec67f43e5404baa0f99ea91fdb",
+          "lfSha256": "188ed62a9e1ecdcdaf785f5565c264b38032a7d8ace7b7b73276cf0269d81fe6"
+        },
+        "backend/src/modules/issues/schemas/issue-fields.ts": {
+          "blob": "a17773d9ebecb34effe57bdd7914792c8a074ce9",
+          "sha256": "0964d6f71fa8ca8c1b1382faa44bfd0b705e03d7fb120c4351095a6cbaf4eebc",
+          "lfSha256": "882d0f05fb28936bf7a685704ee995b30fbce21477e3a423dffb262c79445d75"
+        },
+        "backend/src/modules/issues/schemas/issue-query.schema.ts": {
+          "blob": "fdf9c052bc4666ff016b5ef0c19d69f8d01680eb",
+          "sha256": "ee1c29e7a446bd631a5aa6c8135f9ef7705adadd0d87ec4b5ca31088e7ccb2cd",
+          "lfSha256": "2261995f0e891312cad2cec11eba888b1def4fa931770fe13f56e66f1d1b8e6c"
+        },
+        "backend/src/modules/issues/schemas/update-issue.schema.ts": {
+          "blob": "25e41ba098334853dbf884666d317d6fd5a8d72c",
+          "sha256": "a20e3b5efc5324b3c0193f82922d291ef466ece33b3791c89a53cf0a845997a3",
+          "lfSha256": "aaea16f63b055bc99339f06059da54b06dad70c424f559d4c9433585482f8ed1"
+        },
+        "backend/src/modules/issues/schemas/update-status.schema.ts": {
+          "blob": "1872828b943711224c2e6ad0c6255fdabb428e60",
+          "sha256": "20a28c8bf32845ee135928807b2f7d11b9c575dab91367e5190009a93879858e",
+          "lfSha256": "2fad173eb0d16ec3ab189922e4eaf7c15b5cd4ccb06befdc06390dba02617de2"
+        },
+        "backend/src/modules/users/user.controller.ts": {
+          "blob": "3373fefd76a3e189e5af57842f6be9193e2e0f9e",
+          "sha256": "962d17e3e9898c92b12bbebe9a2f0883348ee4be57ca9b2eb86116a989633871",
+          "lfSha256": "b57126a7c0bafc6c0b86a9f4fafdc871fbe740897bd531f6d1842fef7b1a64f2"
+        },
+        "backend/src/modules/users/user.service.ts": {
+          "blob": "ab4e733e8655e97fc253afe1b8959d718bac49f1",
+          "sha256": "0723cbecee3c886fe0b1a8f6d766b7d476ead795acf64ee284af8e962852f9f3",
+          "lfSha256": "c1d348ce7af9379b838b0b85c14680465decec0c01ba6434e89f6cdb320a965e"
+        },
+        "backend/src/server.ts": {
+          "blob": "a131b5d74760f8d12606bb4a5e16bbdc8a4d1f5b",
+          "sha256": "56987dc02ab735c0a832f286931e8a1adc950ea82bbe6eab714743dae9b7efb0",
+          "lfSha256": "26f299572154f6cc31ad845eb26fc3cb85ee7e13f1a2f3fa259ca039541fefc8"
+        },
+        "backend/src/shared/errors/api-error.ts": {
+          "blob": "4c084390fcd0ea726c84bb989f29eadcceb2d7e4",
+          "sha256": "2f5ccdc73086b88a2ff8c5d27af13c445122e63578ec2099b4e1dfe07fdf2c11",
+          "lfSha256": "2bbe3f86004b1f66ee56da94fbb6dbd2bca7188298f2f0d323f1b2d1f79075d1"
+        },
+        "backend/src/shared/interfaces/page.interface.ts": {
+          "blob": "ef5c65330e8aa169c6a8a7373ecb609b2f34808c",
+          "sha256": "7f5001a1968984775218c746dd216f1a024ed9780741f207bac4e380d5231764",
+          "lfSha256": "046a321ee2f4851d3f080df046cb1568d85d40ccbbcd74a4abb616e4c5ae2b5a"
+        },
+        "backend/src/shared/validation/parse.ts": {
+          "blob": "b034fd2255691e30e6ec4616199c0b111132d687",
+          "sha256": "8b1c39e6b2e89bcb208b1f65f6198448b6b0ac9fcce72e80e0f173c5f2a04fcc",
+          "lfSha256": "42428aa4561dae29a286838675ec99e0e16b150f2d14d21d80e3b7c60b16f543"
+        }
+      },
+      "tests": {
+        "backend/tests/comments.test.ts": {
+          "blob": "50c0dacb37d5c0087292191436efa63188001844",
+          "sha256": "b4efe93942e6967a34771c404423f9658011ec5aee1f5d3294421f195a410ccd",
+          "lfSha256": "11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a"
+        },
+        "backend/tests/context.ts": {
+          "blob": "9e5ba4491f47242635bcf80419c25aa281e15b6f",
+          "sha256": "c6070937b81951d1a50c49597f61ce84ea186c89d92d75df87fb51b9db83ea28",
+          "lfSha256": "33d427c28339d4db4a41d60129e0c769dcf989d0e41a62a8ff144088557ef5d3"
+        },
+        "backend/tests/issues.test.ts": {
+          "blob": "1b3a889ea9cfdb3074aff141ba706093159dc54d",
+          "sha256": "9d4dd1403bacc255d5665fffcfad539a35780914e07e456070b3abdf200a7c0e",
+          "lfSha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+        }
+      },
+      "config": {
+        ".nvmrc": {
+          "blob": "a45fd52cc5891570d6299fab38643103c3955474",
+          "sha256": "f6bca0e7f46a94bd3349fdb86511cbec4a9091e409b62dd2d6b8c1fdb9a3ce00",
+          "lfSha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+        },
+        "backend/package.json": {
+          "blob": "ff6db8bf19fd955a059124252c0ff252ba25ca29",
+          "sha256": "8e0f30effd70be56988bcf66e7784c8d550396351613d3b9bb879235550c604c",
+          "lfSha256": "682a91a15d5d355e6a8bd1417381e81fc0e603bfd6449e0d0e87abf23ca37b25"
+        },
+        "backend/tsconfig.json": {
+          "blob": "d5cc0388871f1e84de35fc6eb8d089a9dd9e7546",
+          "sha256": "9741627f69be443927203662e8a31beb71afac06d270c74e3d1110c78f96abfd",
+          "lfSha256": "404187f58afcd763c3b7117d2664153d101b54542e8a9f199c9ac2fea039cf93"
+        },
+        "backend/tsconfig.tests.json": {
+          "blob": "709ad3f1d0ca3dc5a49bf1c660e0d3706294be54",
+          "sha256": "64c55bde940bf182e21c282cead74d5a35329aa6d1b002e9896488f4af1f1a52",
+          "lfSha256": "fcb440046bb57d42a2c1976aece808221a85a485ca3b43885926f123509250db"
+        },
+        "frontend/package.json": {
+          "blob": "a3af29ab261bd1b46290e5f9b729d8be072b7281",
+          "sha256": "ee5a67784b07ada505119494017e35e8ffa62ae4cc5efe59f11e4ec046b5a5fb",
+          "lfSha256": "5cac84369eaa809bf5da732d9c1c205f76699d1ec07f03f4693f9cc747bc644f"
+        },
+        "frontend/tsconfig.json": {
+          "blob": "616fc925531b69656c4fbe2028d4b7e00bfd20ed",
+          "sha256": "ee3323144548f770d600b82cb1624c5b51124a24800d1a137723956b0f5a8e59",
+          "lfSha256": "30ce456082dcbcc0b7ca235807d3cf70d98cdeacae150114883f730c38d6d5d2"
+        },
+        "package-lock.json": {
+          "blob": "418d55c562ba8f0da733e9891d5ecaabbee0df76",
+          "sha256": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac",
+          "lfSha256": "a3692f4f6eff06c3fae943f7071e6c5d704f944808f2cfeefdbf57f38e839acb"
+        },
+        "package.json": {
+          "blob": "68f9272693a5e9ed374301ebcdbbe34d5e9e918b",
+          "sha256": "d795a209283c557cda4ab409bedb08b861fe629b9561127ee94342382376048d",
+          "lfSha256": "2cec57f10faf9ba9358f6ebd4f73a15ac8a06a53e927e66655030a5ea91a15df"
+        }
+      },
+      "dependencies": {
+        "installedEntries": 252,
+        "packages": 250,
+        "versionMapSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "tsx": "4.23.15",
+        "fastify": "5.12.8",
+        "zod": "4.6.7",
+        "typescriptBackend": "5.9.3",
+        "tsxShimSha256": "8d5a61df13caacc23abd35ad8923ef3dcb2c87807560d7b8e4b010fd7f82304d"
+      },
+      "control": {
+        "path": "reports/lr3/mutations/mutant-m3.json",
+        "sha256": "950b3cc629a59f2574bd935990476c3788427f1fdfbddd75c9e94218525facee",
+        "observed": {
+          "names": [
+            {
+              "input": "Save button",
+              "statusCode": 201,
+              "returned": "Save button",
+              "id": 1,
+              "stored": "Save button"
+            },
+            {
+              "input": "O'Brien",
+              "statusCode": 201,
+              "returned": "OBrien",
+              "id": 2,
+              "stored": "OBrien"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "plan": [
+    {
+      "id": "main-t0-m1",
+      "phase": "main",
+      "mutant": "M1",
+      "suite": "T0",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t0-m1.log"
+    },
+    {
+      "id": "main-t1-m1",
+      "phase": "main",
+      "mutant": "M1",
+      "suite": "T1",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t1-m1.log"
+    },
+    {
+      "id": "main-t0-m2",
+      "phase": "main",
+      "mutant": "M2",
+      "suite": "T0",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t0-m2.log"
+    },
+    {
+      "id": "main-t1-m2",
+      "phase": "main",
+      "mutant": "M2",
+      "suite": "T1",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t1-m2.log"
+    },
+    {
+      "id": "main-t0-m3",
+      "phase": "main",
+      "mutant": "M3",
+      "suite": "T0",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t0-m3.log"
+    },
+    {
+      "id": "main-t1-m3",
+      "phase": "main",
+      "mutant": "M3",
+      "suite": "T1",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t1-m3.log"
+    },
+    {
+      "id": "repeat-t0-m1",
+      "phase": "repeat",
+      "mutant": "M1",
+      "suite": "T0",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t0-m1.log"
+    },
+    {
+      "id": "repeat-t1-m1",
+      "phase": "repeat",
+      "mutant": "M1",
+      "suite": "T1",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t1-m1.log"
+    },
+    {
+      "id": "repeat-t0-m2",
+      "phase": "repeat",
+      "mutant": "M2",
+      "suite": "T0",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t0-m2.log"
+    },
+    {
+      "id": "repeat-t1-m2",
+      "phase": "repeat",
+      "mutant": "M2",
+      "suite": "T1",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t1-m2.log"
+    },
+    {
+      "id": "repeat-t0-m3",
+      "phase": "repeat",
+      "mutant": "M3",
+      "suite": "T0",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t0-m3.log"
+    },
+    {
+      "id": "repeat-t1-m3",
+      "phase": "repeat",
+      "mutant": "M3",
+      "suite": "T1",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t1-m3.log"
+    }
+  ],
+  "runs": [
+    {
+      "id": "main-t0-m1",
+      "phase": "main",
+      "mutant": "M1",
+      "suite": "T0",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t0-m1.log",
+      "started": "2026-12-14T23:21:15.419Z",
+      "finished": "2026-12-14T23:21:19.764Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 4345.1436,
+      "logSha256": "3053d6ea93351b5b621ccc720cbef7de5b92b09d3959fa2817bdd5896e53b9f7",
+      "before": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "after": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "sqlite": {
+        "temp": "lr3-main-t0-m1-fesfqg",
+        "paths": [
+          "tracker-test-0iu9hq/test.db",
+          "tracker-test-0qzsGA/test.db",
+          "tracker-test-1Kgf4F/test.db",
+          "tracker-test-An6u5n/test.db",
+          "tracker-test-DeXWFh/test.db",
+          "tracker-test-GgT4no/test.db",
+          "tracker-test-IykdK6/test.db",
+          "tracker-test-MvsT8n/test.db",
+          "tracker-test-OdNDDX/test.db",
+          "tracker-test-WZKnNv/test.db",
+          "tracker-test-WsYYle/test.db",
+          "tracker-test-YY0hlH/test.db",
+          "tracker-test-am8oaX/test.db",
+          "tracker-test-n2g6CZ/test.db",
+          "tracker-test-uoUJLf/test.db"
+        ],
+        "count": 15,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 15,
+        "passed": 14,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 3210.9062,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 1662.9112
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 26.6061
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 1652.8954
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 22.1154
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 26.8381
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 20.1715
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 21.9942
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 25.8527
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 27.4472
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 26.8877
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 27.8109
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "fail",
+          "ms": 42.2976
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 32.343
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 21.9547
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 46.9827
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "id": "T09–T10",
+          "file": "backend/tests/issues.test.ts",
+          "definitionLine": 164,
+          "line": 185,
+          "column": 14,
+          "assertion": "assert.equal(response.statusCode, allowed ? 200 : 409);",
+          "logLine": 45,
+          "operator": "strictEqual",
+          "expected": 409,
+          "actual": 200,
+          "attributed": true,
+          "fr": [
+            "FR-04"
+          ],
+          "ac": [
+            "AC-04-02"
+          ],
+          "cause": "M1 дозволяє CLOSED → OPEN. Тест зупинився на HTTP-коді. Стани CLOSED на R0 і OPEN на M1 підтверджено окремими контрольними GET."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "main-t1-m1",
+      "phase": "main",
+      "mutant": "M1",
+      "suite": "T1",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t1-m1.log",
+      "started": "2026-12-14T23:21:20.769Z",
+      "finished": "2026-12-14T23:21:23.746Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 2976.3636,
+      "logSha256": "ca0d884a952d1e700f50f274c0bb13eb87bcd29cb157af1d6fe36f8cbd3f30ed",
+      "before": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "after": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "sqlite": {
+        "temp": "lr3-main-t1-m1-mAch0y",
+        "paths": [
+          "tracker-test-0m1Vhu/test.db",
+          "tracker-test-4AYyJA/test.db",
+          "tracker-test-4jlssI/test.db",
+          "tracker-test-6onniy/test.db",
+          "tracker-test-8vrF2l/test.db",
+          "tracker-test-AVlHGI/test.db",
+          "tracker-test-AfXhvf/test.db",
+          "tracker-test-IZx3Ki/test.db",
+          "tracker-test-JJgKM4/test.db",
+          "tracker-test-JWGreN/test.db",
+          "tracker-test-KYnmdP/test.db",
+          "tracker-test-MzIPSW/test.db",
+          "tracker-test-PwPHjf/test.db",
+          "tracker-test-WB8hhM/test.db",
+          "tracker-test-Y8kVnc/test.db",
+          "tracker-test-bhxRfa/test.db",
+          "tracker-test-bqzXzW/test.db",
+          "tracker-test-jKfB0F/test.db",
+          "tracker-test-lheXqT/test.db",
+          "tracker-test-lyytqJ/test.db",
+          "tracker-test-oAL920/test.db",
+          "tracker-test-oPVFfN/test.db",
+          "tracker-test-odWch3/test.db",
+          "tracker-test-p6J3Ip/test.db",
+          "tracker-test-pLkVAd/test.db",
+          "tracker-test-pyInkt/test.db",
+          "tracker-test-q1FOiD/test.db",
+          "tracker-test-qtEFzx/test.db",
+          "tracker-test-trG0TA/test.db",
+          "tracker-test-x7GyZk/test.db",
+          "tracker-test-yUWdmV/test.db"
+        ],
+        "count": 31,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 31,
+        "passed": 30,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1889.0532,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 744.2815
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 32.6426
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 734.2437
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 31.1281
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 29.554
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 28.1912
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 25.6957
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 28.5865
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 34.7774
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 33.9549
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 33.9036
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "fail",
+          "ms": 48.5606
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 36.4376
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 25.4357
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 45.0688
+        },
+        {
+          "name": "AI-01: description boundaries and rejected writes",
+          "status": "pass",
+          "ms": 750.5264
+        },
+        {
+          "name": "AI-02: two valid filters have an empty intersection",
+          "status": "pass",
+          "ms": 33.9375
+        },
+        {
+          "name": "AI-03: equal timestamps use ascending IDs with filters",
+          "status": "pass",
+          "ms": 35.1384
+        },
+        {
+          "name": "AI-04: invalid status bodies preserve the entire issue",
+          "status": "pass",
+          "ms": 30.6113
+        },
+        {
+          "name": "AI-05: rejected HIGH creates no issue across restart",
+          "status": "pass",
+          "ms": 38.5823
+        },
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "status": "pass",
+          "ms": 28.839
+        },
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "status": "pass",
+          "ms": 28.7195
+        },
+        {
+          "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+          "status": "pass",
+          "ms": 37.0748
+        },
+        {
+          "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+          "status": "pass",
+          "ms": 761.0672
+        },
+        {
+          "name": "S-02: missing issue and field-specific filter errors",
+          "status": "pass",
+          "ms": 32.6965
+        },
+        {
+          "name": "S-03: CLOSED preserves title and assignee after each conflict",
+          "status": "pass",
+          "ms": 33.3119
+        },
+        {
+          "name": "S-04: clearing description preserves every other field",
+          "status": "pass",
+          "ms": 31.0869
+        },
+        {
+          "name": "S-05: each self-transition preserves the full stored issue",
+          "status": "pass",
+          "ms": 42.5483
+        },
+        {
+          "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+          "status": "pass",
+          "ms": 33.7804
+        },
+        {
+          "name": "S-07: raw comment length includes spaces and tied times use ID order",
+          "status": "pass",
+          "ms": 33.0703
+        },
+        {
+          "name": "S-08: restart preserves the issue, comment and exact user directory",
+          "status": "pass",
+          "ms": 39.2848
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "id": "T09–T10",
+          "file": "backend/tests/issues.test.ts",
+          "definitionLine": 164,
+          "line": 185,
+          "column": 14,
+          "assertion": "assert.equal(response.statusCode, allowed ? 200 : 409);",
+          "logLine": 65,
+          "operator": "strictEqual",
+          "expected": 409,
+          "actual": 200,
+          "attributed": true,
+          "fr": [
+            "FR-04"
+          ],
+          "ac": [
+            "AC-04-02"
+          ],
+          "cause": "M1 дозволяє CLOSED → OPEN. Тест зупинився на HTTP-коді. Стани CLOSED на R0 і OPEN на M1 підтверджено окремими контрольними GET."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "main-t0-m2",
+      "phase": "main",
+      "mutant": "M2",
+      "suite": "T0",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t0-m2.log",
+      "started": "2026-12-14T23:21:24.313Z",
+      "finished": "2026-12-14T23:21:28.108Z",
+      "exit": 0,
+      "signal": null,
+      "wallMs": 3795.3793,
+      "logSha256": "d3b1dbebca142e0f9c2108ec6e7935d709100bcdb7a0b7eb8c96087cd1cd9212",
+      "before": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "after": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "sqlite": {
+        "temp": "lr3-main-t0-m2-a5n6Vt",
+        "paths": [
+          "tracker-test-1Pq8Lz/test.db",
+          "tracker-test-65iumf/test.db",
+          "tracker-test-769qII/test.db",
+          "tracker-test-BwgyRZ/test.db",
+          "tracker-test-G3JjjY/test.db",
+          "tracker-test-JmdlaA/test.db",
+          "tracker-test-aoN8TB/test.db",
+          "tracker-test-csVSU1/test.db",
+          "tracker-test-fY3Pje/test.db",
+          "tracker-test-qnSllg/test.db",
+          "tracker-test-sWjdUm/test.db",
+          "tracker-test-td6ghS/test.db",
+          "tracker-test-uPIa1k/test.db",
+          "tracker-test-whW8tQ/test.db",
+          "tracker-test-xG0XMt/test.db"
+        ],
+        "count": 15,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 2531.8264,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 1279.1989
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 26.6409
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 1266.5998
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 22.0215
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 21.0872
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 19.796
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 20.9399
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 23.9199
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 24.9424
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 24.9935
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 25.5067
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 51.0355
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 33.7087
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 25.0664
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 49.8251
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [],
+      "classification": "SURVIVED"
+    },
+    {
+      "id": "main-t1-m2",
+      "phase": "main",
+      "mutant": "M2",
+      "suite": "T1",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t1-m2.log",
+      "started": "2026-12-14T23:21:28.596Z",
+      "finished": "2026-12-14T23:21:31.650Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 3054.2822,
+      "logSha256": "0fdb84d7340b951e16993735129d33f021a9bfb9dfea025bf9b1fd5bb95dc084",
+      "before": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "after": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "sqlite": {
+        "temp": "lr3-main-t1-m2-pkpzVM",
+        "paths": [
+          "tracker-test-01tdIS/test.db",
+          "tracker-test-36YilB/test.db",
+          "tracker-test-3tOdd2/test.db",
+          "tracker-test-6U8hRb/test.db",
+          "tracker-test-7NWa4V/test.db",
+          "tracker-test-9IdTyI/test.db",
+          "tracker-test-9vQ7Sl/test.db",
+          "tracker-test-AnyCaw/test.db",
+          "tracker-test-E2qu05/test.db",
+          "tracker-test-HWTt35/test.db",
+          "tracker-test-Hm8Ukw/test.db",
+          "tracker-test-QZK1rZ/test.db",
+          "tracker-test-QtJ2cl/test.db",
+          "tracker-test-TwcACs/test.db",
+          "tracker-test-UYCr5K/test.db",
+          "tracker-test-c1Qsdz/test.db",
+          "tracker-test-e6dz89/test.db",
+          "tracker-test-eTsEDD/test.db",
+          "tracker-test-gk2g0o/test.db",
+          "tracker-test-jmMaA4/test.db",
+          "tracker-test-nMFLBv/test.db",
+          "tracker-test-ociTAu/test.db",
+          "tracker-test-pdBLmV/test.db",
+          "tracker-test-qYDSiJ/test.db",
+          "tracker-test-qgYgG8/test.db",
+          "tracker-test-vZmEO8/test.db",
+          "tracker-test-w5Dv7V/test.db",
+          "tracker-test-xJs5oE/test.db",
+          "tracker-test-ysCBrJ/test.db",
+          "tracker-test-yuSWui/test.db",
+          "tracker-test-zf9oV7/test.db"
+        ],
+        "count": 31,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 31,
+        "passed": 30,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1843.6424,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 692.4574
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 35.6775
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 670.8613
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 30.6871
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 29.9302
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 27.7364
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 24.0554
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 32.0431
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 33.9305
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 33.6575
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 38.7848
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 55.8051
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 34.5886
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 23.1914
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 47.4424
+        },
+        {
+          "name": "AI-01: description boundaries and rejected writes",
+          "status": "pass",
+          "ms": 679.136
+        },
+        {
+          "name": "AI-02: two valid filters have an empty intersection",
+          "status": "pass",
+          "ms": 33.8576
+        },
+        {
+          "name": "AI-03: equal timestamps use ascending IDs with filters",
+          "status": "pass",
+          "ms": 36.4581
+        },
+        {
+          "name": "AI-04: invalid status bodies preserve the entire issue",
+          "status": "pass",
+          "ms": 28.8655
+        },
+        {
+          "name": "AI-05: rejected HIGH creates no issue across restart",
+          "status": "pass",
+          "ms": 43.0572
+        },
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "status": "pass",
+          "ms": 24.9854
+        },
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "status": "fail",
+          "ms": 33.8044
+        },
+        {
+          "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+          "status": "pass",
+          "ms": 40.1951
+        },
+        {
+          "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+          "status": "pass",
+          "ms": 695.7997
+        },
+        {
+          "name": "S-02: missing issue and field-specific filter errors",
+          "status": "pass",
+          "ms": 32.8323
+        },
+        {
+          "name": "S-03: CLOSED preserves title and assignee after each conflict",
+          "status": "pass",
+          "ms": 32.6344
+        },
+        {
+          "name": "S-04: clearing description preserves every other field",
+          "status": "pass",
+          "ms": 32.5226
+        },
+        {
+          "name": "S-05: each self-transition preserves the full stored issue",
+          "status": "pass",
+          "ms": 39.6662
+        },
+        {
+          "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+          "status": "pass",
+          "ms": 35.2843
+        },
+        {
+          "name": "S-07: raw comment length includes spaces and tied times use ID order",
+          "status": "pass",
+          "ms": 32.7286
+        },
+        {
+          "name": "S-08: restart preserves the issue, comment and exact user directory",
+          "status": "pass",
+          "ms": 39.2556
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "id": "AI-07",
+          "file": "backend/tests/lr3-ai.test.ts",
+          "definitionLine": 191,
+          "line": 208,
+          "column": 10,
+          "assertion": "assert.equal(after.priority, \"medium\");",
+          "logLine": 65,
+          "operator": "strictEqual",
+          "expected": "medium",
+          "actual": "high",
+          "attributed": true,
+          "fr": [
+            "FR-03",
+            "FR-05"
+          ],
+          "ac": [
+            "AC-03-02",
+            "AC-05-01",
+            "AC-05-02"
+          ],
+          "cause": "Після 422 повторний GET показав уже записаний high. Виконавця 1 після відмови підтверджують окремі GET і читання SQLite. Це розширення правила атомарності AC-03-02."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "main-t0-m3",
+      "phase": "main",
+      "mutant": "M3",
+      "suite": "T0",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t0-m3.log",
+      "started": "2026-12-14T23:21:32.420Z",
+      "finished": "2026-12-14T23:21:36.118Z",
+      "exit": 0,
+      "signal": null,
+      "wallMs": 3697.8395,
+      "logSha256": "29778fd7940a5ba10fe1d6cf3016c8486309aff8d9af6ab108b012011f1cb765",
+      "before": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "after": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "sqlite": {
+        "temp": "lr3-main-t0-m3-sQ42d3",
+        "paths": [
+          "tracker-test-E1bh3D/test.db",
+          "tracker-test-FD74Dy/test.db",
+          "tracker-test-HZy54f/test.db",
+          "tracker-test-LGVXPc/test.db",
+          "tracker-test-NTWLcX/test.db",
+          "tracker-test-Nhl43O/test.db",
+          "tracker-test-SOtwNk/test.db",
+          "tracker-test-UnhVR2/test.db",
+          "tracker-test-YMLl2u/test.db",
+          "tracker-test-Zs0qBr/test.db",
+          "tracker-test-ahTpHz/test.db",
+          "tracker-test-ijkvFp/test.db",
+          "tracker-test-pkUoDr/test.db",
+          "tracker-test-uwwiC9/test.db",
+          "tracker-test-yaDMYL/test.db"
+        ],
+        "count": 15,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 2590.758,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 1364.2656
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 31.0782
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 1352.6516
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 28.0655
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 26.3128
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 31.289
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 21.5873
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 30.0905
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 32.035
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 23.8157
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 28.6472
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 45.2155
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 32.8896
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 24.0544
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 51.1946
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [],
+      "classification": "SURVIVED"
+    },
+    {
+      "id": "main-t1-m3",
+      "phase": "main",
+      "mutant": "M3",
+      "suite": "T1",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/main-t1-m3.log",
+      "started": "2026-12-14T23:21:36.689Z",
+      "finished": "2026-12-14T23:21:40.093Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 3402.8527,
+      "logSha256": "8f9dd42a2403661695415f34feca1dcf7eb0b61a113b15b8a3619e407c564af7",
+      "before": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "after": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "sqlite": {
+        "temp": "lr3-main-t1-m3-G59TZZ",
+        "paths": [
+          "tracker-test-3hfe6x/test.db",
+          "tracker-test-5FRVoo/test.db",
+          "tracker-test-5sataq/test.db",
+          "tracker-test-6M4O97/test.db",
+          "tracker-test-9TXDYJ/test.db",
+          "tracker-test-9WW9N8/test.db",
+          "tracker-test-AUkpmu/test.db",
+          "tracker-test-BAFSCq/test.db",
+          "tracker-test-DG2mev/test.db",
+          "tracker-test-DbJXo5/test.db",
+          "tracker-test-G5aiPC/test.db",
+          "tracker-test-HnMKcQ/test.db",
+          "tracker-test-KGZ6px/test.db",
+          "tracker-test-LQIVqg/test.db",
+          "tracker-test-UMyR8y/test.db",
+          "tracker-test-Vhr0iA/test.db",
+          "tracker-test-WbiExi/test.db",
+          "tracker-test-ZjiDsd/test.db",
+          "tracker-test-b0W03c/test.db",
+          "tracker-test-cMWVLt/test.db",
+          "tracker-test-d7chOi/test.db",
+          "tracker-test-hsl0jZ/test.db",
+          "tracker-test-iEAOPq/test.db",
+          "tracker-test-nPCTfr/test.db",
+          "tracker-test-sdf6fC/test.db",
+          "tracker-test-sjqwze/test.db",
+          "tracker-test-u5dW8I/test.db",
+          "tracker-test-wGPuKe/test.db",
+          "tracker-test-wwi9iy/test.db",
+          "tracker-test-xA0tgy/test.db",
+          "tracker-test-xlQB0s/test.db"
+        ],
+        "count": 31,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 31,
+        "passed": 30,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1872.6583,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 768.4781
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 33.0742
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 749.2879
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 31.2092
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 27.2951
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 26.6274
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 26.2965
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 28.5253
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 32.7681
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 32.1907
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 33.4466
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 55.8893
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 33.9173
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 21.4655
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 47.3133
+        },
+        {
+          "name": "AI-01: description boundaries and rejected writes",
+          "status": "pass",
+          "ms": 760.5228
+        },
+        {
+          "name": "AI-02: two valid filters have an empty intersection",
+          "status": "pass",
+          "ms": 32.4054
+        },
+        {
+          "name": "AI-03: equal timestamps use ascending IDs with filters",
+          "status": "pass",
+          "ms": 32.7992
+        },
+        {
+          "name": "AI-04: invalid status bodies preserve the entire issue",
+          "status": "pass",
+          "ms": 30.2651
+        },
+        {
+          "name": "AI-05: rejected HIGH creates no issue across restart",
+          "status": "pass",
+          "ms": 36.464
+        },
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "status": "fail",
+          "ms": 32.5079
+        },
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "status": "pass",
+          "ms": 28.8007
+        },
+        {
+          "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+          "status": "pass",
+          "ms": 34.9663
+        },
+        {
+          "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+          "status": "pass",
+          "ms": 786.476
+        },
+        {
+          "name": "S-02: missing issue and field-specific filter errors",
+          "status": "pass",
+          "ms": 28.4592
+        },
+        {
+          "name": "S-03: CLOSED preserves title and assignee after each conflict",
+          "status": "pass",
+          "ms": 35.3006
+        },
+        {
+          "name": "S-04: clearing description preserves every other field",
+          "status": "pass",
+          "ms": 27.3287
+        },
+        {
+          "name": "S-05: each self-transition preserves the full stored issue",
+          "status": "pass",
+          "ms": 44.7301
+        },
+        {
+          "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+          "status": "pass",
+          "ms": 35.0199
+        },
+        {
+          "name": "S-07: raw comment length includes spaces and tied times use ID order",
+          "status": "pass",
+          "ms": 28.5876
+        },
+        {
+          "name": "S-08: restart preserves the issue, comment and exact user directory",
+          "status": "pass",
+          "ms": 34.8074
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "id": "AI-06",
+          "file": "backend/tests/lr3-ai.test.ts",
+          "definitionLine": 169,
+          "line": 184,
+          "column": 12,
+          "assertion": "assert.equal(stored.title, title);",
+          "logLine": 67,
+          "operator": "strictEqual",
+          "expected": "O'Brien",
+          "actual": "OBrien",
+          "attributed": true,
+          "fr": [
+            "FR-01",
+            "FR-02"
+          ],
+          "ac": [
+            "AC-01-01",
+            "AC-02-03"
+          ],
+          "cause": "Після POST 201 повторний GET повернув назву без апострофа через зміну INSERT у M3. Додаткова перевірка точності тексту за ЛР3."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "repeat-t0-m1",
+      "phase": "repeat",
+      "mutant": "M1",
+      "suite": "T0",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t0-m1.log",
+      "started": "2026-12-14T23:21:40.545Z",
+      "finished": "2026-12-14T23:21:43.527Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 2981.4472,
+      "logSha256": "8d85c034df9fcffb47758de3f2170c28f70fa59b8a2bfc42789af6a37b9cca31",
+      "before": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "after": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "sqlite": {
+        "temp": "lr3-repeat-t0-m1-67TYpG",
+        "paths": [
+          "tracker-test-3Sobyy/test.db",
+          "tracker-test-3mnJBz/test.db",
+          "tracker-test-4Tkthp/test.db",
+          "tracker-test-7jamXi/test.db",
+          "tracker-test-DZpe7Q/test.db",
+          "tracker-test-Hqm08W/test.db",
+          "tracker-test-NSA4lF/test.db",
+          "tracker-test-QTaAPU/test.db",
+          "tracker-test-Ti8KfO/test.db",
+          "tracker-test-bDhM9r/test.db",
+          "tracker-test-cyyumH/test.db",
+          "tracker-test-dw6Trh/test.db",
+          "tracker-test-hyXdjA/test.db",
+          "tracker-test-i3GBE9/test.db",
+          "tracker-test-t0koHz/test.db"
+        ],
+        "count": 15,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 15,
+        "passed": 14,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1684.5487,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 654.6325
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 32.1366
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 651.6673
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 31.4768
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 22.1891
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 22.3341
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 19.8841
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 24.0672
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 27.0965
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 25.6561
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 33.4377
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "fail",
+          "ms": 56.6108
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 49.8181
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 31.6738
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 53.853
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "id": "T09–T10",
+          "file": "backend/tests/issues.test.ts",
+          "definitionLine": 164,
+          "line": 185,
+          "column": 14,
+          "assertion": "assert.equal(response.statusCode, allowed ? 200 : 409);",
+          "logLine": 45,
+          "operator": "strictEqual",
+          "expected": 409,
+          "actual": 200,
+          "attributed": true,
+          "fr": [
+            "FR-04"
+          ],
+          "ac": [
+            "AC-04-02"
+          ],
+          "cause": "M1 дозволяє CLOSED → OPEN. Тест зупинився на HTTP-коді. Стани CLOSED на R0 і OPEN на M1 підтверджено окремими контрольними GET."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "repeat-t1-m1",
+      "phase": "repeat",
+      "mutant": "M1",
+      "suite": "T1",
+      "cwd": "../lab03-m1",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t1-m1.log",
+      "started": "2026-12-14T23:21:44.286Z",
+      "finished": "2026-12-14T23:21:47.520Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 3233.993,
+      "logSha256": "cafb320550229220f2f35c4c381ebc90a4e64751041aab7e919b80dcc937044f",
+      "before": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "after": {
+        "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "sqlite": {
+        "temp": "lr3-repeat-t1-m1-rRgNbY",
+        "paths": [
+          "tracker-test-2oGQQr/test.db",
+          "tracker-test-5MhRzN/test.db",
+          "tracker-test-66AxaX/test.db",
+          "tracker-test-6Wktpl/test.db",
+          "tracker-test-7c1xyA/test.db",
+          "tracker-test-D90rPN/test.db",
+          "tracker-test-DZaDWI/test.db",
+          "tracker-test-DkI6li/test.db",
+          "tracker-test-EEkcsx/test.db",
+          "tracker-test-GbthJI/test.db",
+          "tracker-test-HZOCRZ/test.db",
+          "tracker-test-ID4WeJ/test.db",
+          "tracker-test-JwPIiM/test.db",
+          "tracker-test-KwGGV6/test.db",
+          "tracker-test-KzABec/test.db",
+          "tracker-test-LiXvvy/test.db",
+          "tracker-test-N6yvUS/test.db",
+          "tracker-test-RgZ3zR/test.db",
+          "tracker-test-Wo24UK/test.db",
+          "tracker-test-X49ng9/test.db",
+          "tracker-test-X98FoX/test.db",
+          "tracker-test-XCAZGo/test.db",
+          "tracker-test-ZJvlzM/test.db",
+          "tracker-test-b0C49R/test.db",
+          "tracker-test-bP7Qmc/test.db",
+          "tracker-test-hBGcE5/test.db",
+          "tracker-test-ocVFog/test.db",
+          "tracker-test-sIAolK/test.db",
+          "tracker-test-ttaksP/test.db",
+          "tracker-test-uAzTPk/test.db",
+          "tracker-test-xl4Hcs/test.db"
+        ],
+        "count": 31,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 31,
+        "passed": 30,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1914.9812,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 690.2855
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 35.3845
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 676.526
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 27.5111
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 29.9667
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 27.5816
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 25.4828
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 29.4227
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 31.1085
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 29.4274
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 32.33
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "fail",
+          "ms": 43.164
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 34.9726
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 26.3525
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 50.4467
+        },
+        {
+          "name": "AI-01: description boundaries and rejected writes",
+          "status": "pass",
+          "ms": 677.5949
+        },
+        {
+          "name": "AI-02: two valid filters have an empty intersection",
+          "status": "pass",
+          "ms": 36.4609
+        },
+        {
+          "name": "AI-03: equal timestamps use ascending IDs with filters",
+          "status": "pass",
+          "ms": 37.6739
+        },
+        {
+          "name": "AI-04: invalid status bodies preserve the entire issue",
+          "status": "pass",
+          "ms": 30.092
+        },
+        {
+          "name": "AI-05: rejected HIGH creates no issue across restart",
+          "status": "pass",
+          "ms": 35.7647
+        },
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "status": "pass",
+          "ms": 27.3459
+        },
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "status": "pass",
+          "ms": 26.9
+        },
+        {
+          "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+          "status": "pass",
+          "ms": 34.5502
+        },
+        {
+          "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+          "status": "pass",
+          "ms": 684.2352
+        },
+        {
+          "name": "S-02: missing issue and field-specific filter errors",
+          "status": "pass",
+          "ms": 34.7278
+        },
+        {
+          "name": "S-03: CLOSED preserves title and assignee after each conflict",
+          "status": "pass",
+          "ms": 37.0795
+        },
+        {
+          "name": "S-04: clearing description preserves every other field",
+          "status": "pass",
+          "ms": 27.5976
+        },
+        {
+          "name": "S-05: each self-transition preserves the full stored issue",
+          "status": "pass",
+          "ms": 36.4925
+        },
+        {
+          "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+          "status": "pass",
+          "ms": 31.6521
+        },
+        {
+          "name": "S-07: raw comment length includes spaces and tied times use ID order",
+          "status": "pass",
+          "ms": 27.8108
+        },
+        {
+          "name": "S-08: restart preserves the issue, comment and exact user directory",
+          "status": "pass",
+          "ms": 39.3769
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "id": "T09–T10",
+          "file": "backend/tests/issues.test.ts",
+          "definitionLine": 164,
+          "line": 185,
+          "column": 14,
+          "assertion": "assert.equal(response.statusCode, allowed ? 200 : 409);",
+          "logLine": 65,
+          "operator": "strictEqual",
+          "expected": 409,
+          "actual": 200,
+          "attributed": true,
+          "fr": [
+            "FR-04"
+          ],
+          "ac": [
+            "AC-04-02"
+          ],
+          "cause": "M1 дозволяє CLOSED → OPEN. Тест зупинився на HTTP-коді. Стани CLOSED на R0 і OPEN на M1 підтверджено окремими контрольними GET."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "repeat-t0-m2",
+      "phase": "repeat",
+      "mutant": "M2",
+      "suite": "T0",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t0-m2.log",
+      "started": "2026-12-14T23:21:48.062Z",
+      "finished": "2026-12-14T23:21:51.906Z",
+      "exit": 0,
+      "signal": null,
+      "wallMs": 3843.7695,
+      "logSha256": "c885bbd0cb3599a3567173bd3401451595c7f3fc89e1f540a82dbcf93da6090d",
+      "before": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "after": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "sqlite": {
+        "temp": "lr3-repeat-t0-m2-ESL7XM",
+        "paths": [
+          "tracker-test-3tYlHR/test.db",
+          "tracker-test-5gxWFA/test.db",
+          "tracker-test-6UD5jT/test.db",
+          "tracker-test-DRFyf5/test.db",
+          "tracker-test-RTihhU/test.db",
+          "tracker-test-Sxi6Hs/test.db",
+          "tracker-test-WEMTsd/test.db",
+          "tracker-test-WqoUnR/test.db",
+          "tracker-test-Zu1DxZ/test.db",
+          "tracker-test-eI9xkY/test.db",
+          "tracker-test-fIaWZg/test.db",
+          "tracker-test-ksoYge/test.db",
+          "tracker-test-tsBWmJ/test.db",
+          "tracker-test-wJGSrF/test.db",
+          "tracker-test-zT9aOb/test.db"
+        ],
+        "count": 15,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1582.9279,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 642.4824
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 25.9295
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 622.72
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 23.5208
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 23.2106
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 22.3613
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 19.185
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 26.4305
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 28.7035
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 26.3715
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 28.0031
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 49.2869
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 31.242
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 22.5364
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 48.5932
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [],
+      "classification": "SURVIVED"
+    },
+    {
+      "id": "repeat-t1-m2",
+      "phase": "repeat",
+      "mutant": "M2",
+      "suite": "T1",
+      "cwd": "../lab03-m2",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t1-m2.log",
+      "started": "2026-12-14T23:21:52.371Z",
+      "finished": "2026-12-14T23:21:55.570Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 3198.5482,
+      "logSha256": "60ca0d5f856203e6fe2f060fe294312ba2f82f2b6a1b1f9c948b351b6cf43ef0",
+      "before": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "after": {
+        "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "sqlite": {
+        "temp": "lr3-repeat-t1-m2-cs4iYe",
+        "paths": [
+          "tracker-test-0ET4sj/test.db",
+          "tracker-test-0fXzf8/test.db",
+          "tracker-test-0s1gLR/test.db",
+          "tracker-test-2eOP9a/test.db",
+          "tracker-test-3fwp9b/test.db",
+          "tracker-test-4AvYNp/test.db",
+          "tracker-test-9EJx4S/test.db",
+          "tracker-test-9sexbp/test.db",
+          "tracker-test-Bi8VL3/test.db",
+          "tracker-test-IpjzYF/test.db",
+          "tracker-test-JRdsL5/test.db",
+          "tracker-test-LcJ5DK/test.db",
+          "tracker-test-Uhqzj4/test.db",
+          "tracker-test-Var1va/test.db",
+          "tracker-test-YsEmXu/test.db",
+          "tracker-test-YwSLEP/test.db",
+          "tracker-test-a1dHhn/test.db",
+          "tracker-test-bthtNp/test.db",
+          "tracker-test-dWjYS1/test.db",
+          "tracker-test-foRiDF/test.db",
+          "tracker-test-gIDCdQ/test.db",
+          "tracker-test-gkxw4O/test.db",
+          "tracker-test-iHLA4g/test.db",
+          "tracker-test-jcQs1Y/test.db",
+          "tracker-test-kAAveR/test.db",
+          "tracker-test-nJq5QE/test.db",
+          "tracker-test-poHiVO/test.db",
+          "tracker-test-rdIRtm/test.db",
+          "tracker-test-rr8sa2/test.db",
+          "tracker-test-s2a6P1/test.db",
+          "tracker-test-w7hif7/test.db"
+        ],
+        "count": 31,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 31,
+        "passed": 30,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1915.7615,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 826.7539
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 34.2514
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 800.6888
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 31.4345
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 30.5143
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 25.9538
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 26.4121
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 31.8175
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 31.2849
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 33.823
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 34.5025
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 53.9919
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 46.6524
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 27.663
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 54.9031
+        },
+        {
+          "name": "AI-01: description boundaries and rejected writes",
+          "status": "pass",
+          "ms": 806.3739
+        },
+        {
+          "name": "AI-02: two valid filters have an empty intersection",
+          "status": "pass",
+          "ms": 36.6648
+        },
+        {
+          "name": "AI-03: equal timestamps use ascending IDs with filters",
+          "status": "pass",
+          "ms": 37.975
+        },
+        {
+          "name": "AI-04: invalid status bodies preserve the entire issue",
+          "status": "pass",
+          "ms": 28.7662
+        },
+        {
+          "name": "AI-05: rejected HIGH creates no issue across restart",
+          "status": "pass",
+          "ms": 39.904
+        },
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "status": "pass",
+          "ms": 27.9661
+        },
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "status": "fail",
+          "ms": 30.3441
+        },
+        {
+          "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+          "status": "pass",
+          "ms": 39.131
+        },
+        {
+          "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+          "status": "pass",
+          "ms": 789.2692
+        },
+        {
+          "name": "S-02: missing issue and field-specific filter errors",
+          "status": "pass",
+          "ms": 33.6074
+        },
+        {
+          "name": "S-03: CLOSED preserves title and assignee after each conflict",
+          "status": "pass",
+          "ms": 35.1615
+        },
+        {
+          "name": "S-04: clearing description preserves every other field",
+          "status": "pass",
+          "ms": 29.7395
+        },
+        {
+          "name": "S-05: each self-transition preserves the full stored issue",
+          "status": "pass",
+          "ms": 36.8477
+        },
+        {
+          "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+          "status": "pass",
+          "ms": 31.9204
+        },
+        {
+          "name": "S-07: raw comment length includes spaces and tied times use ID order",
+          "status": "pass",
+          "ms": 30.9794
+        },
+        {
+          "name": "S-08: restart preserves the issue, comment and exact user directory",
+          "status": "pass",
+          "ms": 38.9556
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "id": "AI-07",
+          "file": "backend/tests/lr3-ai.test.ts",
+          "definitionLine": 191,
+          "line": 208,
+          "column": 10,
+          "assertion": "assert.equal(after.priority, \"medium\");",
+          "logLine": 65,
+          "operator": "strictEqual",
+          "expected": "medium",
+          "actual": "high",
+          "attributed": true,
+          "fr": [
+            "FR-03",
+            "FR-05"
+          ],
+          "ac": [
+            "AC-03-02",
+            "AC-05-01",
+            "AC-05-02"
+          ],
+          "cause": "Після 422 повторний GET показав уже записаний high. Виконавця 1 після відмови підтверджують окремі GET і читання SQLite. Це розширення правила атомарності AC-03-02."
+        }
+      ],
+      "classification": "KILLED"
+    },
+    {
+      "id": "repeat-t0-m3",
+      "phase": "repeat",
+      "mutant": "M3",
+      "suite": "T0",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t0-m3.log",
+      "started": "2026-12-14T23:21:56.055Z",
+      "finished": "2026-12-14T23:21:58.773Z",
+      "exit": 0,
+      "signal": null,
+      "wallMs": 2716.9115,
+      "logSha256": "3bac984c050e5eeb2d14a5de345a6d8e1ddf02d365ce9c3699debdebd547fce6",
+      "before": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "after": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts"
+        ],
+        "expectedTests": 15
+      },
+      "sqlite": {
+        "temp": "lr3-repeat-t0-m3-DuYWn5",
+        "paths": [
+          "tracker-test-3aIl9s/test.db",
+          "tracker-test-AatNR3/test.db",
+          "tracker-test-He7Eez/test.db",
+          "tracker-test-MM4qUW/test.db",
+          "tracker-test-MRGIGM/test.db",
+          "tracker-test-MfPzjR/test.db",
+          "tracker-test-RBufGU/test.db",
+          "tracker-test-Uu7RuL/test.db",
+          "tracker-test-dLn559/test.db",
+          "tracker-test-fAlHns/test.db",
+          "tracker-test-kuh85F/test.db",
+          "tracker-test-qD9eoN/test.db",
+          "tracker-test-tw8pjk/test.db",
+          "tracker-test-wK0W3B/test.db",
+          "tracker-test-xuIHZs/test.db"
+        ],
+        "count": 15,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1631.2169,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 663.6243
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 27.4767
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 648.2663
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 24.6377
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 24.169
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 20.7339
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 18.1065
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 25.1502
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 26.8971
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 23.8311
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 23.3002
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 47.2229
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 34.7585
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 24.5292
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 53.3428
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [],
+      "classification": "SURVIVED"
+    },
+    {
+      "id": "repeat-t1-m3",
+      "phase": "repeat",
+      "mutant": "M3",
+      "suite": "T1",
+      "cwd": "../lab03-m3",
+      "command": "cmd /d /s /c npm.cmd test",
+      "log": "mutation-runs/repeat-t1-m3.log",
+      "started": "2026-12-14T23:21:59.273Z",
+      "finished": "2026-12-14T23:22:02.208Z",
+      "exit": 1,
+      "signal": null,
+      "wallMs": 2934.4985,
+      "logSha256": "ff2c24a132fac368c84ed00f32aa5ac4ac3ff8fecce621dd1593f6d4eaf63a9f",
+      "before": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "after": {
+        "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+        "status": [
+          "?? backend/tests/lr3-ai.test.ts",
+          "?? backend/tests/lr3-supplemental.test.ts"
+        ],
+        "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+        "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+        "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+        "testsSha256": "eb439d4479d3323a003dea981151383d99aea985b1a953f6517e72b1465facb5",
+        "files": [
+          "backend/tests/comments.test.ts",
+          "backend/tests/context.ts",
+          "backend/tests/issues.test.ts",
+          "backend/tests/lr3-ai.test.ts",
+          "backend/tests/lr3-supplemental.test.ts"
+        ],
+        "expectedTests": 31
+      },
+      "sqlite": {
+        "temp": "lr3-repeat-t1-m3-pekBVO",
+        "paths": [
+          "tracker-test-3zDS3W/test.db",
+          "tracker-test-3zzvWp/test.db",
+          "tracker-test-56kUKn/test.db",
+          "tracker-test-BJf0Jm/test.db",
+          "tracker-test-EyTSCS/test.db",
+          "tracker-test-FVJUJq/test.db",
+          "tracker-test-HK6l9D/test.db",
+          "tracker-test-HSFTqf/test.db",
+          "tracker-test-M9EMsJ/test.db",
+          "tracker-test-Mrgr6R/test.db",
+          "tracker-test-RKpEI2/test.db",
+          "tracker-test-SMFdCC/test.db",
+          "tracker-test-SXg1fy/test.db",
+          "tracker-test-Sl52DI/test.db",
+          "tracker-test-UGitFY/test.db",
+          "tracker-test-VqVb5d/test.db",
+          "tracker-test-aLjunF/test.db",
+          "tracker-test-dZGOAp/test.db",
+          "tracker-test-fAdtMj/test.db",
+          "tracker-test-fLqIAj/test.db",
+          "tracker-test-gB1BMA/test.db",
+          "tracker-test-gk7n0K/test.db",
+          "tracker-test-mxdv5l/test.db",
+          "tracker-test-nBTI1K/test.db",
+          "tracker-test-p1NW28/test.db",
+          "tracker-test-v5qW3G/test.db",
+          "tracker-test-vCZOKn/test.db",
+          "tracker-test-wGJNjT/test.db",
+          "tracker-test-xa3KRJ/test.db",
+          "tracker-test-zgzpB4/test.db",
+          "tracker-test-znwKBu/test.db"
+        ],
+        "count": 31,
+        "remaining": []
+      },
+      "counts": {
+        "collected": 31,
+        "passed": 30,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "runnerMs": 1842.3052,
+      "tests": [
+        {
+          "name": "T11: valid comments preserve text, order, strict author and length",
+          "status": "pass",
+          "ms": 707.3874
+        },
+        {
+          "name": "T12: missing issue, CLOSED allows comments",
+          "status": "pass",
+          "ms": 34.3642
+        },
+        {
+          "name": "T01: minimal creation trims title and sets defaults",
+          "status": "pass",
+          "ms": 700.619
+        },
+        {
+          "name": "T02: Unicode title boundary 2",
+          "status": "pass",
+          "ms": 28.8809
+        },
+        {
+          "name": "T02: Unicode title boundary 3",
+          "status": "pass",
+          "ms": 28.5715
+        },
+        {
+          "name": "T02: Unicode title boundary 120",
+          "status": "pass",
+          "ms": 28.8221
+        },
+        {
+          "name": "T02: Unicode title boundary 121",
+          "status": "pass",
+          "ms": 30.2679
+        },
+        {
+          "name": "T03: list and details, missing and invalid IDs",
+          "status": "pass",
+          "ms": 31.0547
+        },
+        {
+          "name": "T04–T06: separate filters, AND, empty and invalid query",
+          "status": "pass",
+          "ms": 31.5396
+        },
+        {
+          "name": "T07: partial update, strict null and atomic validation",
+          "status": "pass",
+          "ms": 29.1807
+        },
+        {
+          "name": "T08: assign, reassign, preserve omission and unassign",
+          "status": "pass",
+          "ms": 29.7457
+        },
+        {
+          "name": "T09–T10: complete status matrix and CLOSED editing",
+          "status": "pass",
+          "ms": 49.3512
+        },
+        {
+          "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+          "status": "pass",
+          "ms": 34.073
+        },
+        {
+          "name": "T14: forbidden properties, invalid JSON and validation precedence",
+          "status": "pass",
+          "ms": 21.7594
+        },
+        {
+          "name": "Client pages: stable offsets, totals and literal search",
+          "status": "pass",
+          "ms": 53.6629
+        },
+        {
+          "name": "AI-01: description boundaries and rejected writes",
+          "status": "pass",
+          "ms": 714.8942
+        },
+        {
+          "name": "AI-02: two valid filters have an empty intersection",
+          "status": "pass",
+          "ms": 32.5741
+        },
+        {
+          "name": "AI-03: equal timestamps use ascending IDs with filters",
+          "status": "pass",
+          "ms": 42.2537
+        },
+        {
+          "name": "AI-04: invalid status bodies preserve the entire issue",
+          "status": "pass",
+          "ms": 33.606
+        },
+        {
+          "name": "AI-05: rejected HIGH creates no issue across restart",
+          "status": "pass",
+          "ms": 41.498
+        },
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "status": "fail",
+          "ms": 26.2356
+        },
+        {
+          "name": "AI-07: unknown assignee prevents a valid priority change",
+          "status": "pass",
+          "ms": 29.174
+        },
+        {
+          "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+          "status": "pass",
+          "ms": 32.477
+        },
+        {
+          "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+          "status": "pass",
+          "ms": 725.401
+        },
+        {
+          "name": "S-02: missing issue and field-specific filter errors",
+          "status": "pass",
+          "ms": 35.9082
+        },
+        {
+          "name": "S-03: CLOSED preserves title and assignee after each conflict",
+          "status": "pass",
+          "ms": 42.9033
+        },
+        {
+          "name": "S-04: clearing description preserves every other field",
+          "status": "pass",
+          "ms": 31.3034
+        },
+        {
+          "name": "S-05: each self-transition preserves the full stored issue",
+          "status": "pass",
+          "ms": 40.7635
+        },
+        {
+          "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+          "status": "pass",
+          "ms": 35.4278
+        },
+        {
+          "name": "S-07: raw comment length includes spaces and tied times use ID order",
+          "status": "pass",
+          "ms": 30.6723
+        },
+        {
+          "name": "S-08: restart preserves the issue, comment and exact user directory",
+          "status": "pass",
+          "ms": 35.1579
+        }
+      ],
+      "inventoryMatches": true,
+      "failures": [
+        {
+          "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+          "id": "AI-06",
+          "file": "backend/tests/lr3-ai.test.ts",
+          "definitionLine": 169,
+          "line": 184,
+          "column": 12,
+          "assertion": "assert.equal(stored.title, title);",
+          "logLine": 67,
+          "operator": "strictEqual",
+          "expected": "O'Brien",
+          "actual": "OBrien",
+          "attributed": true,
+          "fr": [
+            "FR-01",
+            "FR-02"
+          ],
+          "ac": [
+            "AC-01-01",
+            "AC-02-03"
+          ],
+          "cause": "Після POST 201 повторний GET повернув назву без апострофа через зміну INSERT у M3. Додаткова перевірка точності тексту за ЛР3."
+        }
+      ],
+      "classification": "KILLED"
+    }
+  ],
+  "transfers": [
+    {
+      "action": "add",
+      "mutant": "M1",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:20.087Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "add",
+      "mutant": "M1",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:20.089Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "add",
+      "mutant": "M2",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:28.318Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "add",
+      "mutant": "M2",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:28.320Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "add",
+      "mutant": "M3",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:36.441Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "add",
+      "mutant": "M3",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:36.443Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "park",
+      "mutant": "M1",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:40.322Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "park",
+      "mutant": "M1",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:40.324Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "restore",
+      "mutant": "M1",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:43.978Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "restore",
+      "mutant": "M1",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:43.980Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "park",
+      "mutant": "M2",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:47.843Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "park",
+      "mutant": "M2",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:47.845Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "restore",
+      "mutant": "M2",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:52.137Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "restore",
+      "mutant": "M2",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:52.138Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "park",
+      "mutant": "M3",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:55.824Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "park",
+      "mutant": "M3",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:55.826Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "restore",
+      "mutant": "M3",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "utc": "2026-12-14T23:21:59.046Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "restore",
+      "mutant": "M3",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "utc": "2026-12-14T23:21:59.048Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "remove",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "worktree": "lab03-m1",
+      "utc": "2026-12-14T23:22:02.509Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "remove",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "worktree": "lab03-m1",
+      "utc": "2026-12-14T23:22:02.510Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "remove",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "worktree": "lab03-m2",
+      "utc": "2026-12-14T23:22:02.510Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "remove",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "worktree": "lab03-m2",
+      "utc": "2026-12-14T23:22:02.511Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    },
+    {
+      "action": "remove",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "worktree": "lab03-m3",
+      "utc": "2026-12-14T23:22:02.512Z",
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd"
+    },
+    {
+      "action": "remove",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "worktree": "lab03-m3",
+      "utc": "2026-12-14T23:22:02.513Z",
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6"
+    }
+  ],
+  "final": {
+    "M1": {
+      "head": "f454d6af025aafd8ec1be0c0c1dcff5af4975b63",
+      "status": [],
+      "sourceSha256": "bbe01e898658b10b6a50546f654a92047097ee393b7bed0f854adcc590ba3d4c",
+      "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+      "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+      "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+      "files": [
+        "backend/tests/comments.test.ts",
+        "backend/tests/context.ts",
+        "backend/tests/issues.test.ts"
+      ],
+      "expectedTests": 15
+    },
+    "M2": {
+      "head": "ad2262a293bb752875956540d0b3ccbdbefc2329",
+      "status": [],
+      "sourceSha256": "36e85fe47a5b11936568c317cf30f22b7670150806dc5a56519cd95385d66461",
+      "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+      "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+      "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+      "files": [
+        "backend/tests/comments.test.ts",
+        "backend/tests/context.ts",
+        "backend/tests/issues.test.ts"
+      ],
+      "expectedTests": 15
+    },
+    "M3": {
+      "head": "bd4c77cf0c49df489782819b48cd8d5a549cad93",
+      "status": [],
+      "sourceSha256": "cf450ae80015ec91c045fb5870efe5641f867dafa063e637b36f172d0322c1e5",
+      "configSha256": "d8da545ef8f06d550c3a0935624328b7a6e1a3420a9cbee933f6a88e01b97d21",
+      "versionsSha256": "532a43119e565ebf4548758bc98076bf01a602e3b6440f039ac4dc0c4f7052f7",
+      "testsSha256": "dc0e1b95355f009b88ac78861a59fe64143f0476ae9bb75d7b06970811bba3b1",
+      "files": [
+        "backend/tests/comments.test.ts",
+        "backend/tests/context.ts",
+        "backend/tests/issues.test.ts"
+      ],
+      "expectedTests": 15
+    },
+    "T1": {
+      "status": [
+        "?? reports/lr3/mutation-results.json",
+        "?? reports/lr3/mutation-runs/main-t0-m1.log",
+        "?? reports/lr3/mutation-runs/main-t0-m2.log",
+        "?? reports/lr3/mutation-runs/main-t0-m3.log",
+        "?? reports/lr3/mutation-runs/main-t1-m1.log",
+        "?? reports/lr3/mutation-runs/main-t1-m2.log",
+        "?? reports/lr3/mutation-runs/main-t1-m3.log",
+        "?? reports/lr3/mutation-runs/repeat-t0-m1.log",
+        "?? reports/lr3/mutation-runs/repeat-t0-m2.log",
+        "?? reports/lr3/mutation-runs/repeat-t0-m3.log",
+        "?? reports/lr3/mutation-runs/repeat-t1-m1.log",
+        "?? reports/lr3/mutation-runs/repeat-t1-m2.log",
+        "?? reports/lr3/mutation-runs/repeat-t1-m3.log",
+        "?? reports/lr3/mutations-preparation.md",
+        "?? reports/lr3/mutations/candidate-m1.json",
+        "?? reports/lr3/mutations/candidate-m2.json",
+        "?? reports/lr3/mutations/candidate-m3.json",
+        "?? reports/lr3/mutations/m1-candidate-build.log",
+        "?? reports/lr3/mutations/m1-final.log",
+        "?? reports/lr3/mutations/m1-r0-build.log",
+        "?? reports/lr3/mutations/m1.patch",
+        "?? reports/lr3/mutations/m2-candidate-build.log",
+        "?? reports/lr3/mutations/m2-final.log",
+        "?? reports/lr3/mutations/m2-r0-build.log",
+        "?? reports/lr3/mutations/m2.patch",
+        "?? reports/lr3/mutations/m3-candidate-build.log",
+        "?? reports/lr3/mutations/m3-final.log",
+        "?? reports/lr3/mutations/m3-r0-build.log",
+        "?? reports/lr3/mutations/m3.patch",
+        "?? reports/lr3/mutations/mutant-m1.json",
+        "?? reports/lr3/mutations/mutant-m2.json",
+        "?? reports/lr3/mutations/mutant-m3.json",
+        "?? reports/lr3/mutations/r0-m1.json",
+        "?? reports/lr3/mutations/r0-m2.json",
+        "?? reports/lr3/mutations/r0-m3.json",
+        "?? scripts/lr3/mutation-control.cjs",
+        "?? scripts/lr3/run-mutation-experiment.cjs"
+      ],
+      "trackedAndDraftMatch": true,
+      "head": "6f6007a460f350b74d2c0c37f854fd462266d36a"
+    }
+  },
+  "manifest": [
+    {
+      "name": "T01: minimal creation trims title and sets defaults",
+      "file": "backend/tests/issues.test.ts",
+      "line": 6,
+      "origin": "Успадкований T0",
+      "requirements": "FR-01 · AC-01-01",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T02: Unicode title boundary 2",
+      "file": "backend/tests/issues.test.ts",
+      "line": 31,
+      "origin": "Успадкований T0",
+      "requirements": "FR-01 · AC-01-02",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T02: Unicode title boundary 3",
+      "file": "backend/tests/issues.test.ts",
+      "line": 31,
+      "origin": "Успадкований T0",
+      "requirements": "FR-01 · AC-01-03",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T02: Unicode title boundary 120",
+      "file": "backend/tests/issues.test.ts",
+      "line": 31,
+      "origin": "Успадкований T0",
+      "requirements": "FR-01 · AC-01-03",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T02: Unicode title boundary 121",
+      "file": "backend/tests/issues.test.ts",
+      "line": 31,
+      "origin": "Успадкований T0",
+      "requirements": "FR-01 · AC-01-03",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T03: list and details, missing and invalid IDs",
+      "file": "backend/tests/issues.test.ts",
+      "line": 40,
+      "origin": "Успадкований T0",
+      "requirements": "FR-02 · AC-02-03, AC-02-05",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T04–T06: separate filters, AND, empty and invalid query",
+      "file": "backend/tests/issues.test.ts",
+      "line": 50,
+      "origin": "Успадкований T0",
+      "requirements": "FR-02 · AC-02-01, AC-02-04",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T07: partial update, strict null and atomic validation",
+      "file": "backend/tests/issues.test.ts",
+      "line": 81,
+      "origin": "Успадкований T0",
+      "requirements": "FR-03 · AC-03-01, AC-03-02, AC-03-05, AC-03-06",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T08: assign, reassign, preserve omission and unassign",
+      "file": "backend/tests/issues.test.ts",
+      "line": 118,
+      "origin": "Успадкований T0",
+      "requirements": "FR-05 · AC-05-01, AC-05-02, AC-05-03",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T09–T10: complete status matrix and CLOSED editing",
+      "file": "backend/tests/issues.test.ts",
+      "line": 164,
+      "origin": "Успадкований T0",
+      "requirements": "FR-03 · AC-03-04<br>FR-04 · AC-04-01, AC-04-02, AC-04-03, AC-04-04<br>FR-05 · AC-05-04",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T13: file persistence, idempotent init and failed PATCH across restart",
+      "file": "backend/tests/issues.test.ts",
+      "line": 209,
+      "origin": "Успадкований T0",
+      "requirements": "FR-07 · AC-07-01, AC-07-03",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T14: forbidden properties, invalid JSON and validation precedence",
+      "file": "backend/tests/issues.test.ts",
+      "line": 251,
+      "origin": "Успадкований T0",
+      "requirements": "FR-03 · AC-03-03, AC-03-05, AC-03-06",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "Client pages: stable offsets, totals and literal search",
+      "file": "backend/tests/issues.test.ts",
+      "line": 311,
+      "origin": "Успадкований T0",
+      "requirements": "FR-02 · розширення без AC ЛР1",
+      "sha256": "e54bbb6bd5c1f28efefb25f7eaa144f11a3e9d310870ab421b7f1c92494d8b5e"
+    },
+    {
+      "name": "T11: valid comments preserve text, order, strict author and length",
+      "file": "backend/tests/comments.test.ts",
+      "line": 4,
+      "origin": "Успадкований T0",
+      "requirements": "FR-06 · AC-06-01, AC-06-02, AC-06-03, AC-06-04, AC-06-05",
+      "sha256": "11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a"
+    },
+    {
+      "name": "T12: missing issue, CLOSED allows comments",
+      "file": "backend/tests/comments.test.ts",
+      "line": 35,
+      "origin": "Успадкований T0",
+      "requirements": "FR-06 · AC-06-01, AC-06-04, AC-06-05",
+      "sha256": "11239efd63051bb79838f834f64dc6438900ad9853a8fcbb303102a0e0bc4d7a"
+    },
+    {
+      "name": "AI-01: description boundaries and rejected writes",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 75,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-01 · AC-01-04",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-02: two valid filters have an empty intersection",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 99,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-02 · AC-02-01, AC-02-02<br>FR-04 · AC-04-01",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-03: equal timestamps use ascending IDs with filters",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 110,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-02 · AC-02-01, AC-02-06<br>FR-04 · AC-04-01",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-04: invalid status bodies preserve the entire issue",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 135,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-04 · AC-04-05",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-05: rejected HIGH creates no issue across restart",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 153,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-07 · AC-07-02",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-06: Save button and O'Brien survive POST and GET exactly",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 169,
+      "origin": "Допрацьований AI",
+      "requirements": "FR-01 · AC-01-01<br>FR-02 · AC-02-03",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-07: unknown assignee prevents a valid priority change",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 191,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-03 · AC-03-02<br>FR-05 · AC-05-01, AC-05-02",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "AI-08: failed mixed PATCH preserves pre-request state across restart",
+      "file": "backend/tests/lr3-ai.test.ts",
+      "line": 213,
+      "origin": "Прийнятий AI",
+      "requirements": "FR-03 · AC-03-02<br>FR-07 · AC-07-03",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    {
+      "name": "S-01: normalized Unicode titles, defaults and rejected writes",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 132,
+      "origin": "Додатковий S",
+      "requirements": "FR-01 · AC-01-01, AC-01-02, AC-01-03",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-02: missing issue and field-specific filter errors",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 165,
+      "origin": "Додатковий S",
+      "requirements": "FR-02 · AC-02-03, AC-02-04",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-03: CLOSED preserves title and assignee after each conflict",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 183,
+      "origin": "Додатковий S",
+      "requirements": "FR-03 · AC-03-04<br>FR-05 · AC-05-04",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-04: clearing description preserves every other field",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 204,
+      "origin": "Додатковий S",
+      "requirements": "FR-03 · AC-03-06",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-05: each self-transition preserves the full stored issue",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 215,
+      "origin": "Додатковий S",
+      "requirements": "FR-04 · AC-04-01, AC-04-03",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-06: CLOSED comment lifecycle, missing issue and invalid author",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 241,
+      "origin": "Додатковий S",
+      "requirements": "FR-06 · AC-06-01, AC-06-04, AC-06-05",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-07: raw comment length includes spaces and tied times use ID order",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 283,
+      "origin": "Додатковий S",
+      "requirements": "FR-06 · AC-06-03, AC-06-06",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    },
+    {
+      "name": "S-08: restart preserves the issue, comment and exact user directory",
+      "file": "backend/tests/lr3-supplemental.test.ts",
+      "line": 314,
+      "origin": "Додатковий S",
+      "requirements": "FR-05 · AC-05-01<br>FR-07 · AC-07-01",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    }
+  ],
+  "copiedFiles": {
+    "backend/tests/lr3-ai.test.ts": {
+      "blob": "75b1f28c0dd12cef0561b8cfe54a005f4be805bd",
+      "sha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285",
+      "lfSha256": "c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285"
+    },
+    "backend/tests/lr3-supplemental.test.ts": {
+      "blob": "f94fe86442a1b98731cdee0130d1706b8fbc4df6",
+      "sha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51",
+      "lfSha256": "b531c283795893f698cfae616acf583f391d1b0dd0c38edfcb83ad393d699c51"
+    }
+  },
+  "environment": {
+    "utc": "2026-12-14T23:21:11.668Z",
+    "os": "Windows_NT",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.12.0",
+    "sqlite": "3.50.4",
+    "npm": "11.6.2",
+    "git": "git version 2.52.0.windows.1",
+    "autocrlf": "true",
+    "launcher": "cmd.exe",
+    "args": [
+      "/d",
+      "/s",
+      "/c",
+      "npm.cmd test"
+    ],
+    "scripts": [
+      "npm test --workspace backend",
+      "tsx --test tests/*.test.ts"
+    ],
+    "transport": "stdout and stderr share an open log descriptor",
+    "temp": "unique TEMP and TMP per npm invocation"
+  },
+  "treeIds": {
+    "T0": "c21bdaec82e7c9613df204e48b2cae1f37e8863c",
+    "T1": "85d6395a8be21057b8f4ddac6b0b79fe9ecbd746",
+    "R0source": "70eb9f36b5a4c621869add04b63bde5f58783d5f"
+  },
+  "finished": "2026-12-14T23:22:03.745Z",
+  "controls": {
+    "M1": {
+      "baseline": "reports/lr3/mutations/r0-m1.json",
+      "sha256": "1aeb0ceaa7ab5a3704095afd9a7e70e4173fbbc5f68b498510593541ab8c9e60",
+      "original": {
+        "matrix": [
+          {
+            "from": "CLOSED",
+            "to": "OPEN",
+            "statusCode": 409,
+            "stored": "CLOSED"
+          },
+          {
+            "from": "CLOSED",
+            "to": "IN_PROGRESS",
+            "statusCode": 409,
+            "stored": "CLOSED"
+          },
+          {
+            "from": "CLOSED",
+            "to": "CLOSED",
+            "statusCode": 200,
+            "stored": "CLOSED"
+          },
+          {
+            "from": "OPEN",
+            "to": "OPEN",
+            "statusCode": 200,
+            "stored": "OPEN"
+          },
+          {
+            "from": "OPEN",
+            "to": "IN_PROGRESS",
+            "statusCode": 200,
+            "stored": "IN_PROGRESS"
+          },
+          {
+            "from": "OPEN",
+            "to": "CLOSED",
+            "statusCode": 200,
+            "stored": "CLOSED"
+          },
+          {
+            "from": "IN_PROGRESS",
+            "to": "OPEN",
+            "statusCode": 409,
+            "stored": "IN_PROGRESS"
+          },
+          {
+            "from": "IN_PROGRESS",
+            "to": "IN_PROGRESS",
+            "statusCode": 200,
+            "stored": "IN_PROGRESS"
+          },
+          {
+            "from": "IN_PROGRESS",
+            "to": "CLOSED",
+            "statusCode": 200,
+            "stored": "CLOSED"
+          }
+        ]
+      },
+      "mutant": "reports/lr3/mutations/mutant-m1.json",
+      "valid": true
+    },
+    "M2": {
+      "baseline": "reports/lr3/mutations/r0-m2.json",
+      "sha256": "a0dcc88dd380967d3f791c1dc678a983e9b077f15909653b9e8d5c2c5fcba4c1",
+      "original": {
+        "before": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:04:33.942Z"
+        },
+        "statusCode": 422,
+        "after": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:04:33.942Z"
+        },
+        "persisted": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:04:33.942Z"
+        }
+      },
+      "mutant": "reports/lr3/mutations/mutant-m2.json",
+      "valid": true
+    },
+    "M3": {
+      "baseline": "reports/lr3/mutations/r0-m3.json",
+      "sha256": "88af91981e517667c0230e0dd98260a5ef5f6445f04d0952cc301bf604648eea",
+      "original": {
+        "names": [
+          {
+            "input": "Save button",
+            "statusCode": 201,
+            "returned": "Save button",
+            "id": 1,
+            "stored": "Save button"
+          },
+          {
+            "input": "O'Brien",
+            "statusCode": 201,
+            "returned": "O'Brien",
+            "id": 2,
+            "stored": "O'Brien"
+          }
+        ]
+      },
+      "mutant": "reports/lr3/mutations/mutant-m3.json",
+      "valid": true
+    }
+  },
+  "reproducibility": {
+    "comparisons": [
+      {
+        "main": "main-t0-m1",
+        "repeat": "repeat-t0-m1",
+        "match": true
+      },
+      {
+        "main": "main-t1-m1",
+        "repeat": "repeat-t1-m1",
+        "match": true
+      },
+      {
+        "main": "main-t0-m2",
+        "repeat": "repeat-t0-m2",
+        "match": true
+      },
+      {
+        "main": "main-t1-m2",
+        "repeat": "repeat-t1-m2",
+        "match": true
+      },
+      {
+        "main": "main-t0-m3",
+        "repeat": "repeat-t0-m3",
+        "match": true
+      },
+      {
+        "main": "main-t1-m3",
+        "repeat": "repeat-t1-m3",
+        "match": true
+      }
+    ],
+    "allMatch": true
+  },
+  "matrix": [
+    {
+      "suite": "T0",
+      "M1": "KILLED",
+      "M2": "SURVIVED",
+      "M3": "SURVIVED",
+      "killed": 1,
+      "validMutants": 3,
+      "mutationScorePct": 33.33
+    },
+    {
+      "suite": "T1",
+      "M1": "KILLED",
+      "M2": "KILLED",
+      "M3": "KILLED",
+      "killed": 3,
+      "validMutants": 3,
+      "mutationScorePct": 100
+    }
+  ],
+  "repeatMatrix": [
+    {
+      "suite": "T0",
+      "M1": "KILLED",
+      "M2": "SURVIVED",
+      "M3": "SURVIVED",
+      "killed": 1,
+      "validMutants": 3,
+      "mutationScorePct": 33.33
+    },
+    {
+      "suite": "T1",
+      "M1": "KILLED",
+      "M2": "KILLED",
+      "M3": "KILLED",
+      "killed": 3,
+      "validMutants": 3,
+      "mutationScorePct": 100
+    }
+  ],
+  "deltaPercentagePoints": 66.67,
+  "sqliteTotal": 276
+}

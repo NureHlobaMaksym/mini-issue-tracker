@@ -1,0 +1,86 @@
+UTC 2026-12-17T18:34:06.450+00:00
+Working directory: project root
+$ powershell.exe -NoProfile -File frontend/tests-corrections/run.ps1 -Offline
+
+added 1 package in 1s
+(node:49040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+✔ P1: A saves only the title and preserves B's three committed changes (3141.398ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:34:14.937Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:14.937Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:14.937Z"}
+ℹ B PATCH /api/issues/1 {"description":"Written by B","priority":"high","assignee_id":2} → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:34:14.937Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:34:14.937Z"}
+ℹ A PATCH /api/issues/1 {"title":"Renamed by A"} → 200 {"id":1,"title":"Renamed by A","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:34:14.937Z"}
+ℹ Expected final issue: {"title":"Renamed by A","description":"Written by B","priority":"high","id":1,"created_at":"2026-12-17T18:34:14.937Z","status":"OPEN","assignee_id":2}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Renamed by A","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:34:14.937Z"}
+(node:21452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+✔ P1: creation stays a POST, then assign, reassign and unassign (3089.5289ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ Create POST /api/issues {"title":"New issue","description":"Details","priority":"low"} → 201 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":null,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":null,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ Assignee PATCH /api/issues/1 {"assignee_id":1} → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":1,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":1,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ Assignee PATCH /api/issues/1 {"assignee_id":2} → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":2,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":2,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ Assignee PATCH /api/issues/1 {"assignee_id":null} → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":null,"created_at":"2026-12-17T18:34:20.887Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"New issue","description":"Details","status":"OPEN","priority":"low","assignee_id":null,"created_at":"2026-12-17T18:34:20.887Z"}
+Port 5173 is in use, trying another one...
+✔ P1: individual edits preserve spaces, explicit empty description and other fields (1993.4442ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ Single PATCH /api/issues/1 {"description":"  Keep spaces  "} → 200 {"id":1,"title":"Original title","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ Single PATCH /api/issues/1 {"description":""} → 200 {"id":1,"title":"Original title","description":"","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ Single PATCH /api/issues/1 {"priority":"high"} → 200 {"id":1,"title":"Original title","description":"","status":"OPEN","priority":"high","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"","status":"OPEN","priority":"high","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ Single PATCH /api/issues/1 {"title":"Revised title"} → 200 {"id":1,"title":"Revised title","description":"","status":"OPEN","priority":"high","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Revised title","description":"","status":"OPEN","priority":"high","assignee_id":1,"created_at":"2026-12-17T18:34:22.065Z"}
+Port 5173 is in use, trying another one...
+✔ P1: no-op, reverted changes, validation and cancellation send no PATCH (1922.9494ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:34:24.053Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:24.053Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:24.053Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:24.053Z"}
+ℹ PATCH count after two no-ops, three rejected drafts and cancellation: 0
+ℹ After cancel PATCH /api/issues/1 {"priority":"low"} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"low","assignee_id":1,"created_at":"2026-12-17T18:34:24.053Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"low","assignee_id":1,"created_at":"2026-12-17T18:34:24.053Z"}
+Port 5173 is in use, trying another one...
+✔ P1: closing an unfinished draft cannot leak changes into another issue (2695.9249ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"First issue","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"First issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:34:25.972Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"First issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.972Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"First issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.972Z"}
+ℹ POST /issues {"title":"Second issue","description":"Initial description","priority":"medium"} → 201 {"id":2,"title":"Second issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:34:25.983Z"}
+ℹ PATCH /issues/2 {"assignee_id":1} → 200 {"id":2,"title":"Second issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.983Z"}
+ℹ GET /issues/2  → 200 {"id":2,"title":"Second issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.983Z"}
+ℹ Second PATCH /api/issues/2 {"description":"Only second"} → 200 {"id":2,"title":"Second issue","description":"Only second","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.983Z"}
+ℹ GET /issues/2  → 200 {"id":2,"title":"Second issue","description":"Only second","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.983Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"First issue","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:25.972Z"}
+Port 5173 is in use, trying another one...
+✔ P1: closing the issue during editing still gives 409 and retains the draft (1575.8183ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:34:28.669Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:28.669Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:28.669Z"}
+ℹ PATCH /api/issues/1 {"title":"Try saving"} → 409 {"error":{"code":"state_conflict","message":"Закриту заявку не можна редагувати."}}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:34:28.669Z"}
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17593.345
+
+Exit code: 0
+UTC 2026-12-17T18:34:30.118+00:00

@@ -1,0 +1,27 @@
+Branch = lab03-m1-fixed
+HEAD = f454d6af025aafd8ec1be0c0c1dcff5af4975b63
+Target git blob = 8936ef9bb292c8610053b109099ceb53bd458281
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m1-fixed
+cwd = backend
+command = ..\node_modules\.bin\tsx.cmd --test --test-name-pattern=T09.T10 tests/issues.test.ts
+UTC start = 2026-12-14T23:35:33.122Z
+Tests: SHA-256, LF and Git blobs verified before run. Isolated TEMP and TMP = m1-pass-target-jkuck4oj
+--- stdout + stderr ---
+(node:42272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T09–T10: complete status matrix and CLOSED editing (657.7389ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1556.3618
+
+--- end ---
+exit = 0
+wall_ms = 1877.4860
+UTC end = 2026-12-14T23:35:34.999Z
+Test and target files verified after run. Remaining temporary SQLite directories = 0

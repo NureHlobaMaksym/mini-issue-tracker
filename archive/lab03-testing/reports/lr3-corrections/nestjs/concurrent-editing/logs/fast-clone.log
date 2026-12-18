@@ -1,0 +1,8 @@
+UTC 2026-12-17T18:49:51.754+00:00
+Working directory: <ROOT>
+$ git clone --no-checkout --no-hardlinks --no-tags --local . <TEMP>\fast
+Cloning into '<TEMP>\fast'...
+done.
+
+Exit code: 0
+UTC 2026-12-17T18:49:52.507+00:00

@@ -1,0 +1,29 @@
+UTC 2026-12-17T18:35:14.609+00:00
+Working directory: isolated export of 1874968
+$ powershell.exe -NoProfile -File frontend/tests-corrections/run.ps1 -Offline -CaseOnly
+
+added 1 package in 1s
+(node:304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+✔ P1: A saves only the title and preserves B's three committed changes (3492.7813ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ B PATCH /api/issues/1 {"description":"Written by B","priority":"high","assignee_id":2} → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ A PATCH /api/issues/1 {"title":"Renamed by A"} → 200 {"id":1,"title":"Renamed by A","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ Expected final issue: {"title":"Renamed by A","description":"Written by B","priority":"high","id":1,"created_at":"2026-12-17T18:35:23.441Z","status":"OPEN","assignee_id":2}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Renamed by A","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:35:23.441Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4958.9133
+
+Exit code: 0
+UTC 2026-12-17T18:35:25.904+00:00

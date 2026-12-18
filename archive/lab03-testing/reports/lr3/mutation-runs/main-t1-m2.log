@@ -1,0 +1,82 @@
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:36140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (692.4574ms)
+✔ T12: missing issue, CLOSED allows comments (35.6775ms)
+(node:41460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (670.8613ms)
+✔ T02: Unicode title boundary 2 (30.6871ms)
+✔ T02: Unicode title boundary 3 (29.9302ms)
+✔ T02: Unicode title boundary 120 (27.7364ms)
+✔ T02: Unicode title boundary 121 (24.0554ms)
+✔ T03: list and details, missing and invalid IDs (32.0431ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (33.9305ms)
+✔ T07: partial update, strict null and atomic validation (33.6575ms)
+✔ T08: assign, reassign, preserve omission and unassign (38.7848ms)
+✔ T09–T10: complete status matrix and CLOSED editing (55.8051ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (34.5886ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (23.1914ms)
+✔ Client pages: stable offsets, totals and literal search (47.4424ms)
+(node:44980) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (679.136ms)
+✔ AI-02: two valid filters have an empty intersection (33.8576ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (36.4581ms)
+✔ AI-04: invalid status bodies preserve the entire issue (28.8655ms)
+✔ AI-05: rejected HIGH creates no issue across restart (43.0572ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (24.9854ms)
+✖ AI-07: unknown assignee prevents a valid priority change (33.8044ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (40.1951ms)
+(node:33156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (695.7997ms)
+✔ S-02: missing issue and field-specific filter errors (32.8323ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (32.6344ms)
+✔ S-04: clearing description preserves every other field (32.5226ms)
+✔ S-05: each self-transition preserves the full stored issue (39.6662ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (35.2843ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (32.7286ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (39.2556ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1843.6424
+
+✖ failing tests:
+
+test at tests\lr3-ai.test.ts:191:1
+✖ AI-07: unknown assignee prevents a valid priority change (33.8044ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'high' !== 'medium'
+  
+      at TestContext.<anonymous> (C:\KHNURE\ШІуПІ\lab03-m2\backend\tests\lr3-ai.test.ts:208:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'high',
+    expected: 'medium',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\KHNURE\ШІуПІ\lab03-m2\backend
+npm error workspace backend@1.0.0
+npm error location C:\KHNURE\ШІуПІ\lab03-m2\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx --test tests/*.test.ts

@@ -1,0 +1,18 @@
+UTC 2026-12-17T18:33:00.747+00:00
+Working directory: project root
+$ npm.cmd run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+
+
+Exit code: 0
+UTC 2026-12-17T18:33:07.028+00:00

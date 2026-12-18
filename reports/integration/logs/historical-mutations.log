@@ -1,0 +1,19 @@
+$ node scripts/lr3/run-mutation-experiment.cjs C:\Users\Anna\AppData\Local\Temp\lr3-integration-tg49vto6\mutation\results --run
+main-t0-m1 exit 1 wall_ms 2925.184 SQLite 15
+main-t1-m1 exit 1 wall_ms 3442.885 SQLite 31
+main-t0-m2 exit 0 wall_ms 3128.709 SQLite 15
+main-t1-m2 exit 1 wall_ms 3881.509 SQLite 31
+main-t0-m3 exit 0 wall_ms 3664.970 SQLite 15
+main-t1-m3 exit 1 wall_ms 3694.537 SQLite 31
+repeat-t0-m1 exit 1 wall_ms 3427.563 SQLite 15
+repeat-t1-m1 exit 1 wall_ms 3107.459 SQLite 31
+repeat-t0-m2 exit 0 wall_ms 3573.792 SQLite 15
+repeat-t1-m2 exit 1 wall_ms 3236.162 SQLite 31
+repeat-t0-m3 exit 0 wall_ms 3988.394 SQLite 15
+repeat-t1-m3 exit 1 wall_ms 3377.988 SQLite 31
+Suite,M1,M2,M3,Killed,Valid mutants,Mutation Score (%)
+T0,KILLED,SURVIVED,SURVIVED,1,3,33.33
+T1,KILLED,KILLED,KILLED,3,3,100.00
+ Delta (pp): 66.67 repeat: true
+
+exit=0

@@ -1,0 +1,24 @@
+# Isolated Linux/amd64 test environment. The Compose service uses backend/Dockerfile.
+FROM node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331
+ENV SCARF_ANALYTICS=false
+WORKDIR /tmp/browser
+COPY e2e/chromium/package*.json ./
+RUN npm ci --no-audit --no-fund --ignore-scripts \
+ && node --input-type=module -e "import c from '@sparticuz/chromium'; await c.executablePath()" \
+ && mkdir -p /tmp/al \
+ && node -e "require('fs').createReadStream('node_modules/@sparticuz/chromium/bin/al2023.tar.br').pipe(require('zlib').createBrotliDecompress()).pipe(process.stdout)" | tar -xf - -C /tmp/al
+ENV LR3_BROWSER_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/al/lib
+RUN /tmp/chromium --version
+WORKDIR /work
+COPY package*.json ./
+COPY backend/package.json backend/package.json
+COPY frontend/package.json frontend/package.json
+COPY e2e/package.json e2e/package.json
+RUN npm ci --no-audit --no-fund
+COPY backend backend
+COPY frontend frontend
+COPY e2e e2e
+COPY scripts scripts
+COPY README.md eslint.config.mjs ./
+COPY docs/lr3-current.md docs/openapi.json docs/
+CMD ["npm", "test"]

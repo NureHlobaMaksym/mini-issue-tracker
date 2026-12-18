@@ -20,3 +20,5 @@ __pycache__/
 venv/
 *.sqlite
 *.sqlite3
+
+!archive/lab03-testing/.agents/

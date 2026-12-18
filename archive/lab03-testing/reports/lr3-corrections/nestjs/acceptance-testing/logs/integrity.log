@@ -1,0 +1,72 @@
+Stage 4 / NestJS acceptance / 2026-12-17
+git version 2.52.0.windows.1, Python 3.12.10, Docker Engine 29.4.1
+Host Node v24.12.0, npm 11.6.2
+Application, browser and container versions in verification.log
+
+Before
+UTC 2026-12-17T20:31:49.467+00:00
+Branch lab03-testing HEAD = lab03-verified = 1874968560d755b503c2ea0b2582f063c41bf586
+lab02-final = 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Local heads and tags 17 SHA256 4801bf7ea97a77986c1cd61f5c1dad476c6002249eeaac841c7b528d0ae1a034
+--cached 244 SHA256 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+--others 155 SHA256 2b8949349df02f5eb32c99d41af2f3ae247bb39639324abc880b1861a884d356
+inputs.sha256 7 OK
+prior.sha256 79 OK
+
+Independent local clone
+$ git clone --no-checkout --no-hardlinks --no-tags --local . <CLONE>
+$ git -C <CLONE> -c core.autocrlf=false switch --detach 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+HEAD detached. Empty status before stage 3 patch.
+$ git -C <CLONE> -c core.autocrlf=false apply --check <STAGE3>/fix.patch
+$ git -C <CLONE> -c core.autocrlf=false apply <STAGE3>/fix.patch
+$ git -C <CLONE> -c core.autocrlf=false diff --full-index --binary HEAD
+Exact byte comparison with stage 3 fix.patch OK before and after the runs.
+5a20bfcafb18741e7638b55b07fd14388a7eeb30bae7946a530e769726f416a2  stage3/fix.patch
+d612ce77971ccaf44606afba35f7a75902690892f14cc6ce3582317b8afdb801  frontend/src/hooks/use-workspace.ts
+No other delta in the clone. All commands above exited 0.
+The runner exported the pinned Git object from this clone, then applied the same patch once per fresh container.
+
+First run / setup error only / selected lines (repeated traces omitted)
+UTC 2026-12-17T20:36:00.019+00:00
+4961dc4bea2b8dea9eddbaf0e8aa6dcef323d72644fdc31209c49725c060bb13 backend/tests-acceptance/fixture.ts
+e30e5779292cf66b0d47afadf35320b097ac15e659e70a085c2cb7d7ac5a059d backend/tests-acceptance/functional.test.ts
+8432c5a639cbe777c6bd56047b7babf5d04c7cdfb122574886f8c51e263e1e5e backend/tests-acceptance/access.test.ts
+1e4d93af22d9d524bcb89107f26c066a35b37bfbf8a24bcd67b646eb586b4fca backend/tests-acceptance/tsconfig.json
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-acceptance/functional.test.ts
+TypeError: Failed to parse URL from [object Object]/auth/register
+code: 'ERR_INVALID_URL',
+ℹ fail 5
+Exit 1
+UTC 2026-12-17T20:36:55.318+00:00
+No registration request reached Nest. Corrected the URL in the fixture.
+- origin = await app.listen({ host: "127.0.0.1", port: 0 });
++ await app.listen({ host: "127.0.0.1", port: 0 });
++ origin = await app.nest.getUrl();
++ assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+Same functional.test.ts, access.test.ts and tsconfig.json SHA-256 on both runs.
+First run stopped at functional tests. Second run completed. Both containers removed.
+1bec193730db05b4bfb504d4214149f247ec231f5e5af2bf3b75d817745f0393  corrected fixture.ts
+affff70f078d09dd8113be7addc838c562914d805d02614aeadb2b9095599e62  replay.py
+a5a6c08e5543a067b9ebf484ce7c3ccdc5cfd0366a1237d98fa30031332b2178  logs/verification.log
+
+After
+UTC 2026-12-17T20:41:13.895+00:00
+Branch lab03-testing HEAD = lab03-verified = 1874968560d755b503c2ea0b2582f063c41bf586
+lab02-final = 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Local heads and tags 17 SHA256 4801bf7ea97a77986c1cd61f5c1dad476c6002249eeaac841c7b528d0ae1a034
+--cached 244 SHA256 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+--others 155 SHA256 2b8949349df02f5eb32c99d41af2f3ae247bb39639324abc880b1861a884d356
+inputs.sha256 7 OK
+prior.sha256 79 OK
+MATCH all previous files, local branches and tags. Stage 4 directory excluded.
+R0 lab02-implemented = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+main = 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Index clean. git diff --check and git diff --cached --check both exited 0.
+Previous tracked changes only (stage 2 patch verified byte-for-byte)
+frontend/src/hooks/use-workspace.ts
+frontend/src/services/issue.service.ts
+
+File aggregate = SHA256 of sorted concatenation of Git path bytes, NUL, raw SHA256 of working file bytes.
+Paths from git ls-files -z --cached and git ls-files -z --others --exclude-standard respectively.
+Refs digest = SHA256 of trimmed UTF-8 output of git for-each-ref --format="%(refname) %(objectname)" refs/heads refs/tags.
+inputs.sha256 and prior.sha256 refer to the unchanged stage 3 manifests.

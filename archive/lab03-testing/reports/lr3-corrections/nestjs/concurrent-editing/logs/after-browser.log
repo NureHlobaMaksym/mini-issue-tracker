@@ -1,0 +1,51 @@
+UTC 2026-12-17T18:59:00.827+00:00
+Working directory: <TEMP>\tools
+$ node --test --test-concurrency=1 concurrent.test.ts
+✔ P1 NestJS: the owner's title and the invited member's description both persist (3078.4941ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ B PATCH /api/issues/1 {"description":"Description from B"} → 200 {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ A PATCH /api/issues/1 {"title":"Title from A"} → 200 {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-17T18:59:02.409Z","display_number":1,"status":"OPEN"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:59:02.409Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3481.3839
+
+Exit code: 0
+UTC 2026-12-17T18:59:04.484+00:00

@@ -10,9 +10,10 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "check": "tsc --noEmit && tsc -p tsconfig.tests.json",
-    "test": "tsx --test tests/*.test.ts",
-    "prebuild": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+    "check": "tsc --noEmit && tsc -p tsconfig.tests.json && tsc -p tests-acceptance && tsc -p tests-remaining",
+    "test": "node --import ./test-env.mjs --import tsx --test --test-concurrency=1 tests/*.test.ts tests-acceptance/*.test.ts tests-remaining/*.test.ts",
+    "prebuild": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "coverage": "c8 --all --src src --include \"src/**/*.ts\" --extension .ts --reporter=text-summary --reporter=json-summary --reporter=html node --import ./test-env.mjs --import tsx --test --test-concurrency=1 tests/*.test.ts tests-acceptance/*.test.ts tests-remaining/*.test.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
@@ -24,12 +25,15 @@
     "fastify": "^5.6.2",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
+    "swagger-ui-dist": "5.36.0",
     "typeorm": "^1.1.4",
     "zod": "^4.1.13"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "ajv": "6.15.0",
+    "c8": "10.1.3"
   }
 }

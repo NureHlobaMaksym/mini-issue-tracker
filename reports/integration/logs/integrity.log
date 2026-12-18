@@ -1,0 +1,29 @@
+Source repository before and after (exact equality)
+Local heads and tags 17 SHA256 4801bf7ea97a77986c1cd61f5c1dad476c6002249eeaac841c7b528d0ae1a034
+--cached 244 SHA256 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+--others 189 SHA256 4581a6faa7404d28822cd5b8d940ad7d7c193bab2b9365f604aaf29accd038a7
+Original worktrees HEAD and status signatures before and after (exact equality)
+mini-issue-tracker-main 5b5639b305fc23d55b95000cfe86231c418ca17e status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lab03-corrections 1874968560d755b503c2ea0b2582f063c41bf586 status entries 191 hash b86774a9d12a3305fb073abff726f6b13e64bb3fa98660495eb9d7920678b646
+lab03-m1 f454d6af025aafd8ec1be0c0c1dcff5af4975b63 status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lab03-m1-fixed 4ac66ec0d9dae52235943e9c55fbfc88403a617a status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lab03-m2 ad2262a293bb752875956540d0b3ccbdbefc2329 status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lab03-m3 bd4c77cf0c49df489782819b48cd8d5a549cad93 status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lab03-m3-fixed 2bc711dd2d3a1106815dbe5d661101f69d97dbe9 status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lr3-defense 1874968560d755b503c2ea0b2582f063c41bf586 status entries 0 hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+main / origin/main / remote main / lab02-final / detached integration HEAD 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+lab03-testing / lab03-verified 1874968560d755b503c2ea0b2582f063c41bf586
+All 7 local tags match their remote object IDs.
+Source inventory, snapshot archive and before.sha256 match. Manifest SHA256 403334b1edab432132209e7c3587ed4b47c2d935118a09e04f34998edd6954ed
+Original 433 files incl. 189 untracked and 2 locally modified files verified by SHA256.
+lab01-spec, lab02-final documentation and both Skill versions checked against Git blobs.
+R0 mutation CSV: 12 runs and exactly identical SHA256 8767e2b179de66d785ed87559cedc1060735cb0a408cd84c292ff1a517dfe42c
+201 application source files identical to a separate replay on base with stage 3 and stage 5 patches.
+All inherited backend test files identical to base. 13 TS test and fixture files + storage.cjs byte-identical to stage inputs.
+All 331 existing lock records after P7 retain version, resolved and integrity values.
+243 files compared to test image. See tested.sha256, additionally includes the test Dockerfile and deployment configuration.
+OpenAPI SHA256 1c0055183905cf7f8e826beeef688b2d40326ff0f02d20ea4befade9b3f7f747
+43 tests passed (36+3+4), coverage-summary totals checked against 87 individual TS records.
+45 matrix rows, 92 relative test references checked at declaration lines.
+Git validation uses a temporary GIT_INDEX_FILE. Actual index untouched. No changes to original heads, tags or worktree content.

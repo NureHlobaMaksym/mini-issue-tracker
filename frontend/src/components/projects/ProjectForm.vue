@@ -9,7 +9,6 @@
       <AppInput
         v-model="model.draft.name"
         label="Назва"
-        :maxlength="limits.projectName.max"
         required
         :disabled="model.saving"
       /><AppInput
@@ -17,7 +16,6 @@
         label="Опис"
         multiline
         :rows="4"
-        :maxlength="limits.projectDescription"
         :disabled="model.saving"
       />
       <div v-if="model.formError" class="inline-error" role="alert">

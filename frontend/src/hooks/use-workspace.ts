@@ -23,7 +23,8 @@ export function useWorkspace(userId: number, project: Project) {
   const list = useIssueList(project.id),
     selected = ref<Issue | null>(null),
     creating = ref(false),
-    editing = ref(false),
+    editStart = ref<Pick<Issue, "title" | "description"> | null>(null),
+    editing = computed(() => editStart.value !== null),
     saving = ref(false),
     opening = ref(false),
     detailError = ref(""),
@@ -66,7 +67,7 @@ export function useWorkspace(userId: number, project: Project) {
     selectionVersion++;
     selected.value = null;
     creating.value = false;
-    editing.value = false;
+    editStart.value = null;
     confirmingDelete.value = false;
     opening.value = false;
     detailError.value = "";
@@ -97,12 +98,13 @@ export function useWorkspace(userId: number, project: Project) {
   function edit() {
     if (!selected.value) return;
     Object.assign(draft, issueService.draft(selected.value));
-    editing.value = true;
+    editStart.value = { title: draft.title, description: draft.description };
     detailError.value = "";
   }
   function cancelEdit() {
     if (saving.value) return;
-    editing.value = false;
+    if (editStart.value) Object.assign(draft, editStart.value);
+    editStart.value = null;
     detailError.value = "";
   }
   function notify(message: string) {
@@ -117,18 +119,26 @@ export function useWorkspace(userId: number, project: Project) {
     if (saving.value) return;
     detailError.value = issueService.validate(draft);
     if (detailError.value) return;
+    const changes: Partial<Pick<Issue, "title" | "description">> = {};
+    if (!creating.value) {
+      const original = editStart.value;
+      if (!original || !selected.value) return;
+      const title = draft.title.trim();
+      if (title !== original.title) changes.title = title;
+      if (draft.description !== original.description)
+        changes.description = draft.description;
+      if (Object.keys(changes).length === 0) return cancelEdit();
+    }
     saving.value = true;
     try {
       const wasCreating = creating.value;
       const issue = creating.value
         ? await issueService.create(project.id, draft)
-        : await issueService.patch(selected.value!.id, {
-            title: draft.title,
-            description: draft.description,
-          });
+        : await issueService.patch(selected.value!.id, changes);
       selected.value = wasCreating ? null : issue;
       creating.value = false;
-      editing.value = false;
+      if (!wasCreating) Object.assign(draft, issueService.draft(issue));
+      editStart.value = null;
       notify("Заявку збережено");
       await list.refresh();
     } catch (e) {

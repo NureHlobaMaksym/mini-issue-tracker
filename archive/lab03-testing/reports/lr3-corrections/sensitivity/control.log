@@ -1,0 +1,27 @@
+UTC 2026-12-17T14:09:37.977+00:00 | Root notation: <TEMP> = unique directory under system TEMP; commands default to <TEMP>/copy.
+project> git -c core.autocrlf=false archive --format=tar --output <TEMP>\base.tar 1874968560d755b503c2ea0b2582f063c41bf586 backend frontend package.json package-lock.json eslint.config.mjs
+Exit code: 0
+$ tar.exe -xf ../base.tar
+Exit code: 0
+Git archive tracked files checked by blob ID: 101
+Added exact copies of backend/tests-corrections/priority.test.ts and sensitivity/priority-no-write.patch (patch SHA-256 = 0ce6b54e8dd5ca4e829bc9600a95add823b360d5239af6b6dd96537ea52cdb4d)
+Clean export: different tracked files = [], target blob = 551b993c44b048969ffcf9032e2f045fa191734e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+$ git -c core.autocrlf=false apply --no-index --check priority-no-write.patch
+Exit code: 0
+$ git -c core.autocrlf=false apply --no-index priority-no-write.patch
+Exit code: 0
+After patch: different tracked files = ['backend/src/modules/issues/issue.repository.ts'], target blob = 28f59b86f561c38cdae6d99cb7762af947c5833e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+After both runs: different tracked files = ['backend/src/modules/issues/issue.repository.ts'], target blob = 28f59b86f561c38cdae6d99cb7762af947c5833e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+$ git -c core.autocrlf=false apply --no-index --reverse --check priority-no-write.patch
+Exit code: 0
+$ git -c core.autocrlf=false apply --no-index --reverse priority-no-write.patch
+Exit code: 0
+Restored: different tracked files = [], target blob = 551b993c44b048969ffcf9032e2f045fa191734e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+Final: different tracked files = [], target blob = 551b993c44b048969ffcf9032e2f045fa191734e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+Verified before/after: AC-03-07 PASS. With patch: T1 31/31; AC-03-07 FAIL, GET priority medium, expected high. No skips.
+Temporary export removed. UTC 2026-12-17T14:09:56.876+00:00

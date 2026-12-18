@@ -1,0 +1,59 @@
+UTC 2026-12-17T18:30:42.813+00:00
+Working directory: project root
+$ node node_modules/tsx/dist/cli.mjs --tsconfig <TOOLS>\tsconfig.json --test frontend/tests-corrections/concurrent-editing.test.ts
+(node:11220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+✖ P1: A saves only the title and preserves B's three committed changes (6869.079ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ B PATCH /api/issues/1 {"title":"Original title","description":"Written by B","priority":"high","assignee_id":2} → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ A PATCH /api/issues/1 {"title":"Renamed by A","description":"Initial description","priority":"medium","assignee_id":1} → 200 {"id":1,"title":"Renamed by A","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ Expected final issue: {"title":"Renamed by A","description":"Written by B","priority":"high","id":1,"created_at":"2026-12-17T18:30:45.476Z","status":"OPEN","assignee_id":2}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Renamed by A","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:30:45.476Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8153.8266
+
+✖ failing tests:
+
+test at frontend\tests-corrections\concurrent-editing.test.ts:1:118
+✖ P1: A saves only the title and preserves B's three committed changes (6869.079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   assignee_id: 1,
+  -   assignee_id: 2,
+      created_at: '2026-12-17T18:30:45.476Z',
+  +   description: 'Initial description',
+  -   description: 'Written by B',
+      id: 1,
+  +   priority: 'medium',
+  -   priority: 'high',
+      status: 'OPEN',
+      title: 'Renamed by A'
+    }
+
+      at TestContext.<anonymous> (<ROOT>\frontend\tests-corrections\concurrent-editing.test.ts:36:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 1, title: 'Renamed by A', description: 'Initial description', status: 'OPEN', priority: 'medium', assignee_id: 1, created_at: '2026-12-17T18:30:45.476Z' },
+    expected: { title: 'Renamed by A', description: 'Written by B', priority: 'high', id: 1, created_at: '2026-12-17T18:30:45.476Z', status: 'OPEN', assignee_id: 2 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+Exit code: 1
+UTC 2026-12-17T18:30:51.122+00:00

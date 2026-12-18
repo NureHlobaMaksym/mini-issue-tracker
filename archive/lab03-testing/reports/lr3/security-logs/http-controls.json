@@ -1,0 +1,4667 @@
+{
+  "head": "6f6007a460f350b74d2c0c37f854fd462266d36a",
+  "equivalentSource": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+  "backend": "70eb9f36b5a4c621869add04b63bde5f58783d5f",
+  "node": "v24.12.0",
+  "sqlite": "3.50.4",
+  "started": "2026-12-15T00:12:22.278Z",
+  "transport": "Fastify.inject",
+  "scriptSha256": "4d95c956faf72d8d8a87728828aa6b056b48bf1ef1556c899a1acd577dd8531b",
+  "exchanges": [
+    {
+      "step": "create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Save button"
+        }
+      },
+      "status": 201,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "142",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": null,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "read",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "142",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": null,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "O'Brien"
+        }
+      },
+      "status": 201,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "138",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 2,
+        "title": "O'Brien",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": null,
+        "created_at": "2026-12-15T00:12:24.975Z"
+      }
+    },
+    {
+      "step": "read",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "138",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 2,
+        "title": "O'Brien",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": null,
+        "created_at": "2026-12-15T00:12:24.975Z"
+      }
+    },
+    {
+      "step": "assign",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "assignee_id": 1
+        }
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "author.1",
+      "request": {
+        "method": "POST",
+        "url": "/issues/1/comments",
+        "payload": {
+          "author_id": 1,
+          "text": "Synthetic 1"
+        }
+      },
+      "status": 201,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "96",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "issue_id": 1,
+        "author_id": 1,
+        "text": "Synthetic 1",
+        "created_at": "2026-12-15T00:12:24.979Z"
+      }
+    },
+    {
+      "step": "author.2",
+      "request": {
+        "method": "POST",
+        "url": "/issues/1/comments",
+        "payload": {
+          "author_id": 2,
+          "text": "Synthetic 2"
+        }
+      },
+      "status": 201,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "96",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 2,
+        "issue_id": 1,
+        "author_id": 2,
+        "text": "Synthetic 2",
+        "created_at": "2026-12-15T00:12:24.980Z"
+      }
+    },
+    {
+      "step": "V01.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V01.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V01.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V01",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "159",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Назва має містити 3–120 символів після обрізання.",
+          "field": "body.title"
+        }
+      }
+    },
+    {
+      "step": "V01.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V01.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V01.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V02.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V02.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V02.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V02",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Length check",
+          "description": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "126",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Опис: максимум 2000 символів.",
+          "field": "body.description"
+        }
+      }
+    },
+    {
+      "step": "V02.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V02.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V02.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V03.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V03.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V03.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V03",
+      "request": {
+        "method": "POST",
+        "url": "/issues/1/comments",
+        "payload": {
+          "author_id": 1,
+          "text": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "127",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Коментар: максимум 1000 символів.",
+          "field": "body.text"
+        }
+      }
+    },
+    {
+      "step": "V03.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V03.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V03.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V04.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V04.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V04.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V04",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Unknown field",
+          "extra": true
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "98",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Unrecognized key: \"extra\"",
+          "field": "body.extra"
+        }
+      }
+    },
+    {
+      "step": "V04.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V04.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V04.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V05.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V05.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V05.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V05",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "title": "Valid title",
+          "extra": 1
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "98",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Unrecognized key: \"extra\"",
+          "field": "body.extra"
+        }
+      }
+    },
+    {
+      "step": "V05.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V05.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V05.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V06.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V06.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V06.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V06",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1/status",
+        "payload": {
+          "status": "UNKNOWN"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid option: expected one of \"OPEN\"|\"IN_PROGRESS\"|\"CLOSED\"",
+          "field": "body.status"
+        }
+      }
+    },
+    {
+      "step": "V06.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V06.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V06.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V07.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V07.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V07.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V07",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Case check",
+          "priority": "HIGH"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "133",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+          "field": "body.priority"
+        }
+      }
+    },
+    {
+      "step": "V07.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V07.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V07.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V08.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V08.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V08.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V08",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "assignee_id": "1"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "124",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid input: expected number, received string",
+          "field": "body.assignee_id"
+        }
+      }
+    },
+    {
+      "step": "V08.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V08.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V08.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V09.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V09.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V09.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V09",
+      "request": {
+        "method": "POST",
+        "url": "/issues/1/comments",
+        "payload": {
+          "author_id": true,
+          "text": "Type check"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "123",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid input: expected number, received boolean",
+          "field": "body.author_id"
+        }
+      }
+    },
+    {
+      "step": "V09.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V09.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V09.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V10.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V10.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V10.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:24 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V10",
+      "request": {
+        "method": "POST",
+        "url": "/issues/1/comments",
+        "payload": {
+          "author_id": 999,
+          "text": "Unknown author"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "115",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Невідомий користувач.",
+          "field": "body.author_id"
+        }
+      }
+    },
+    {
+      "step": "V10.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V10.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V10.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V11.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V11.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V11.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V11",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 999
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "117",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Невідомий користувач.",
+          "field": "body.assignee_id"
+        }
+      }
+    },
+    {
+      "step": "V11.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V11.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V11.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V12.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V12.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V12.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V12",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "title": "Valid title",
+          "priority": "urgent"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "133",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+          "field": "body.priority"
+        }
+      }
+    },
+    {
+      "step": "V12.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V12.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V12.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V13.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V13.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V13.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V13",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Null check",
+          "description": null
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "122",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid input: expected string, received null",
+          "field": "body.description"
+        }
+      }
+    },
+    {
+      "step": "V13.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V13.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V13.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V14.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V14.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V14.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V14",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": "{\"title\":",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "122",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Передайте коректний JSON-об’єкт.",
+          "field": "body"
+        }
+      }
+    },
+    {
+      "step": "V14.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V14.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V14.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V15.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V15.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V15.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V15",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Size check",
+          "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "status": 422,
+      "headers": {
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "122",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Передайте коректний JSON-об’єкт.",
+          "field": "body"
+        }
+      }
+    },
+    {
+      "step": "V15.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V15.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V15.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V16.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V16.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V16.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V16",
+      "request": {
+        "method": "GET",
+        "url": "/issues?status=unknown"
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "140",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid option: expected one of \"OPEN\"|\"IN_PROGRESS\"|\"CLOSED\"",
+          "field": "query.status"
+        }
+      }
+    },
+    {
+      "step": "V16.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V16.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V16.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V17.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V17.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V17.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V17",
+      "request": {
+        "method": "GET",
+        "url": "/issues?priority=HIGH"
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "134",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+          "field": "query.priority"
+        }
+      }
+    },
+    {
+      "step": "V17.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V17.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V17.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V18.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V18.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V18.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V18",
+      "request": {
+        "method": "GET",
+        "url": "/issues/9007199254740991"
+      },
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "84",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "issue_not_found",
+          "message": "Заявку не знайдено."
+        }
+      }
+    },
+    {
+      "step": "V18.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V18.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V18.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V19.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V19.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V19.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V19",
+      "request": {
+        "method": "GET",
+        "url": "/issues/9007199254740992"
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "128",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "ID має бути додатним цілим числом.",
+          "field": "path.id"
+        }
+      }
+    },
+    {
+      "step": "V19.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V19.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V19.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V20.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V20.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V20.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V20",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "assignee_id": 999
+        }
+      },
+      "status": 422,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "117",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Невідомий користувач.",
+          "field": "body.assignee_id"
+        }
+      }
+    },
+    {
+      "step": "V20.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V20.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V20.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V21.before.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V21.before.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V21.before.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "V21",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Temporary write lock"
+        }
+      },
+      "status": 500,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "97",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "error": {
+          "code": "internal_error",
+          "message": "Внутрішня помилка сервера."
+        }
+      }
+    },
+    {
+      "step": "V21.after.issues",
+      "request": {
+        "method": "GET",
+        "url": "/issues"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "280",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "title": "Save button",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-15T00:12:24.969Z"
+        },
+        {
+          "id": 2,
+          "title": "O'Brien",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-15T00:12:24.975Z"
+        }
+      ]
+    },
+    {
+      "step": "V21.after.issue",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "139",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 1,
+        "title": "Save button",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": 1,
+        "created_at": "2026-12-15T00:12:24.969Z"
+      }
+    },
+    {
+      "step": "V21.after.comments",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1/comments"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "195",
+        "date": "Tue, 15 Dec 2026 00:12:25 GMT",
+        "connection": "keep-alive"
+      },
+      "body": [
+        {
+          "id": 1,
+          "issue_id": 1,
+          "author_id": 1,
+          "text": "Synthetic 1",
+          "created_at": "2026-12-15T00:12:24.979Z"
+        },
+        {
+          "id": 2,
+          "issue_id": 1,
+          "author_id": 2,
+          "text": "Synthetic 2",
+          "created_at": "2026-12-15T00:12:24.980Z"
+        }
+      ]
+    },
+    {
+      "step": "recovery",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "After lock release"
+        }
+      },
+      "status": 201,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "149",
+        "date": "Tue, 15 Dec 2026 00:12:30 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "id": 3,
+        "title": "After lock release",
+        "description": "",
+        "status": "OPEN",
+        "priority": "medium",
+        "assignee_id": null,
+        "created_at": "2026-12-15T00:12:30.551Z"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "V01",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Назва має містити 3–120 символів після обрізання.",
+        "field": "body.title"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V02",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Опис: максимум 2000 символів.",
+        "field": "body.description"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V03",
+      "method": "POST",
+      "url": "/issues/1/comments",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Коментар: максимум 1000 символів.",
+        "field": "body.text"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V04",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Unrecognized key: \"extra\"",
+        "field": "body.extra"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V05",
+      "method": "PATCH",
+      "url": "/issues/1",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Unrecognized key: \"extra\"",
+        "field": "body.extra"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V06",
+      "method": "PATCH",
+      "url": "/issues/1/status",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid option: expected one of \"OPEN\"|\"IN_PROGRESS\"|\"CLOSED\"",
+        "field": "body.status"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V07",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+        "field": "body.priority"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V08",
+      "method": "PATCH",
+      "url": "/issues/1",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid input: expected number, received string",
+        "field": "body.assignee_id"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V09",
+      "method": "POST",
+      "url": "/issues/1/comments",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid input: expected number, received boolean",
+        "field": "body.author_id"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V10",
+      "method": "POST",
+      "url": "/issues/1/comments",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Невідомий користувач.",
+        "field": "body.author_id"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V11",
+      "method": "PATCH",
+      "url": "/issues/1",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Невідомий користувач.",
+        "field": "body.assignee_id"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V12",
+      "method": "PATCH",
+      "url": "/issues/1",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+        "field": "body.priority"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V13",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid input: expected string, received null",
+        "field": "body.description"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V14",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Передайте коректний JSON-об’єкт.",
+        "field": "body"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V15",
+      "method": "POST",
+      "url": "/issues",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Передайте коректний JSON-об’єкт.",
+        "field": "body"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V16",
+      "method": "GET",
+      "url": "/issues?status=unknown",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid option: expected one of \"OPEN\"|\"IN_PROGRESS\"|\"CLOSED\"",
+        "field": "query.status"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V17",
+      "method": "GET",
+      "url": "/issues?priority=HIGH",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+        "field": "query.priority"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V18",
+      "method": "GET",
+      "url": "/issues/9007199254740991",
+      "status": 404,
+      "expected": 404,
+      "error": {
+        "code": "issue_not_found",
+        "message": "Заявку не знайдено."
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V19",
+      "method": "GET",
+      "url": "/issues/9007199254740992",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "ID має бути додатним цілим числом.",
+        "field": "path.id"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V20",
+      "method": "PATCH",
+      "url": "/issues/1",
+      "status": 422,
+      "expected": 422,
+      "error": {
+        "code": "validation_error",
+        "message": "Невідомий користувач.",
+        "field": "body.assignee_id"
+      },
+      "equal": true,
+      "noInternalDetails": true
+    },
+    {
+      "id": "V21",
+      "method": "POST",
+      "url": "/issues",
+      "status": 500,
+      "expected": 500,
+      "error": {
+        "code": "internal_error",
+        "message": "Внутрішня помилка сервера."
+      },
+      "equal": true,
+      "noInternalDetails": true
+    }
+  ],
+  "listening": false,
+  "completed": true,
+  "cleaned": true,
+  "after": "70eb9f36b5a4c621869add04b63bde5f58783d5f",
+  "finished": "2026-12-15T00:12:30.688Z"
+}

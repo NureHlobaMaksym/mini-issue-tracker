@@ -1,0 +1,18 @@
+UTC 2026-12-17T18:55:04.204+00:00
+Working directory: <TEMP>\nest
+$ docker exec lr3-nest-8tavvd5z npm run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+
+
+Exit code: 0
+UTC 2026-12-17T18:55:11.991+00:00

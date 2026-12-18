@@ -1,0 +1,91 @@
+diff --git a/frontend/src/hooks/use-comments.ts b/frontend/src/hooks/use-comments.ts
+index 6685272ef4080a836545d18272a2c151b37f9af6..91a86a1d05c99f57d3fdc866457f675ae1e4cff3 100644
+--- a/frontend/src/hooks/use-comments.ts
++++ b/frontend/src/hooks/use-comments.ts
+@@ -1,3 +1,4 @@
++import { UI_TIMING } from "../constants/ui-timing";
+ import { ref, watch, type Ref } from "vue";
+ import type { Issue } from "../interfaces/issue.interface";
+ import type { Comment } from "../interfaces/comment.interface";
+@@ -11,23 +12,30 @@ export function useComments(issue: Ref<Issue | null>, userId: number) {
+     author = ref(userId);
+   let total = 0,
+     version = 0;
+-  async function loadMore() {
++  const loadMore = () => readPage(false);
++  async function readPage(refresh: boolean) {
+     if (
+       !issue.value ||
+       loading.value ||
+-      error.value ||
+-      comments.value.length >= total
++      (!refresh && (error.value || comments.value.length >= total))
+     )
+       return;
+     const current = version,
+       id = issue.value.id;
+     loading.value = true;
+     try {
+-      const page = await commentService.list(id, comments.value.length);
+-      if (current === version) {
+-        comments.value.push(...page.items);
++      // Comments are append-only. Read from the last confirmed offset, including
++      // any replies posted by other members before our own POST completed.
++      const wasAtEnd = comments.value.length === total;
++      let target = 0;
++      do {
++        const page = await commentService.list(id, comments.value.length);
++        if (current !== version) return;
+         total = page.total;
+-      }
++        if (!page.items.length) break;
++        comments.value.push(...page.items);
++        if (refresh && wasAtEnd && !target) target = total;
++      } while (comments.value.length < target);
+     } catch (e) {
+       if (current === version) error.value = (e as Error).message;
+     } finally {
+@@ -51,13 +59,13 @@ export function useComments(issue: Ref<Issue | null>, userId: number) {
+       body = text.value;
+     sending.value = true;
+     try {
+-      const created = await commentService.create(id, author.value, body);
++      await commentService.create(id, author.value, body);
+       if (current === version) {
+         text.value = "";
+-        if (comments.value.length >= total) {
+-          comments.value.push(created);
+-          total++;
+-        } else await reload();
++        // Invalidate a read that may have started before this write.
++        version++;
++        loading.value = false;
++        await readPage(true);
+       }
+     } catch (e) {
+       if (current === version) error.value = (e as Error).message;
+@@ -67,10 +75,22 @@ export function useComments(issue: Ref<Issue | null>, userId: number) {
+   }
+   watch(
+     () => issue.value?.id,
+-    () => {
++    (id, _old, onCleanup) => {
+       text.value = "";
+-      error.value = "";
+       void reload();
++      if (!id) return;
++      const timer = setInterval(() => {
++        if (
++          !document.hidden &&
++          !sending.value &&
++          comments.value.length === total
++        )
++          void readPage(true);
++      }, UI_TIMING.refreshIntervalMs);
++      onCleanup(() => {
++        clearInterval(timer);
++        version++;
++      });
+     },
+   );
+   return {

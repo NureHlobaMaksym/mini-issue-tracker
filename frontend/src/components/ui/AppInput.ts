@@ -8,9 +8,10 @@ export default defineComponent({
     label: { type: String, default: "" },
     icon: { type: String, default: "" },
     multiline: Boolean,
+    searchLimit: { type: Number, default: 0 },
   },
   emits: ["update:modelValue"],
-  setup(_props, { emit }) {
+  setup(props, { emit }) {
     const attrs = useAttrs();
     const inputAttrs = () =>
       Object.fromEntries(
@@ -19,8 +20,13 @@ export default defineComponent({
     return {
       inputAttrs,
       id: useId(),
-      update: (event: Event) =>
-        emit("update:modelValue", (event.target as HTMLInputElement).value),
+      update: (event: Event) => {
+        const input = event.target as HTMLInputElement;
+        if (props.searchLimit && input.value.length > props.searchLimit) {
+          input.value = [...input.value].slice(0, props.searchLimit).join("");
+        }
+        emit("update:modelValue", input.value);
+      },
     };
   },
 });

@@ -1,0 +1,7 @@
+R0=b72512dc4ce1beafacfa08e7c57a44940c396a8f T1=6f6007a460f350b74d2c0c37f854fd462266d36a
+Same backend/src R0..T1. Same backend/src and backend/tests T1..lab03-verified.
+git apply m1.patch identical to lab03-m1 f454d6af025aafd8ec1be0c0c1dcff5af4975b63
+git apply m1-fix.patch identical to lab03-m1-fixed 4ac66ec0d9dae52235943e9c55fbfc88403a617a
+git apply m2.patch identical to lab03-m2 ad2262a293bb752875956540d0b3ccbdbefc2329
+git apply m3.patch identical to lab03-m3 bd4c77cf0c49df489782819b48cd8d5a549cad93
+git apply m3-fix.patch identical to lab03-m3-fixed 2bc711dd2d3a1106815dbe5d661101f69d97dbe9

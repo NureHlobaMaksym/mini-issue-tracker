@@ -1,0 +1,52 @@
+UTC 2026-12-17T18:27:41.114+00:00 | Root notation: <TEMP> = unique directory under system TEMP; commands default to <TEMP>/copy.
+Prior export commands (completed before stage1-ci.log):
+project> git -c core.autocrlf=false archive --format=tar --output <TEMP>/base.tar 1874968560d755b503c2ea0b2582f063c41bf586 backend frontend package.json package-lock.json eslint.config.mjs [exit 0]
+$ tar.exe -xf ../base.tar [exit 0]
+Git archive tracked files checked by blob ID: 101
+Stage 1 copy verified: backend/tests-corrections/priority.test.ts a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+Stage 1 copy verified: backend/tests-corrections/issue-id.test.ts bbba8350360a3be35d74f6c80621b7f2223612609ff2e153cde895bdd3651c0b
+Stage 1 copy verified: backend/tsconfig.corrections.json 61dcb93455d8bdfd3f52cdd43f42e986b622fd57c8619d38916ed8cd32d3ea77
+Patch SHA-256 = 0ce6b54e8dd5ca4e829bc9600a95add823b360d5239af6b6dd96537ea52cdb4d
+See stage1-ci.log for npm ci. An initial raw-byte lock comparison after npm ci failed (CRLF working copy, LF git archive). No input files modified. Resumed in same export.
+package-lock.json matches Git and LF-normalized working copy, SHA-256 = a3692f4f6eff06c3fae943f7071e6c5d704f944808f2cfeefdbf57f38e839acb
+node_modules/typescript = 6.0.3 (installed = lock, peer: True)
+$ node node_modules/typescript/bin/tsc --version
+Version 6.0.3
+
+Exit code: 0
+backend/node_modules/typescript = 5.9.3 (installed = lock, peer: False)
+$ node backend/node_modules/typescript/bin/tsc --version
+Version 5.9.3
+
+Exit code: 0
+frontend/node_modules/typescript = 5.9.3 (installed = lock, peer: False)
+$ node frontend/node_modules/typescript/bin/tsc --version
+Version 5.9.3
+
+Exit code: 0
+$ node backend/node_modules/typescript/bin/tsc -p backend/tsconfig.corrections.json
+Exit code: 0
+$ node node_modules/typescript/bin/tsc -p backend/tsconfig.corrections.json
+Exit code: 0
+$ node node_modules/eslint/bin/eslint.js backend/tests-corrections --max-warnings 0
+Exit code: 0
+Clean export: different tracked files = [], target blob = 551b993c44b048969ffcf9032e2f045fa191734e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+$ git -c core.autocrlf=false apply --no-index --check priority-no-write.patch
+Exit code: 0
+$ git -c core.autocrlf=false apply --no-index priority-no-write.patch
+Exit code: 0
+After patch: different tracked files = ['backend/src/modules/issues/issue.repository.ts'], target blob = 28f59b86f561c38cdae6d99cb7762af947c5833e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+After both runs: different tracked files = ['backend/src/modules/issues/issue.repository.ts'], target blob = 28f59b86f561c38cdae6d99cb7762af947c5833e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+$ git -c core.autocrlf=false apply --no-index --reverse --check priority-no-write.patch
+Exit code: 0
+$ git -c core.autocrlf=false apply --no-index --reverse priority-no-write.patch
+Exit code: 0
+Restored: different tracked files = [], target blob = 551b993c44b048969ffcf9032e2f045fa191734e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+Final: different tracked files = [], target blob = 551b993c44b048969ffcf9032e2f045fa191734e
+  T1 files and fixture match Git; AC-03-07 SHA-256 = a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052
+Verified before/after: AC-03-07 PASS. With patch: T1 31/31; AC-03-07 FAIL, GET priority medium, expected high. No skips.
+Temporary export removed. UTC 2026-12-17T18:27:59.522+00:00

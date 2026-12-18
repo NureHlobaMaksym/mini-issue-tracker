@@ -1,0 +1,14 @@
+$ C:\Users\Anna\AppData\Local\Temp\lr3-integration-tg49vto6\r0-verify\node_modules\.bin\tsx.cmd --test --test-name-pattern=T09.T10 tests/issues.test.ts
+(node:38824) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T09–T10: complete status matrix and CLOSED editing (765.8058ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1416.6238
+
+exit=0

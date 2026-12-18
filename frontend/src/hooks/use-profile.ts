@@ -24,6 +24,10 @@ export function useProfile() {
       error.value = "Вкажіть ім’я.";
       return;
     }
+    if ([...name.value.trim()].length > FIELD_LIMITS.name.max) {
+      error.value = `Ім’я має містити не більше ${FIELD_LIMITS.name.max} символів.`;
+      return;
+    }
     saving.value = true;
     error.value = "";
     try {

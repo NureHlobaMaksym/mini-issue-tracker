@@ -1,0 +1,266 @@
+diff --git a/frontend/src/components/auth/AuthForm.vue b/frontend/src/components/auth/AuthForm.vue
+index 9833bca90fe88b425b129e94564446763255f31a..8458bce1a8554f32f1ed45babc45e984b89060a1 100644
+--- a/frontend/src/components/auth/AuthForm.vue
++++ b/frontend/src/components/auth/AuthForm.vue
+@@ -31,7 +31,6 @@
+           v-model="form.name"
+           label="Ім’я"
+           autocomplete="name"
+-          :maxlength="limits.name.max"
+           required
+           :disabled="busy"
+         /><AppInput
+@@ -49,8 +48,6 @@
+           :autocomplete="
+             mode === 'register' ? 'new-password' : 'current-password'
+           "
+-          :minlength="mode === 'register' ? limits.password.min : 1"
+-          :maxlength="limits.password.max"
+           required
+           :disabled="busy"
+         />
+diff --git a/frontend/src/components/board/BoardColumn.vue b/frontend/src/components/board/BoardColumn.vue
+index b820e7f9e19fac34e0f1b81355620a1b803941cf..ac9910ae035cf54de7276538e97a575dfdadc860 100644
+--- a/frontend/src/components/board/BoardColumn.vue
++++ b/frontend/src/components/board/BoardColumn.vue
+@@ -21,7 +21,7 @@
+       icon="Search"
+       placeholder="Пошук заявок"
+       :aria-label="'Пошук: ' + column.label"
+-      :maxlength="limits.search"
++      :search-limit="limits.search"
+       class="column-search"
+     />
+     <div class="column-scroll">
+diff --git a/frontend/src/components/comments/CommentThread.ts b/frontend/src/components/comments/CommentThread.ts
+index 8c0bfcccea7f4dd43820ea6b4cdb3f7bdd20d911..5dcdeb490d381db6d14eea7faf9800946f0a7845 100644
+--- a/frontend/src/components/comments/CommentThread.ts
++++ b/frontend/src/components/comments/CommentThread.ts
+@@ -1,4 +1,3 @@
+-import { FIELD_LIMITS } from "../../constants/field-limits";
+ import { defineComponent, toRefs } from "vue";
+ import CommentItem from "./CommentItem.vue";
+ import AppInput from "../ui/AppInput.vue";
+@@ -8,6 +7,6 @@ import { useWorkspaceContext } from "../../hooks/use-workspace-context";
+ export default defineComponent({
+   components: { CommentItem, AppInput, AppButton, ScrollSentinel },
+   setup() {
+-    return { ...toRefs(useWorkspaceContext()), limits: FIELD_LIMITS };
++    return toRefs(useWorkspaceContext());
+   },
+ });
+diff --git a/frontend/src/components/comments/CommentThread.vue b/frontend/src/components/comments/CommentThread.vue
+index fe078997da41ee3d8174330799d1e6693d096116..1898237f8170f137b57043efb1da350bc9649021 100644
+--- a/frontend/src/components/comments/CommentThread.vue
++++ b/frontend/src/components/comments/CommentThread.vue
+@@ -25,7 +25,6 @@
+         multiline
+         label="Коментар"
+         placeholder="Написати коментар"
+-        :maxlength="limits.comment"
+         :rows="2"
+         :disabled="sending"
+         @keydown="commentKeydown"
+diff --git a/frontend/src/components/issues/EditIssueDialog.vue b/frontend/src/components/issues/EditIssueDialog.vue
+index 0bb6230271d5ff810f87ff439784766d9fdebf39..fa813dfad3e55b57bf59cb218628339d699b77f1 100644
+--- a/frontend/src/components/issues/EditIssueDialog.vue
++++ b/frontend/src/components/issues/EditIssueDialog.vue
+@@ -9,8 +9,6 @@
+       <AppInput
+         v-model="draft.title"
+         label="Назва"
+-        :maxlength="limits.issueTitle.max"
+-        :minlength="limits.issueTitle.min"
+         required
+         :disabled="saving"
+       /><AppInput
+@@ -18,7 +16,6 @@
+         label="Опис"
+         multiline
+         :rows="5"
+-        :maxlength="limits.description"
+         :disabled="saving"
+       />
+       <div v-if="detailError" class="inline-error" role="alert">
+diff --git a/frontend/src/components/issues/IssueForm.ts b/frontend/src/components/issues/IssueForm.ts
+index da3efc5350e927296aba71e8c6c9aa7b4801435f..8cb265f8282b1e6e25854459b5f25c97848a1e5a 100644
+--- a/frontend/src/components/issues/IssueForm.ts
++++ b/frontend/src/components/issues/IssueForm.ts
+@@ -1,4 +1,3 @@
+-import { FIELD_LIMITS } from "../../constants/field-limits";
+ import { defineComponent } from "vue";
+ import AppInput from "../ui/AppInput.vue";
+ import AppSelect from "../ui/AppSelect.vue";
+@@ -11,7 +10,6 @@ export default defineComponent({
+     return {
+       workspace: useWorkspaceContext(),
+       priorityOptions: PRIORITY_OPTIONS,
+-      limits: FIELD_LIMITS,
+     };
+   },
+ });
+diff --git a/frontend/src/components/issues/IssueForm.vue b/frontend/src/components/issues/IssueForm.vue
+index 0aaed7546042e2cd363e2b2f26ad6d38df340897..be973ecad6e511188cc6886e5696aafd5a5dbb2a 100644
+--- a/frontend/src/components/issues/IssueForm.vue
++++ b/frontend/src/components/issues/IssueForm.vue
+@@ -5,15 +5,12 @@
+       v-model="workspace.draft.title"
+       label="Назва"
+       placeholder="Назва заявки"
+-      :maxlength="limits.issueTitle.max"
+       required
+-      :minlength="limits.issueTitle.min"
+       :disabled="workspace.saving"
+     /><AppInput
+       v-model="workspace.draft.description"
+       label="Опис"
+       multiline
+-      :maxlength="limits.description"
+       :rows="4"
+       :disabled="workspace.saving"
+     />
+diff --git a/frontend/src/components/profile/ProfileDialog.vue b/frontend/src/components/profile/ProfileDialog.vue
+index e05f5745ca38833e31037f3625c82d42c4de8ee1..20e3c176026d9eef5ff36e11fbbedbecec91a48d 100644
+--- a/frontend/src/components/profile/ProfileDialog.vue
++++ b/frontend/src/components/profile/ProfileDialog.vue
+@@ -10,7 +10,6 @@
+         v-model="name"
+         label="Ім’я"
+         autocomplete="name"
+-        :maxlength="limits.name.max"
+         required
+         :disabled="saving"
+       /><AppInput
+diff --git a/frontend/src/components/projects/ProjectForm.ts b/frontend/src/components/projects/ProjectForm.ts
+index f21d32b1d86229da324219f95dab7da7236f88b0..b3ec2578b5873842b3a697922939b882d6030f16 100644
+--- a/frontend/src/components/projects/ProjectForm.ts
++++ b/frontend/src/components/projects/ProjectForm.ts
+@@ -3,7 +3,6 @@ import AppInput from "../ui/AppInput.vue";
+ import AppButton from "../ui/AppButton.vue";
+ import ModalPanel from "../ui/ModalPanel.vue";
+ import type { useProjects } from "../../hooks/use-projects";
+-import { FIELD_LIMITS } from "../../constants/field-limits";
+ export default defineComponent({
+   components: { AppInput, AppButton, ModalPanel },
+   props: {
+@@ -14,7 +13,4 @@ export default defineComponent({
+       required: true,
+     },
+   },
+-  setup() {
+-    return { limits: FIELD_LIMITS };
+-  },
+ });
+diff --git a/frontend/src/components/projects/ProjectForm.vue b/frontend/src/components/projects/ProjectForm.vue
+index 5e232ee0ed449707bcbacd9b554642ac8291e953..6fb14b31b6d74a79145175546aae20198a519818 100644
+--- a/frontend/src/components/projects/ProjectForm.vue
++++ b/frontend/src/components/projects/ProjectForm.vue
+@@ -9,7 +9,6 @@
+       <AppInput
+         v-model="model.draft.name"
+         label="Назва"
+-        :maxlength="limits.projectName.max"
+         required
+         :disabled="model.saving"
+       /><AppInput
+@@ -17,7 +16,6 @@
+         label="Опис"
+         multiline
+         :rows="4"
+-        :maxlength="limits.projectDescription"
+         :disabled="model.saving"
+       />
+       <div v-if="model.formError" class="inline-error" role="alert">
+diff --git a/frontend/src/components/projects/ProjectsScreen.vue b/frontend/src/components/projects/ProjectsScreen.vue
+index 9bdb1b4c6e4d730463200822117f093476c965a3..4bf7b287cf40450eb336a6c5325f1caf07954e91 100644
+--- a/frontend/src/components/projects/ProjectsScreen.vue
++++ b/frontend/src/components/projects/ProjectsScreen.vue
+@@ -9,7 +9,7 @@
+           icon="Search"
+           placeholder="Пошук проєктів"
+           aria-label="Пошук проєктів"
+-          :maxlength="limits.search"
++          :search-limit="limits.search"
+           class="search-field"
+         /><AppButton icon="Plus" @click="model.create">Новий проєкт</AppButton>
+       </div>
+diff --git a/frontend/src/components/team/MembersDialog.vue b/frontend/src/components/team/MembersDialog.vue
+index 444b4d14f4f185f0c53f9866f5814337f434016b..8fc2043d31aeeb6aa29e1a76c63cbcb64a0d9d9d 100644
+--- a/frontend/src/components/team/MembersDialog.vue
++++ b/frontend/src/components/team/MembersDialog.vue
+@@ -11,7 +11,7 @@
+         icon="Search"
+         placeholder="Пошук учасників"
+         aria-label="Пошук учасників"
+-        :maxlength="limits.search"
++        :search-limit="limits.search"
+       />
+       <div class="members-list">
+         <div v-for="user in model.items" :key="user.id" class="member-row">
+diff --git a/frontend/src/components/ui/AppInput.ts b/frontend/src/components/ui/AppInput.ts
+index e9a1a28942356369bbaaa60748b329560643ce30..9bdb2581d7cdd212248cdd77975ff277343c0914 100644
+--- a/frontend/src/components/ui/AppInput.ts
++++ b/frontend/src/components/ui/AppInput.ts
+@@ -8,9 +8,10 @@ export default defineComponent({
+     label: { type: String, default: "" },
+     icon: { type: String, default: "" },
+     multiline: Boolean,
++    searchLimit: { type: Number, default: 0 },
+   },
+   emits: ["update:modelValue"],
+-  setup(_props, { emit }) {
++  setup(props, { emit }) {
+     const attrs = useAttrs();
+     const inputAttrs = () =>
+       Object.fromEntries(
+@@ -19,8 +20,13 @@ export default defineComponent({
+     return {
+       inputAttrs,
+       id: useId(),
+-      update: (event: Event) =>
+-        emit("update:modelValue", (event.target as HTMLInputElement).value),
++      update: (event: Event) => {
++        const input = event.target as HTMLInputElement;
++        if (props.searchLimit && input.value.length > props.searchLimit) {
++          input.value = [...input.value].slice(0, props.searchLimit).join("");
++        }
++        emit("update:modelValue", input.value);
++      },
+     };
+   },
+ });
+diff --git a/frontend/src/hooks/use-profile.ts b/frontend/src/hooks/use-profile.ts
+index 02ceb9fbb52e77b5a761c63f485722ad4323279f..be3e350ec2628f272906c7ad395d987dbaac8d6b 100644
+--- a/frontend/src/hooks/use-profile.ts
++++ b/frontend/src/hooks/use-profile.ts
+@@ -24,6 +24,10 @@ export function useProfile() {
+       error.value = "Вкажіть ім’я.";
+       return;
+     }
++    if ([...name.value.trim()].length > FIELD_LIMITS.name.max) {
++      error.value = `Ім’я має містити не більше ${FIELD_LIMITS.name.max} символів.`;
++      return;
++    }
+     saving.value = true;
+     error.value = "";
+     try {
+diff --git a/frontend/src/services/auth.service.ts b/frontend/src/services/auth.service.ts
+index 6402bc311e79c1a0e6d6a0786dd22e17dfcc14ee..1f45d9e9c02d69e5543e31ca90322b4ac1ea73b4 100644
+--- a/frontend/src/services/auth.service.ts
++++ b/frontend/src/services/auth.service.ts
+@@ -71,9 +71,14 @@ export const authService = {
+   ) => {
+     if (register && form.name.trim().length < FIELD_LIMITS.name.min)
+       return "Вкажіть ім’я.";
++    if (register && [...form.name.trim()].length > FIELD_LIMITS.name.max)
++      return `Ім’я має містити не більше ${FIELD_LIMITS.name.max} символів.`;
+     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+       return "Вкажіть коректну електронну адресу.";
+-    if (form.password.length < (register ? FIELD_LIMITS.password.min : 1))
++    const length = [...form.password].length;
++    if (length > FIELD_LIMITS.password.max)
++      return `Пароль має містити не більше ${FIELD_LIMITS.password.max} символів.`;
++    if (length < (register ? FIELD_LIMITS.password.min : 1))
+       return register
+         ? `Пароль має містити щонайменше ${FIELD_LIMITS.password.min} символів.`
+         : "Введіть пароль.";

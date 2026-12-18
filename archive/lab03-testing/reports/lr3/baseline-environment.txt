@@ -1,0 +1,297 @@
+ЛР3 · R0 і T0
+Робочий каталог C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+Початок UTC 2026-12-14T17:07:00.407Z
+Windows 10.0.26300 x64
+node C:\Program Files\nodejs\node.exe
+
+$ git status --porcelain=v1 -uall
+(порожньо)
+
+$ git status --short --branch
+## lab03-testing
+
+$ git rev-parse HEAD
+b72512dc4ce1beafacfa08e7c57a44940c396a8f
+
+$ git rev-parse lab02-implemented
+b72512dc4ce1beafacfa08e7c57a44940c396a8f
+
+$ git rev-list -1 lab02-implemented
+b72512dc4ce1beafacfa08e7c57a44940c396a8f
+
+$ git rev-list -1 lab02-final
+90910cad0267ac2a63dc4e8c9caf1274a48dd907
+
+$ git merge-base lab02-implemented lab02-final
+aefb5cc369c2229f0d8b1d6253fda70471b77b1c
+
+$ git rev-parse HEAD:backend/src HEAD:backend/tests HEAD:docs HEAD:.agents/skills/tracker-slice
+70eb9f36b5a4c621869add04b63bde5f58783d5f
+c21bdaec82e7c9613df204e48b2cae1f37e8863c
+e8c929d406737206d722b04b2f126864277f902a
+7f0a614d0c39c9bbec90312db3bfa109200ab444
+
+$ git diff --shortstat lab02-implemented lab02-final
+ 216 files changed, 9581 insertions(+), 2850 deletions(-)
+
+$ git --version
+git version 2.52.0.windows.1
+
+$ node --version
+v24.12.0
+
+$ npm.cmd --version
+11.6.2
+
+$ npm.cmd ls --depth=0
+mini-issue-tracker@1.0.0 C:\KHNURE\ШІуПІ\mini-issue-tracker-main
+├── @eslint/js@9.39.5
+├─┬ backend@1.0.0 -> .\backend
+│ ├── @fastify/swagger-ui@6.1.5
+│ ├── @fastify/swagger@9.10.0
+│ ├── @types/node@24.19.5
+│ ├── fastify@5.12.8
+│ ├── tsx@4.23.15
+│ ├── typescript@5.9.3
+│ └── zod@4.6.7
+├── eslint-plugin-vue@10.13.0
+├── eslint@9.39.5
+├─┬ frontend@1.0.0 -> .\frontend
+│ ├── @vitejs/plugin-vue@6.1.1
+│ ├── lucide-vue-next@0.468.0
+│ ├── typescript@5.9.3
+│ ├── vite@7.3.8
+│ ├── vue-tsc@3.4.1
+│ └── vue@3.5.47
+├── prettier@3.10.2
+├── typescript-eslint@8.75.0
+└── vue-eslint-parser@10.5.1
+
+$ backend\node_modules\.bin\tsc.cmd --version
+Version 5.9.3
+
+$ frontend\node_modules\.bin\tsc.cmd --version
+Version 5.9.3
+
+$ node_modules\.bin\vue-tsc.cmd --version
+Version 6.0.3
+
+$ node_modules\.bin\tsx.cmd --version
+tsx v4.23.15
+node v24.12.0
+
+$ node_modules\.bin\eslint.cmd --version
+v9.39.5
+
+process.versions
+{
+  "node": "24.12.0",
+  "acorn": "8.15.0",
+  "ada": "3.3.0",
+  "amaro": "1.1.5",
+  "ares": "1.34.5",
+  "brotli": "1.1.0",
+  "cjs_module_lexer": "2.1.0",
+  "cldr": "47.0",
+  "icu": "77.1",
+  "llhttp": "9.3.0",
+  "modules": "137",
+  "napi": "10",
+  "nbytes": "0.1.1",
+  "ncrypto": "0.0.1",
+  "nghttp2": "1.67.1",
+  "openssl": "3.5.4",
+  "simdjson": "4.1.0",
+  "simdutf": "6.4.0",
+  "sqlite": "3.50.4",
+  "tz": "2025b",
+  "undici": "7.16.0",
+  "unicode": "16.0",
+  "uv": "1.51.0",
+  "uvwasi": "0.0.23",
+  "v8": "13.6.233.17-node.37",
+  "zlib": "1.3.1-470d3a2",
+  "zstd": "1.5.7"
+}
+
+SHA-256 (до прогону)
+d795a209283c557cda4ab409bedb08b861fe629b9561127ee94342382376048d  package.json
+10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac  package-lock.json
+ee5a67784b07ada505119494017e35e8ffa62ae4cc5efe59f11e4ec046b5a5fb  frontend/package.json
+8e0f30effd70be56988bcf66e7784c8d550396351613d3b9bb879235550c604c  backend/package.json
+
+package-lock.json lockfileVersion=3, packages keys=303
+backend/node_modules/typescript 5.9.3
+frontend/node_modules/typescript 5.9.3
+node_modules/typescript 6.0.3
+
+Кількість tracker-test-* у tmpdir до T0 = 0
+
+npm.cmd test | start UTC 2026-12-14T17:07:04.555Z | wall_ms 3369.838 | exit 0 | stdout + stderr -> t0-test.log
+Кількість tracker-test-* у tmpdir після T0 = 0
+
+npm.cmd run check | start UTC 2026-12-14T17:07:07.929Z | wall_ms 7326.565 | exit 0 | stdout + stderr -> t0-check.log
+
+npm.cmd run lint | start UTC 2026-12-14T17:07:15.257Z | wall_ms 3734.941 | exit 0 | stdout + stderr -> t0-lint.log
+
+Тимчасовий каталог (значення змінної base) C:\Users\Anna\AppData\Local\Temp\lr3-audit-9998b1b684e04ba68a33052cfa3260c0
+Деталі вимірювання
+Windows 11 Home 10.0.26300, x64, Windows PowerShell 5.1.26100.9818.
+Джерела версій ОС — Get-CimInstance Win32_OperatingSystem і $PSVersionTable.PSVersion.
+Час wall_ms виміряно process.hrtime.bigint() навколо spawnSync(cmd /d /s /c npm.cmd ...)
+з кореня проєкту, stdout і stderr спрямовано в той самий файл без обробки.
+Звичайний npm.cmd test, node:test — tests=15 pass=15 fail=0 skipped=0 cancelled=0 todo=0 duration_ms=1891.8596
+npm ci — за вхідними даними виконано до аудиту. Повторного встановлення залежностей проєкту не було.
+Версія npm-пакета vue-tsc — 3.4.1. Значення 6.0.3 у виводі vue-tsc --version є версією TypeScript.
+Маніфести звірено з packages у package-lock.json. Три записи проєкту, два workspace-посилання,
+298 зовнішніх записів із resolved та integrity, разом 303 ключі.
+
+Окремі інструменти
+Python 3.12.10, pip 25.0.1, pypdf 6.4.2 (лише локальне читання методички).
+LR3_Mini_Issue_Tracker_Testing_Debugging_Security.docx.pdf, 9 сторінок.
+$ python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target "$base\pdf" pypdf==6.4.2
+$ npm.cmd install --prefix "$base" --ignore-scripts --no-save --no-package-lock --no-audit --no-fund istanbul-lib-instrument@6.0.3 istanbul-lib-coverage@3.2.2 eslint-plugin-security@4.2.1
+Встановлено 47 пакетів у тимчасовому каталозі поза робочим деревом.
+Для сканування використано встановлені у проєкті eslint 9.39.5, typescript-eslint 8.75.0 та @typescript-eslint/parser 8.75.0.
+Конфігурація та текст засобу вимірювання наведені у baseline-summary.md.
+
+Команди окремих прогонів з кореня репозиторію
+$ node "$base\measure.cjs" "$base\coverage.json"
+Початкова спроба підключити інструмент завершилася з кодом 1 до збору тестів.
+У NODE_OPTIONS втрачено зворотні скісні риски шляху Windows (MODULE_NOT_FOUND).
+У тимчасовому скрипті шлях до --require передано з роздільниками /. T0 та застосунок не редагувалися.
+Успішний запуск — exit 0, 15/15, duration_ms 3030.0728, 2 процеси, 15 різних шляхів SQLite, 0 залишків.
+$ .\node_modules\.bin\eslint.cmd --no-config-lookup --no-inline-config --config "$base\security.cjs" "backend/src/**/*.ts" --format json --output-file "$base\security-r0.json"
+Статичний аналіз R0 — exit 0, 27 файлів, 7 warnings, 0 errors, 0 suppressed.
+У reports/lr3/ скопійовано coverage.json як coverage-t0.json і security-r0.json без зміни вмісту.
+$ node "$base\validate.cjs"
+Окремий перерахунок за таблицями операторів і гілок з вихідних даних обох процесів дав
+lines 167/198 84.34%, branches 65/94 69.15%. Шляхи в обох звітах і git ls-files backend/src збігаються.
+
+Контрольний повтор в окремому підкаталозі $base\repeat
+$ node "$base\repeat.cjs"
+Запущено node "$base\repeat\measure.cjs" "$base\repeat\coverage.json" з перенаправленням обох потоків у coverage.log.
+$ .\node_modules\.bin\eslint.cmd --no-config-lookup --no-inline-config --config "$base\repeat\security.cjs" "backend/src/**/*.ts" --format json --output-file "$base\repeat\security-r0.json"
+Обидві команди завершилися з кодом 0. SHA-256 кожного JSON збігся з першим успішним запуском.
+Нижче наведено повний вивід контрольного повтору з покриттям. Час базового запуску див. у t0-test.log.
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:2348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (800.1948ms)
+✔ T12: missing issue, CLOSED allows comments (38.8006ms)
+(node:43824) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (775.0893ms)
+✔ T02: Unicode title boundary 2 (35.7937ms)
+✔ T02: Unicode title boundary 3 (30.0828ms)
+✔ T02: Unicode title boundary 120 (24.6483ms)
+✔ T02: Unicode title boundary 121 (24.6176ms)
+✔ T03: list and details, missing and invalid IDs (34.2011ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (36.0515ms)
+✔ T07: partial update, strict null and atomic validation (27.4195ms)
+✔ T08: assign, reassign, preserve omission and unassign (28.2195ms)
+✔ T09–T10: complete status matrix and CLOSED editing (52.7653ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (38.3917ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (27.3327ms)
+✔ Client pages: stable offsets, totals and literal search (53.11ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2996.2189
+workers 2 files 27 loaded 23 {
+  lines: { covered: 167, total: 198, pct: 84.34 },
+  branches: { covered: 65, total: 94, pct: 69.15 }
+}
+Observed SQLite paths 15 [
+  'tracker-test-08z6zJ/test.db',
+  'tracker-test-4ya4DR/test.db',
+  'tracker-test-5ecNw0/test.db',
+  'tracker-test-5yzUMO/test.db',
+  'tracker-test-6DTOxR/test.db',
+  'tracker-test-IMCe9h/test.db',
+  'tracker-test-JB7Qi7/test.db',
+  'tracker-test-O7zc9B/test.db',
+  'tracker-test-PWgU53/test.db',
+  'tracker-test-THZCDF/test.db',
+  'tracker-test-ei2qs7/test.db',
+  'tracker-test-pEUD24/test.db',
+  'tracker-test-sGLE86/test.db',
+  'tracker-test-x2iwdW/test.db',
+  'tracker-test-xbEh3V/test.db'
+] remaining []
+Not loaded [
+  'backend/src/modules/comments/interfaces/comment.interface.ts',
+  'backend/src/modules/issues/interfaces/issue.interface.ts',
+  'backend/src/server.ts',
+  'backend/src/shared/interfaces/page.interface.ts'
+]
+
+SHA-256 (два скрипти з додатка без кінцевого переведення рядка, логи, JSON і методичка)
+2a0e846dc4a723e5f32fd9e81a0b3b2b11909557eeba1471d68c6840eecbf367  measure.cjs
+0a2ea95c0bbc7a7f071be8cd21044980c5e71fbc668a60407c87d18a101477f3  security.cjs
+d6bc24f71ad565dfc45c96107c9d69c9814255a9badb8e6eb7a911d2bc8fd987  coverage-t0.json
+2c80fe0f0772fc2bf48fcf75ca5512a71a23ff0a4f52cf6e42206494cae70830  security-r0.json
+e7149afd25e428008a77483df42df77f8a36f6d3bb403c977846efd0080860ef  t0-test.log
+c29bdc8e2480da93ce4d1b8403364af986e30a10ac65e2cff53e4b08cfd44690  t0-check.log
+62fd0c36b69fa702d6ebb954616792c508c3c30ea692c0be711bdb7db8997db3  t0-lint.log
+ebbc6fca85c5d7a875d3db2304061a0428d3e91612e1f2cb6cbbe969788155c0  LR3_Mini_Issue_Tracker_Testing_Debugging_Security.docx.pdf
+
+Пакети в ізольованому node_modules за даними package.json
+@babel/code-frame@7.29.17
+@babel/compat-data@7.29.17
+@babel/core@7.29.19
+@babel/generator@7.29.19
+@babel/helper-compilation-targets@7.29.17
+@babel/helper-globals@7.29.17
+@babel/helper-module-imports@7.29.17
+@babel/helper-module-transforms@7.29.17
+@babel/helpers@7.29.19
+@babel/helper-string-parser@7.29.17
+@babel/helper-validator-identifier@7.29.17
+@babel/helper-validator-option@7.29.17
+@babel/parser@7.29.19
+@babel/template@7.29.17
+@babel/traverse@7.29.18
+@babel/types@7.29.18
+@istanbuljs/schema@0.1.6
+@jridgewell/gen-mapping@0.3.13
+@jridgewell/remapping@2.3.5
+@jridgewell/resolve-uri@3.1.3
+@jridgewell/sourcemap-codec@1.6.0
+@jridgewell/trace-mapping@0.3.31
+baseline-browser-mapping@2.11.44
+browserslist@4.29.6
+caniuse-lite@1.0.30001833
+convert-source-map@2.0.0
+debug@4.4.3
+electron-to-chromium@1.5.506
+escalade@3.2.0
+eslint-plugin-security@4.2.1
+gensync@1.0.0-beta.2
+istanbul-lib-coverage@3.2.2
+istanbul-lib-instrument@6.0.3
+jsesc@3.1.0
+json5@2.2.3
+js-tokens@4.0.0
+lru-cache@5.1.1
+ms@2.1.3
+node-releases@2.0.69
+picocolors@1.1.1
+regexp-tree@0.1.27
+safe-regex@2.1.1
+semver@6.3.2
+semver@6.3.2
+semver@7.8.6
+update-browserslist-db@1.4.0
+yallist@3.1.1

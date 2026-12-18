@@ -1,0 +1,8 @@
+UTC 2026-12-17T18:57:48.214+00:00
+Working directory: <ROOT>
+$ git clone --no-checkout --no-hardlinks --no-tags --local . <TEMP>\clean
+Cloning into '<TEMP>\clean'...
+done.
+
+Exit code: 0
+UTC 2026-12-17T18:57:48.776+00:00

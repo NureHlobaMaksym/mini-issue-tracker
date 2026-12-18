@@ -1,0 +1,14 @@
+2026-12-17T19:06:08.370+00:00
+Stage 3 integrity verification
+lab03-testing HEAD 1874968560d755b503c2ea0b2582f063c41bf586
+main = lab02-final^{commit} = 90910cad0267ac2a63dc4e8c9caf1274a48dd907 (not integrated)
+All local branch and tag references match initial.log. No staged changes.
+All 244 tracked file bytes match stage 3 entry. Aggregate = SHA-256 of Git HEAD tree order, path + NUL + binary SHA-256 of working file bytes: 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+79/79 paths in prior.sha256 match. 26 new stage 1 files, 51 new stage 2 files, two modified stage 2 production files.
+Existing Fastify diff matches prior fix.patch byte for byte. git diff --check exit 0.
+No stage 3 changes outside reports/lr3-corrections/nestjs/concurrent-editing/. Total stage 3 files including this log: 78
+Fastify isolated acceptance 6/6. NestJS before/after 21/21, checks, lint and build exit 0. P1 expected fail then pass. Additional browser tests 2/2.
+P1 test and helper SHA-256 identical before and after. All automation inputs checked against inputs.sha256.
+Verified new patch, SHA-256 5a20bfcafb18741e7638b55b07fd14388a7eeb30bae7946a530e769726f416a2. Detached clean clone and fixed Docker source matched. Separate replay.py run from fresh detached clone passed both phases, clone remained clean.
+Checked 181 Markdown links. Scanned logs for credential indicators, invitation material and local paths. No findings. No database or browser state in kit.
+Temporary test containers and private checkout directory removed. Docker image may remain cached. No historical replay, score, or coverage runs.

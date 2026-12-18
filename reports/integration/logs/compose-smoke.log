@@ -1,0 +1,16 @@
+$ node scripts/check-compose.mjs --fresh
+GET /health 200
+GET /docs 200
+GET /docs/ 200
+GET /docs/json 200
+Exact OpenAPI SHA-256 1c0055183905cf7f8e826beeef688b2d40326ff0f02d20ea4befade9b3f7f747
+GET /auth/me 401
+POST /auth/register 201
+POST /projects 201
+POST /projects/2/issues 201
+PATCH /issues/1 200
+GET /issues/1 200
+POST /auth/logout 200
+Fresh project #1, priority saved, exact GET verified
+
+exit=0

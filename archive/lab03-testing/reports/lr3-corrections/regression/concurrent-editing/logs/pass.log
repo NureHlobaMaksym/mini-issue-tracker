@@ -1,0 +1,27 @@
+UTC 2026-12-17T18:31:33.523+00:00
+Working directory: project root
+$ node node_modules/tsx/dist/cli.mjs --tsconfig <TOOLS>\tsconfig.json --test frontend/tests-corrections/concurrent-editing.test.ts
+(node:5464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Port 5173 is in use, trying another one...
+✔ P1: A saves only the title and preserves B's three committed changes (4546.5237ms)
+ℹ Chrome 158.0.8127.108 · Vite /api → Fastify · temporary SQLite
+ℹ POST /issues {"title":"Original title","description":"Initial description","priority":"medium"} → 201 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ PATCH /issues/1 {"assignee_id":1} → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":1,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ B PATCH /api/issues/1 {"description":"Written by B","priority":"high","assignee_id":2} → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Original title","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ A PATCH /api/issues/1 {"title":"Renamed by A"} → 200 {"id":1,"title":"Renamed by A","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ Expected final issue: {"title":"Renamed by A","description":"Written by B","priority":"high","id":1,"created_at":"2026-12-17T18:31:36.468Z","status":"OPEN","assignee_id":2}
+ℹ GET /issues/1  → 200 {"id":1,"title":"Renamed by A","description":"Written by B","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T18:31:36.468Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5775.7347
+
+Exit code: 0
+UTC 2026-12-17T18:31:39.445+00:00

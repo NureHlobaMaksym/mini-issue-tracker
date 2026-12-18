@@ -9,7 +9,8 @@ import type { Issue } from "./interfaces/issue.interface.js";
 @Injectable()
 export class IssueRepository {
   private ordinal(alias = "issue") {
-    return `(SELECT COUNT(*) FROM issues previous WHERE previous.project_id=${alias}.project_id AND previous.deleted_at IS NULL AND (previous.created_at < ${alias}.created_at OR (previous.created_at=${alias}.created_at AND previous.id<=${alias}.id)))`;
+    // IDs increase on insert. Keep soft-deleted rows in their original project slots.
+    return `(SELECT COUNT(*) FROM issues previous WHERE previous.project_id=${alias}.project_id AND previous.id<=${alias}.id)`;
   }
   serialize(entity: IssueEntity, displayNumber: number): Issue {
     const {

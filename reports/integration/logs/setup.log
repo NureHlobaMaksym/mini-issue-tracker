@@ -1,0 +1,7 @@
+$ npm.cmd run setup:env
+
+> mini-issue-tracker@1.0.0 setup:env
+> node scripts/ensure-env.mjs
+
+
+exit=0

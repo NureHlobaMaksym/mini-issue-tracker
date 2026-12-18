@@ -1,0 +1,28 @@
+R0 HEAD = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+backend/tests/lr3-ai.test.ts SHA-256 = c5c2e1a48a7ac9574e97e5bf5c50aa767fd5df31219c97909f35aed619540285
+cwd = backend
+command = ..\node_modules\.bin\tsx.cmd --test tests/lr3-ai.test.ts
+start_utc = 2026-12-14T17:29:40.586Z
+--- stdout + stderr ---
+(node:40664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (1028.2801ms)
+✔ AI-02: two valid filters have an empty intersection (46.5792ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (47.6022ms)
+✔ AI-04: invalid status bodies preserve the entire issue (31.7206ms)
+✔ AI-05: rejected HIGH creates no issue across restart (39.4104ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (31.9665ms)
+✔ AI-07: unknown assignee prevents a valid priority change (29.1978ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (39.4359ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2135.331
+
+--- end ---
+exit = 0
+wall_ms = 2433.311

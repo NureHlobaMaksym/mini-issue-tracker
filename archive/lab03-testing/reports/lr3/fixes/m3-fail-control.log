@@ -1,0 +1,20 @@
+Branch = lab03-m3-fixed
+HEAD = bd4c77cf0c49df489782819b48cd8d5a549cad93
+Target git blob = f6f4f32755eb1b61238351c0aa6821eb3be51486
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m3-fixed
+cwd = .
+command = node --import tsx --input-type=commonjs - fail ..\mini-issue-tracker-main\reports\lr3\fixes\m3-fail-control.json
+UTC start = 2026-12-14T23:52:42.278Z
+Tests: SHA-256, LF and Git blobs verified before run. Isolated TEMP and TMP = m3-fail-control-el5drxd6
+stdin SHA-256 = 3f6d5efcc329b24bb91ae368dea1cd064cf1be4aac484e18ec565c1b8d28f21b
+--- stdout + stderr ---
+(node:33272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+m3 fail bd4c77cf0c49df489782819b48cd8d5a549cad93 11 requests OK
+
+--- end ---
+exit = 0
+wall_ms = 1418.4273
+UTC end = 2026-12-14T23:52:43.696Z
+Test and target files verified after run. Remaining temporary SQLite directories = 0

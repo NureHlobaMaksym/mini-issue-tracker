@@ -1,0 +1,26 @@
+2026-12-17T18:41:53.940+00:00
+Stage 2 verification after all application and test changes
+HEAD = lab03-verified^{commit} = 1874968560d755b503c2ea0b2582f063c41bf586
+Branch: lab03-testing
+All 10 local branch refs and 7 tag refs match reports/lr3-corrections/audit/baseline.log.
+git diff --name-only HEAD [exit 0]
+frontend/src/hooks/use-workspace.ts
+frontend/src/services/issue.service.ts
+git diff --check [exit 0]
+git diff --cached --stat [exit 0, empty]
+frontend/src/hooks/use-workspace.ts    | 28 +++++++++++++++++++---------
+ frontend/src/services/issue.service.ts | 15 +++++++++++++--
+ 2 files changed, 32 insertions(+), 11 deletions(-)
+Exact git diff --full-index --binary HEAD -- frontend/src/hooks/use-workspace.ts frontend/src/services/issue.service.ts matches fix.patch, SHA-256 23d7baf74ca41f0ea0838f740cf2426765654b1fb7a3b15c2647f80c9afb3863
+242/242 other tracked files match their original bytes via the aggregate below.
+Reconstructed aggregate using the current 242 files and original bytes of the two edited files (git cat-file --filters HEAD:<file>, checked against logs/before.sha256).
+Ordered raw path, NUL and binary SHA-256, 244 entries: 930c968eb80cd7e32c87ebce676c713d8b9873f3f389fe66c14175433f7b2710 = stage 1 baseline.
+Backend sources match R0. T0 and T1 remain unchanged. AI draft, metrics, historical JSON/CSV and logs included in aggregate.
+5/5 archived patches match Git, 12/12 archived mutation log SHA-256 values match mutation-results.json.
+26/26 prior-stage files match stage1.sha256 byte for byte. Manifest digest: 2b89b00fdf13722ae3ee6bf344db68c888f99d9a3a8eaf96b5e279e0fe776f49
+P1 test and helper SHA-256 unchanged between FAIL, FIX, PASS and this check. All files in after.sha256 verified.
+Checked T1 31/31, stage 1 7/7, browser suite 6/6 twice, P1 FAIL then PASS twice. No skips. Type checks, lint and build exit 0.
+No common credential, absolute local path, binary or temporary file indicators found in the changes reviewed.
+Checked 187 relative links across stage 2 Markdown files including this output. All new paths are listed in stage1.sha256 or files.md.
+77 untracked files including this log = 26 from stage 1 + 51 from stage 2. Two tracked working files modified. Nothing staged.
+No full replay, new coverage measurement, static security rescan or NestJS launch.

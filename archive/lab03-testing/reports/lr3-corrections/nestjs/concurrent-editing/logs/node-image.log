@@ -1,0 +1,36 @@
+UTC 2026-12-17T18:51:15.343+00:00
+Working directory: <TEMP>
+$ docker pull node:24.12.0-bookworm
+24.12.0-bookworm: Pulling from library/node
+78cfd89c02ea: Pulling fs layer
+c1be109a62df: Pulling fs layer
+6409ba6a1a1f: Pulling fs layer
+c05b6d65395a: Pulling fs layer
+fd1872fa12cc: Pulling fs layer
+4925cf9d8be8: Pulling fs layer
+64538a062a61: Pulling fs layer
+daaf25ead69a: Pulling fs layer
+11051e226daf: Download complete
+c05b6d65395a: Download complete
+6409ba6a1a1f: Download complete
+78cfd89c02ea: Download complete
+4c817001a97a: Download complete
+64538a062a61: Download complete
+daaf25ead69a: Download complete
+c1be109a62df: Download complete
+c1be109a62df: Pull complete
+fd1872fa12cc: Download complete
+64538a062a61: Pull complete
+fd1872fa12cc: Pull complete
+4925cf9d8be8: Download complete
+4925cf9d8be8: Pull complete
+6409ba6a1a1f: Pull complete
+78cfd89c02ea: Pull complete
+daaf25ead69a: Pull complete
+c05b6d65395a: Pull complete
+Digest: sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331
+Status: Downloaded newer image for node:24.12.0-bookworm
+docker.io/library/node:24.12.0-bookworm
+
+Exit code: 0
+UTC 2026-12-17T18:53:34.058+00:00

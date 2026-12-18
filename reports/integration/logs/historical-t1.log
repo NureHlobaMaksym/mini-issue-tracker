@@ -1,0 +1,219 @@
+$ node C:\Users\Anna\AppData\Local\Temp\lr3-integration-tg49vto6\t1\scripts\lr3\reproduce.cjs t1
+Results: C:\Users\Anna\AppData\Local\Temp\lr3-replay-nMqdeW
+
+added 47 packages in 2s
+Verified tool packages: 47
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:40380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (843.7382ms)
+✔ T12: missing issue, CLOSED allows comments (38.9023ms)
+(node:42768) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (846.6583ms)
+✔ T02: Unicode title boundary 2 (31.208ms)
+✔ T02: Unicode title boundary 3 (27.0983ms)
+✔ T02: Unicode title boundary 120 (25.4453ms)
+✔ T02: Unicode title boundary 121 (27.0194ms)
+✔ T03: list and details, missing and invalid IDs (35.9604ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (41.3004ms)
+✔ T07: partial update, strict null and atomic validation (30.1984ms)
+✔ T08: assign, reassign, preserve omission and unassign (40.2636ms)
+✔ T09–T10: complete status matrix and CLOSED editing (84.3788ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (55.8679ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (40.7461ms)
+✔ Client pages: stable offsets, totals and literal search (77.7942ms)
+(node:31104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (826.5628ms)
+✔ AI-02: two valid filters have an empty intersection (36.6797ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (36.4495ms)
+✔ AI-04: invalid status bodies preserve the entire issue (29.1453ms)
+✔ AI-05: rejected HIGH creates no issue across restart (40.9229ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (29.2744ms)
+✔ AI-07: unknown assignee prevents a valid priority change (34.0429ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (48.7064ms)
+(node:41144) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (860.9789ms)
+✔ S-02: missing issue and field-specific filter errors (34.3433ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (48.0372ms)
+✔ S-04: clearing description preserves every other field (45.325ms)
+✔ S-05: each self-transition preserves the full stored issue (58.0789ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (44.2424ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (38.1011ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (54.7764ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3411.1561
+workers 4 files 27 loaded 23 {
+  lines: { covered: 167, total: 198, pct: 84.34 },
+  branches: { covered: 65, total: 94, pct: 69.15 }
+}
+Observed SQLite paths 31 [
+  'tracker-test-2YvcQF/test.db',
+  'tracker-test-4H0I1s/test.db',
+  'tracker-test-62XppN/test.db',
+  'tracker-test-6i6yd7/test.db',
+  'tracker-test-6xC9Mu/test.db',
+  'tracker-test-7DQr7I/test.db',
+  'tracker-test-8g2v4g/test.db',
+  'tracker-test-ImeDEC/test.db',
+  'tracker-test-N8prKg/test.db',
+  'tracker-test-Pq85tK/test.db',
+  'tracker-test-SE0SRR/test.db',
+  'tracker-test-V1FOON/test.db',
+  'tracker-test-ViaUda/test.db',
+  'tracker-test-XKQyBT/test.db',
+  'tracker-test-YoQ1kz/test.db',
+  'tracker-test-ZmiAUq/test.db',
+  'tracker-test-a7sQcN/test.db',
+  'tracker-test-buBBGX/test.db',
+  'tracker-test-fCEzUQ/test.db',
+  'tracker-test-gOijK5/test.db',
+  'tracker-test-gn9WdN/test.db',
+  'tracker-test-hg8pqs/test.db',
+  'tracker-test-lqvO8Z/test.db',
+  'tracker-test-m2W1it/test.db',
+  'tracker-test-onPX1b/test.db',
+  'tracker-test-oyWDft/test.db',
+  'tracker-test-sqUu9V/test.db',
+  'tracker-test-usqTPq/test.db',
+  'tracker-test-vFrHli/test.db',
+  'tracker-test-wWkux1/test.db',
+  'tracker-test-zRlUCL/test.db'
+] remaining []
+Not loaded [
+  'backend/src/modules/comments/interfaces/comment.interface.ts',
+  'backend/src/modules/issues/interfaces/issue.interface.ts',
+  'backend/src/server.ts',
+  'backend/src/shared/interfaces/page.interface.ts'
+]
+lines 167 198 84.34
+branches 65 94 69.15
+Sources / coverage / scanner file sets identical: 27
+SAST totals [
+  [ 'security/detect-non-literal-fs-filename', 1 ],
+  [ 'no-restricted-syntax', 4 ],
+  [ 'security/detect-object-injection', 2 ]
+]
+err/warn/suppressed 0 7 0
+Direct references vs lock
+3 manifests OK, link entries [ 'node_modules/backend', 'node_modules/frontend' ]
+Packages resolved: 298 integrity: 298
+TS parser 8.75.0
+Exit code 0
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:41692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (888.9955ms)
+✔ T12: missing issue, CLOSED allows comments (47.1513ms)
+(node:26768) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (854.2564ms)
+✔ T02: Unicode title boundary 2 (43.0839ms)
+✔ T02: Unicode title boundary 3 (36.5139ms)
+✔ T02: Unicode title boundary 120 (35.834ms)
+✔ T02: Unicode title boundary 121 (37.0404ms)
+✔ T03: list and details, missing and invalid IDs (41.4292ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (50.558ms)
+✔ T07: partial update, strict null and atomic validation (40.8518ms)
+✔ T08: assign, reassign, preserve omission and unassign (44.7398ms)
+✔ T09–T10: complete status matrix and CLOSED editing (88.5534ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (63.0673ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (46.7181ms)
+✔ Client pages: stable offsets, totals and literal search (76.361ms)
+(node:45212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (862.949ms)
+✔ AI-02: two valid filters have an empty intersection (47.0024ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (51.7688ms)
+✔ AI-04: invalid status bodies preserve the entire issue (51.2382ms)
+✔ AI-05: rejected HIGH creates no issue across restart (57.0459ms)
+✔ AI-06: Save button and O'Brien survive POST and GET exactly (36.8283ms)
+✔ AI-07: unknown assignee prevents a valid priority change (38.5202ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (56.1483ms)
+(node:37776) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (874.1959ms)
+✔ S-02: missing issue and field-specific filter errors (44.9358ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (55.7272ms)
+✔ S-04: clearing description preserves every other field (43.3461ms)
+✔ S-05: each self-transition preserves the full stored issue (53.6864ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (46.272ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (41.7474ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (63.3822ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3737.6335
+workers 4 files 27 loaded 23 {
+  lines: { covered: 167, total: 198, pct: 84.34 },
+  branches: { covered: 65, total: 94, pct: 69.15 }
+}
+Observed SQLite paths 30 [
+  'tracker-test-2NW6fD/test.db',
+  'tracker-test-5wsvNF/test.db',
+  'tracker-test-7CAUqW/test.db',
+  'tracker-test-7GFDWn/test.db',
+  'tracker-test-7tkYqn/test.db',
+  'tracker-test-A3hLLi/test.db',
+  'tracker-test-AJRdMd/test.db',
+  'tracker-test-AMikcq/test.db',
+  'tracker-test-C791aw/test.db',
+  'tracker-test-FRGCRk/test.db',
+  'tracker-test-HGy7l7/test.db',
+  'tracker-test-HXubUz/test.db',
+  'tracker-test-JbddeR/test.db',
+  'tracker-test-LsJiwd/test.db',
+  'tracker-test-WArC1k/test.db',
+  'tracker-test-WRhVjm/test.db',
+  'tracker-test-ajq6XG/test.db',
+  'tracker-test-cXfDA0/test.db',
+  'tracker-test-eISlDI/test.db',
+  'tracker-test-f5QWeM/test.db',
+  'tracker-test-hmu2P5/test.db',
+  'tracker-test-kakzBI/test.db',
+  'tracker-test-lEG8uB/test.db',
+  'tracker-test-lenyz9/test.db',
+  'tracker-test-n6ATCb/test.db',
+  'tracker-test-oVcbuC/test.db',
+  'tracker-test-pCUxcl/test.db',
+  'tracker-test-qzlx4p/test.db',
+  'tracker-test-sBTXKo/test.db',
+  'tracker-test-xlsaOG/test.db'
+] remaining []
+Not loaded [
+  'backend/src/modules/comments/interfaces/comment.interface.ts',
+  'backend/src/modules/issues/interfaces/issue.interface.ts',
+  'backend/src/server.ts',
+  'backend/src/shared/interfaces/page.interface.ts'
+]
+
+Verified t1 on 6f6007a460f350b74d2c0c37f854fd462266d36a including all hit counts, repeat and SAST.
+Results: C:\Users\Anna\AppData\Local\Temp\lr3-replay-nMqdeW
+
+exit=0

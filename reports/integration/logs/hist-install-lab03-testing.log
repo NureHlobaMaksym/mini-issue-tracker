@@ -1,0 +1,7 @@
+$ npm.cmd ci --no-audit --no-fund
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 250 packages in 12s
+
+exit=0

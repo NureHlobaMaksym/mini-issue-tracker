@@ -31,7 +31,6 @@
           v-model="form.name"
           label="Ім’я"
           autocomplete="name"
-          :maxlength="limits.name.max"
           required
           :disabled="busy"
         /><AppInput
@@ -49,8 +48,6 @@
           :autocomplete="
             mode === 'register' ? 'new-password' : 'current-password'
           "
-          :minlength="mode === 'register' ? limits.password.min : 1"
-          :maxlength="limits.password.max"
           required
           :disabled="busy"
         />

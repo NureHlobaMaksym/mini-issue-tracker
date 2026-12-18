@@ -25,7 +25,6 @@
         multiline
         label="Коментар"
         placeholder="Написати коментар"
-        :maxlength="limits.comment"
         :rows="2"
         :disabled="sending"
         @keydown="commentKeydown"

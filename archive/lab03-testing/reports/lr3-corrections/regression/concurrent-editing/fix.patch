@@ -1,0 +1,97 @@
+diff --git a/frontend/src/hooks/use-workspace.ts b/frontend/src/hooks/use-workspace.ts
+index 843efe135e3ce6a97020286b388f92b4db8270e8..8a5b79e9911c5b898427b4eb83ea8615eb117465 100644
+--- a/frontend/src/hooks/use-workspace.ts
++++ b/frontend/src/hooks/use-workspace.ts
+@@ -4,11 +4,13 @@ import { useComments } from "./use-comments";
+ import { issueService } from "../services/issue.service";
+ import { formatService } from "../services/format.service";
+ import type { Issue } from "../interfaces/issue.interface";
++import type { IssueDraft } from "../interfaces/issue-draft.interface";
+ export function useWorkspace() {
+   const list = useIssueList(),
+     selected = ref<Issue | null>(null),
+     creating = ref(false),
+-    editing = ref(false),
++    editStart = ref<IssueDraft | null>(null),
++    editing = computed(() => editStart.value !== null),
+     saving = ref(false),
+     opening = ref(false),
+     detailError = ref(""),
+@@ -53,7 +55,7 @@ export function useWorkspace() {
+     selectionVersion++;
+     selected.value = null;
+     creating.value = false;
+-    editing.value = false;
++    editStart.value = null;
+     opening.value = false;
+     detailError.value = "";
+   }
+@@ -82,12 +84,13 @@ export function useWorkspace() {
+   }
+   function edit() {
+     if (!selected.value) return;
+-    Object.assign(draft, issueService.draft(selected.value));
+-    editing.value = true;
++    editStart.value = issueService.draft(selected.value);
++    Object.assign(draft, editStart.value);
+     detailError.value = "";
+   }
+   function cancelEdit() {
+-    editing.value = false;
++    if (editStart.value) Object.assign(draft, editStart.value);
++    editStart.value = null;
+     detailError.value = "";
+   }
+   function notify(message: string) {
+@@ -101,12 +104,19 @@ export function useWorkspace() {
+     if (detailError.value) return;
+     saving.value = true;
+     try {
+-      const issue = creating.value
+-        ? await issueService.create(draft)
+-        : await issueService.update(selected.value!.id, draft);
++      let issue: Issue;
++      if (creating.value) {
++        issue = await issueService.create(draft);
++      } else {
++        if (!selected.value || !editStart.value) return;
++        const changes = issueService.changes(editStart.value, draft);
++        if (Object.keys(changes).length === 0) return cancelEdit();
++        issue = await issueService.update(selected.value.id, changes);
++      }
+       selected.value = issue;
++      Object.assign(draft, issueService.draft(issue));
+       creating.value = false;
+-      editing.value = false;
++      editStart.value = null;
+       notify("Заявку збережено");
+       await list.refresh();
+     } catch (e) {
+diff --git a/frontend/src/services/issue.service.ts b/frontend/src/services/issue.service.ts
+index b40c74612749efd4da3c19806fa1ccbbd905d620..016e040d7d50fef4bd52d027d828ea1438a16f1a 100644
+--- a/frontend/src/services/issue.service.ts
++++ b/frontend/src/services/issue.service.ts
+@@ -36,10 +36,21 @@ export const issueService = {
+         priority: draft.priority,
+       }),
+     }),
+-  update: (id: number, draft: IssueDraft) =>
++  changes(original: IssueDraft, draft: IssueDraft): Partial<IssueDraft> {
++    const changes: Partial<IssueDraft> = {};
++    const title = draft.title.trim();
++    if (title !== original.title) changes.title = title;
++    if (draft.description !== original.description)
++      changes.description = draft.description;
++    if (draft.priority !== original.priority) changes.priority = draft.priority;
++    if (draft.assignee_id !== original.assignee_id)
++      changes.assignee_id = draft.assignee_id;
++    return changes;
++  },
++  update: (id: number, changes: Partial<IssueDraft>) =>
+     httpService.request<Issue>(`/issues/${id}`, {
+       method: "PATCH",
+-      body: JSON.stringify(draft),
++      body: JSON.stringify(changes),
+     }),
+   status: (id: number, status: Issue["status"]) =>
+     httpService.request<Issue>(`/issues/${id}/status`, {

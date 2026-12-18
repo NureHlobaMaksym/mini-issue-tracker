@@ -1,0 +1,15 @@
+UTC 2026-12-17T18:54:11.427+00:00
+Working directory: <TEMP>\nest
+$ docker exec lr3-nest-8tavvd5z npm ci --no-audit --no-fund --fetch-retries=2
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 276 packages in 37s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+
+Exit code: 0
+UTC 2026-12-17T18:54:49.282+00:00

@@ -9,7 +9,7 @@
           icon="Search"
           placeholder="Пошук проєктів"
           aria-label="Пошук проєктів"
-          :maxlength="limits.search"
+          :search-limit="limits.search"
           class="search-field"
         /><AppButton icon="Plus" @click="model.create">Новий проєкт</AppButton>
       </div>

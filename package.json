@@ -4,17 +4,21 @@
   "version": "1.0.0",
   "workspaces": [
     "backend",
-    "frontend"
+    "frontend",
+    "e2e"
   ],
   "scripts": {
     "dev": "npm run dev --workspace frontend",
-    "build": "npm run build --workspaces",
+    "build": "npm run build --workspaces --if-present",
     "check": "npm run check --workspaces",
-    "lint": "eslint backend frontend --max-warnings 0",
-    "test": "npm test --workspace backend",
+    "lint": "eslint backend frontend e2e scripts --max-warnings 0",
+    "test": "npm run test:all",
     "predev": "node scripts/ensure-env.mjs",
     "setup:env": "node scripts/ensure-env.mjs",
-    "pretest": "node scripts/ensure-env.mjs"
+    "test:all": "npm run test:backend && npm run test:e2e",
+    "test:backend": "npm test --workspace backend",
+    "test:e2e": "npm run build && node scripts/e2e.mjs",
+    "coverage:backend": "npm run coverage --workspace backend"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -22,6 +26,7 @@
     "eslint-plugin-vue": "^10.6.2",
     "prettier": "^3.10.2",
     "typescript-eslint": "^8.48.1",
-    "vue-eslint-parser": "^10.2.0"
+    "vue-eslint-parser": "^10.2.0",
+    "globals": "14.0.0"
   }
 }

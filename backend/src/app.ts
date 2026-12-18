@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import { registerDocs } from "./docs/swagger.js";
 import "./shared/interfaces/request-context.interface.js";
 import { NestFactory } from "@nestjs/core";
 import {
@@ -24,6 +25,10 @@ export async function createApp(
     { logger: false },
   );
   nest.useGlobalFilters(new ApiExceptionFilter());
+  registerDocs(
+    nest.getHttpAdapter().getInstance(),
+    settings.values.SESSION_COOKIE,
+  );
   await nest.init();
   const instance = nest.getHttpAdapter().getInstance();
   await instance.ready();

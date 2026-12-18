@@ -1,0 +1,47 @@
+UTC 2026-12-17T18:58:33.174+00:00
+Working directory: <TEMP>\nest
+$ docker exec lr3-nest-8tavvd5z-fixed npm test
+
+> mini-issue-tracker@1.0.0 pretest
+> node scripts/ensure-env.mjs
+
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ valid comments preserve text, order, strict author and length (359.149561ms)
+✔ missing issue, CLOSED allows comments (76.213471ms)
+✔ equal comment timestamps preserve id order and exact whitespace (63.990638ms)
+✔ minimal creation trims title and sets defaults (327.604715ms)
+✔ Unicode title boundary 2 (67.914376ms)
+✔ Unicode title boundary 3 (57.210921ms)
+✔ Unicode title boundary 120 (50.428496ms)
+✔ Unicode title boundary 121 (68.203666ms)
+✔ list and details, missing and invalid IDs (62.767118ms)
+✔ separate filters, AND, empty and invalid query (70.360864ms)
+✔ partial update, strict null and atomic validation (77.3508ms)
+✔ assign, reassign, preserve omission and unassign (49.27494ms)
+✔ complete status matrix and CLOSED editing (121.011643ms)
+✔ file persistence, idempotent init and failed PATCH across restart (78.802094ms)
+✔ forbidden properties, invalid JSON and validation precedence (56.443869ms)
+✔ Client pages: stable offsets, totals and literal search (118.012286ms)
+✔ creation validates description boundaries without storing rejected requests (62.724382ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (89.142714ms)
+✔ empty description clears only the description (39.499447ms)
+✔ invalid status bodies leave the entire issue unchanged (55.615502ms)
+✔ invalid creation priority stores no issue across restart (59.290876ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2746.355356
+
+Exit code: 0
+UTC 2026-12-17T18:58:36.912+00:00

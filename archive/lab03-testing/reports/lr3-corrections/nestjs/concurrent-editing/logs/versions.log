@@ -1,0 +1,23 @@
+UTC 2026-12-17T18:54:58.951+00:00
+Working directory: <TEMP>\nest
+$ docker exec lr3-nest-8tavvd5z node -e "const fs=require('node:fs');const lock=require('./package-lock.json').packages;console.log(process.platform,process.arch,process.version);for(const n of ['@nestjs/core','@nestjs/common','@nestjs/typeorm','@nestjs/platform-fastify','typeorm','better-sqlite3','fastify','vue','vite','tsx','typescript','eslint','vue-tsc','../backend/node_modules/typescript','../frontend/node_modules/typescript']){const k=require('node:path').join('node_modules',n); const v=JSON.parse(fs.readFileSync(k+'/package.json')).version; if(v!==lock[k].version)throw new Error(k); console.log(k,v)}const db=require('better-sqlite3')(':memory:'); console.log('SQLite',db.prepare('SELECT sqlite_version() AS v').get().v);db.close()"
+linux x64 v24.12.0
+node_modules/@nestjs/core 12.6.3
+node_modules/@nestjs/common 12.6.3
+node_modules/@nestjs/typeorm 12.0.3
+node_modules/@nestjs/platform-fastify 12.6.3
+node_modules/typeorm 1.1.4
+node_modules/better-sqlite3 13.2.0
+node_modules/fastify 5.12.8
+node_modules/vue 3.5.47
+node_modules/vite 7.3.8
+node_modules/tsx 4.23.15
+node_modules/typescript 6.0.3
+node_modules/eslint 9.39.5
+node_modules/vue-tsc 3.4.1
+backend/node_modules/typescript 5.9.3
+frontend/node_modules/typescript 5.9.3
+SQLite 3.54.1
+
+Exit code: 0
+UTC 2026-12-17T18:55:00.043+00:00

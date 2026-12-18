@@ -1,0 +1,18 @@
+2026-12-17T18:34:50.209+00:00
+Local isolated archive, lab03-verified^{commit} = 1874968560d755b503c2ea0b2582f063c41bf586
+<TEMP> under system TEMP, commands in <TEMP>/copy except archive.
+project> git -c core.autocrlf=false archive --format=tar --output <TEMP>\base.tar lab03-verified backend frontend package.json package-lock.json eslint.config.mjs
+Exit code: 0
+$ tar.exe -xf ../base.tar
+Exit code: 0
+Copied frontend/tests-corrections directory and fix.patch, SHA-256 23d7baf74ca41f0ea0838f740cf2426765654b1fb7a3b15c2647f80c9afb3863
+ORIGINAL: 101 files checked. Test files, launcher and patch match working copies. All match Git.
+ORIGINAL: 101 files checked. Test files, launcher and patch match working copies. All match Git.
+$ git -c core.autocrlf=false apply --no-index --check fix.patch
+Exit code: 0
+$ git -c core.autocrlf=false apply --no-index fix.patch
+Exit code: 0
+PATCHED: 101 files checked. Test files, launcher and patch match working copies. Both patched files match LF-normalized working tree. All others match Git.
+PATCHED: 101 files checked. Test files, launcher and patch match working copies. Both patched files match LF-normalized working tree. All others match Git.
+FAIL (stored fields) -> exact fix.patch -> PASS.
+Temporary export removed. UTC 2026-12-17T18:35:28.571+00:00

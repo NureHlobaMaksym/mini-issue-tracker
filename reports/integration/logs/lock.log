@@ -1,0 +1,5 @@
+$ npm.cmd install --package-lock-only --ignore-scripts --no-fund --no-audit --fetch-retries=2
+
+up to date in 9s
+
+exit=0

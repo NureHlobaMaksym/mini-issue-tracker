@@ -1,0 +1,14 @@
+diff --git a/backend/src/modules/issues/issue.repository.ts b/backend/src/modules/issues/issue.repository.ts
+index 551b993c44b048969ffcf9032e2f045fa191734e..28f59b86f561c38cdae6d99cb7762af947c5833e 100644
+--- a/backend/src/modules/issues/issue.repository.ts
++++ b/backend/src/modules/issues/issue.repository.ts
+@@ -26,6 +26,9 @@
+     return this.find(Number(result.lastInsertRowid))!;
+   }
+   update(id: number, data: UpdateIssue): Issue {
++    if (data.priority !== undefined && Object.keys(data).length === 1) {
++      return { ...this.find(id)!, priority: data.priority };
++    }
+     // Keys are whitelisted rather than interpolated from the request.
+     const keys = (
+       ["title", "description", "priority", "assignee_id"] as const

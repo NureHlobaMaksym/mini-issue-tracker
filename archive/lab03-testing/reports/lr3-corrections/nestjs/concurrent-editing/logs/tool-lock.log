@@ -1,0 +1,11 @@
+UTC 2026-12-17T18:53:42.624+00:00
+Working directory: <TEMP>\tools
+$ npm.cmd install --package-lock-only --ignore-scripts --no-fund --no-audit --prefer-offline
+npm error code ETARGET
+npm error notarget No matching version found for @types/node@24.19.5.
+npm error notarget In most cases you or one of your dependencies are requesting
+npm error notarget a package version that doesn't exist.
+npm error A complete log of this run can be found in: <PROFILE>\AppData\Local\npm-cache\_logs\2026-12-17T18_53_42_934Z-debug-0.log
+
+Exit code: 1
+UTC 2026-12-17T18:53:43.991+00:00

@@ -1,0 +1,31 @@
+UTC 2026-12-17T18:58:49.553+00:00
+Working directory: <TEMP>\nest
+$ docker exec lr3-nest-8tavvd5z-fixed npm run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> backend@1.0.0 build
+> tsc
+
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-REY54nmk.js   150.76 kB │ gzip: 51.40 kB
+✓ built in 1.56s
+
+Exit code: 0
+UTC 2026-12-17T18:58:57.555+00:00

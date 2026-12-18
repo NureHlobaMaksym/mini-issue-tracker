@@ -1,0 +1,22 @@
+UTC 2026-12-17T14:09:47.410+00:00
+Working directory: isolated export of 1874968
+$ node --import tsx --test backend/tests-corrections/priority.test.ts
+(node:44788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AC-03-07: priority-only PATCH persists medium -> high -> low (654.2648ms)
+ℹ GET /issues/1 before: {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"medium","assignee_id":2,"created_at":"2026-12-17T14:09:48.651Z"}
+ℹ PATCH /issues/1 priority=high: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T14:09:48.651Z"}
+ℹ GET /issues/1: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T14:09:48.651Z"}
+ℹ PATCH /issues/1 priority=low: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"low","assignee_id":2,"created_at":"2026-12-17T14:09:48.651Z"}
+ℹ GET /issues/1: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"low","assignee_id":2,"created_at":"2026-12-17T14:09:48.651Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1237.2895
+
+Exit code: 0
+UTC 2026-12-17T14:09:48.698+00:00

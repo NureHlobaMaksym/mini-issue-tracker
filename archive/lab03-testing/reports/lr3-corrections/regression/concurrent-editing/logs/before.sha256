@@ -1,0 +1,4 @@
+6ff16f2dac0ed681eabdbb04146558e7ec7837b35465cc7bed7e2fe33ed153b6  frontend/tests-corrections/concurrent-editing.test.ts
+5388fd7b8ed9336eee9cb01e831ddff4680d90345e9da97e521eb97bfaa4b74c  frontend/tests-corrections/workspace.ts
+72e10451f7b6a0495b94a8e4bb0d86ac13939bbcf86ea508ef8875f8e9076640  frontend/src/hooks/use-workspace.ts
+237b6cb3d9b9ee815b668365afa37d483f0e802a800277adcb2ff1b401ae096e  frontend/src/services/issue.service.ts

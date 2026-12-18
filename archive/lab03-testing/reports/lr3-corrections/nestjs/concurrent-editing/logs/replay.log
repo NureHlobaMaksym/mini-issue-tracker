@@ -1,0 +1,455 @@
+UTC 2026-12-17T19:00:47.887+00:00
+Working directory: <TEMP>\control
+$ python <ROOT>\reports\lr3-corrections\nestjs\concurrent-editing\replay.py --repo . --browser "<CHROME>"
+$ git -c core.autocrlf=false archive --format=tar 90910cad0267ac2a63dc4e8c9caf1274a48dd907 backend frontend package.json package-lock.json eslint.config.mjs scripts/ensure-env.mjs .env.example
+Verified test, fixture, configuration, tooling lock and patch.
+$ npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+added 4 packages in 1s
+$ node node_modules/typescript/bin/tsc -p tsconfig.json
+Phase ORIGINAL
+$ docker run --rm -d --log-driver none -p 127.0.0.1::5173 -w /project node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331 sleep infinity
+$ docker cp - d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab:/project
+$ docker port d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab 5173/tcp
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab npm ci --no-audit --no-fund --fetch-retries=2
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 276 packages in 39s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab npm test
+
+> mini-issue-tracker@1.0.0 pretest
+> node scripts/ensure-env.mjs
+
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ valid comments preserve text, order, strict author and length (310.470535ms)
+✔ missing issue, CLOSED allows comments (50.417053ms)
+✔ equal comment timestamps preserve id order and exact whitespace (62.326613ms)
+✔ minimal creation trims title and sets defaults (287.491703ms)
+✔ Unicode title boundary 2 (48.238347ms)
+✔ Unicode title boundary 3 (46.178636ms)
+✔ Unicode title boundary 120 (40.531685ms)
+✔ Unicode title boundary 121 (49.58132ms)
+✔ list and details, missing and invalid IDs (42.628004ms)
+✔ separate filters, AND, empty and invalid query (49.450948ms)
+✔ partial update, strict null and atomic validation (53.653284ms)
+✔ assign, reassign, preserve omission and unassign (40.768103ms)
+✔ complete status matrix and CLOSED editing (84.699985ms)
+✔ file persistence, idempotent init and failed PATCH across restart (70.61691ms)
+✔ forbidden properties, invalid JSON and validation precedence (40.132749ms)
+✔ Client pages: stable offsets, totals and literal search (67.369826ms)
+✔ creation validates description boundaries without storing rejected requests (40.493992ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (54.75835ms)
+✔ empty description clears only the description (32.26966ms)
+✔ invalid status bodies leave the entire issue unchanged (37.674397ms)
+✔ invalid creation priority stores no issue across restart (45.118301ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2143.081374
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab npm run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab npm run lint
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab npm run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> backend@1.0.0 build
+> tsc
+
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-B008z2wB.js   150.43 kB │ gzip: 51.30 kB
+✓ built in 1.54s
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab mkdir frontend/lr3-tests
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\concurrent.test.ts d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab:/project/frontend/lr3-tests/concurrent.test.ts
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\editing.test.ts d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab:/project/frontend/lr3-tests/editing.test.ts
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\fixture.ts d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab:/project/frontend/lr3-tests/fixture.ts
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab node node_modules/eslint/bin/eslint.js frontend/lr3-tests --max-warnings 0
+$ docker exec d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab test ! -e /tmp/lr3-synthetic.db
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3000 -e DATABASE_PATH=/tmp/lr3-synthetic.db -e ALLOWED_ORIGINS=http://127.0.0.1:52345 d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab node backend/dist/server.js
+$ docker exec -d -e API_TARGET=http://127.0.0.1:3000 d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab node node_modules/vite/bin/vite.js preview frontend --host 0.0.0.0 --port 5173 --strictPort
+Frontend 200. Anonymous /api/auth/me 401.
+$ node --test --test-concurrency=1 --test-reporter=spec concurrent.test.ts
+✖ P1 NestJS: the owner's title and the invited member's description both persist (3230.5084ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:02:00.586Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:02:00.586Z"}
+ℹ B PATCH /api/issues/1 {"title":"Original title","description":"Description from B"} → 200 {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:02:00.586Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:02:00.586Z"}
+ℹ A PATCH /api/issues/1 {"title":"Title from A","description":"Initial description"} → 200 {"id":1,"display_number":1,"title":"Title from A","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:02:00.586Z"}
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-17T19:02:00.586Z","display_number":1,"status":"OPEN"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:02:00.586Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3617.8078
+
+✖ failing tests:
+
+test at concurrent.test.ts:5:1
+✖ P1 NestJS: the owner's title and the invited member's description both persist (3230.5084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      assignee_id: null,
+      created_at: '2026-12-17T19:02:00.586Z',
+  +   description: 'Initial description',
+  -   description: 'Description from B',
+      display_number: 1,
+      id: 1,
+      priority: 'medium',
+      status: 'OPEN',
+      title: 'Title from A'
+
+      at TestContext.<anonymous> (file:///<PROFILE>/AppData/Local/Temp/lr3-browser-64uwucpi/concurrent.test.ts:29:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 1, display_number: 1, title: 'Title from A', description: 'Initial description', status: 'OPEN', priority: 'medium', assignee_id: null, created_at: '2026-12-17T19:02:00.586Z' },
+    expected: { title: 'Title from A', description: 'Description from B', priority: 'medium', assignee_id: null, id: 1, created_at: '2026-12-17T19:02:00.586Z', display_number: 1, status: 'OPEN' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+ Browser exit 1
+$ docker rm -f d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab
+d149f43eacf3d4d857e800205235b3c02584effc5d2b95725c6229fab498deab
+Phase FIXED
+$ docker run --rm -d --log-driver none -p 127.0.0.1::5173 -w /project node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331 sleep infinity
+$ docker cp - 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c:/project
+$ docker port 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c 5173/tcp
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c npm ci --no-audit --no-fund --fetch-retries=2
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 276 packages in 27s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\fix.patch 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c:/tmp/fix.patch
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c git apply --no-index --check /tmp/fix.patch
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c git apply --no-index /tmp/fix.patch
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c sha256sum frontend/src/hooks/use-workspace.ts
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c npm test
+
+> mini-issue-tracker@1.0.0 pretest
+> node scripts/ensure-env.mjs
+
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ valid comments preserve text, order, strict author and length (311.265706ms)
+✔ missing issue, CLOSED allows comments (60.13266ms)
+✔ equal comment timestamps preserve id order and exact whitespace (57.134801ms)
+✔ minimal creation trims title and sets defaults (279.979972ms)
+✔ Unicode title boundary 2 (56.599949ms)
+✔ Unicode title boundary 3 (54.385177ms)
+✔ Unicode title boundary 120 (47.821871ms)
+✔ Unicode title boundary 121 (45.492098ms)
+✔ list and details, missing and invalid IDs (47.895207ms)
+✔ separate filters, AND, empty and invalid query (51.280882ms)
+✔ partial update, strict null and atomic validation (59.053275ms)
+✔ assign, reassign, preserve omission and unassign (47.756267ms)
+✔ complete status matrix and CLOSED editing (94.677007ms)
+✔ file persistence, idempotent init and failed PATCH across restart (55.338303ms)
+✔ forbidden properties, invalid JSON and validation precedence (40.968836ms)
+✔ Client pages: stable offsets, totals and literal search (74.606117ms)
+✔ creation validates description boundaries without storing rejected requests (44.769278ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (59.901811ms)
+✔ empty description clears only the description (35.308114ms)
+✔ invalid status bodies leave the entire issue unchanged (39.768846ms)
+✔ invalid creation priority stores no issue across restart (46.358494ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2377.613069
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c npm run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c npm run lint
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c npm run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> backend@1.0.0 build
+> tsc
+
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-REY54nmk.js   150.76 kB │ gzip: 51.40 kB
+✓ built in 1.59s
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c mkdir frontend/lr3-tests
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\concurrent.test.ts 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c:/project/frontend/lr3-tests/concurrent.test.ts
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\editing.test.ts 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c:/project/frontend/lr3-tests/editing.test.ts
+$ docker cp <PROFILE>\AppData\Local\Temp\lr3-browser-64uwucpi\fixture.ts 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c:/project/frontend/lr3-tests/fixture.ts
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c node node_modules/eslint/bin/eslint.js frontend/lr3-tests --max-warnings 0
+$ docker exec 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c test ! -e /tmp/lr3-synthetic.db
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3000 -e DATABASE_PATH=/tmp/lr3-synthetic.db -e ALLOWED_ORIGINS=http://127.0.0.1:59554 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c node backend/dist/server.js
+$ docker exec -d -e API_TARGET=http://127.0.0.1:3000 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c node node_modules/vite/bin/vite.js preview frontend --host 0.0.0.0 --port 5173 --strictPort
+Frontend 200. Anonymous /api/auth/me 401.
+$ node --test --test-concurrency=1 --test-reporter=spec concurrent.test.ts editing.test.ts
+✔ P1 NestJS: the owner's title and the invited member's description both persist (4494.5398ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+ℹ B PATCH /api/issues/1 {"description":"Description from B"} → 200 {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+ℹ A PATCH /api/issues/1 {"title":"Title from A"} → 200 {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-17T19:03:06.476Z","display_number":1,"status":"OPEN"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:06.476Z"}
+✔ P1: cancel, no changes, both fields and clearing the description (5416.59ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=5
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=6
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/3 → 404
+ℹ A POST /api/projects/3/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/3 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/3 → 200
+ℹ Two distinct contexts, project_id=3, owner=5, member=6
+ℹ A POST /api/projects/3/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ A GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ PATCH requests after cancel, unmodified and reverted forms: 0
+ℹ A PATCH /api/issues/2 {"title":"Two edits","description":"  Keep spaces  "} → 200 {"id":2,"display_number":1,"title":"Two edits","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Two edits","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ A PATCH /api/issues/2 {"description":""} → 200 {"id":2,"display_number":1,"title":"Two edits","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Two edits","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ A PATCH /api/issues/2 {"title":"New title"} → 200 {"id":2,"display_number":1,"title":"New title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"New title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ A PATCH /api/issues/2 {"description":"New description"} → 200 {"id":2,"display_number":1,"title":"New title","description":"New description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"New title","description":"New description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:10.770Z"}
+✔ P1: reopening IN_PROGRESS, CLOSED editing and separate assignee/priority updates (3576.5926ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=7
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=8
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/4 → 404
+ℹ A POST /api/projects/4/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/4 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/4 → 200
+ℹ Two distinct contexts, project_id=4, owner=7, member=8
+ℹ A POST /api/projects/4/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status IN_PROGRESS
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"IN_PROGRESS","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status OPEN
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status CLOSED
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3 {"title":"Updated while closed"} → 200 {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3 {"assignee_id":8} → 200
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":8,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3 {"priority":"high"} → 200
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ A PATCH /api/issues/3 {"description":"Still closed"} → 200 {"id":3,"display_number":1,"title":"Updated while closed","description":"Still closed","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Still closed","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-17T19:03:16.298Z"}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14205.392
+ Browser exit 0
+$ docker rm -f 8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c
+8cdba6b94b668ab57296116db6eec1587cabfd5b709412fcff1d343e958b139c
+Verified both 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+
+Exit code: 0
+UTC 2026-12-17T19:03:21.026+00:00

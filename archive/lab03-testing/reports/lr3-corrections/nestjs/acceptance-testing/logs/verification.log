@@ -1,0 +1,348 @@
+UTC 2026-12-17T20:37:05.669+00:00
+$ python -u replay.py --repo <CLONE> --browser <CHROME>
+$ git -c core.autocrlf=false archive --format=tar 90910cad0267ac2a63dc4e8c9caf1274a48dd907 backend frontend package.json package-lock.json eslint.config.mjs scripts/ensure-env.mjs .env.example
+Verified test, fixture, configuration, tooling lock and patch.
+$ npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+added 4 packages in 1s
+Exit 0
+$ node node_modules/typescript/bin/tsc -p tsconfig.json
+
+Exit 0
+$ docker run --rm -d --log-driver none -p 127.0.0.1::5173 -w /project node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331 sleep infinity
+$ docker cp - <CID>:/project
+$ docker cp <TOOLS>\fix.patch <CID>:/project/fix.patch
+$ docker exec <CID> sha256sum fix.patch
+5a20bfcafb18741e7638b55b07fd14388a7eeb30bae7946a530e769726f416a2 fix.patch
+$ docker exec <CID> git apply --no-index --check fix.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index fix.patch
+
+Exit 0
+$ docker exec <CID> sha256sum frontend/src/hooks/use-workspace.ts
+d612ce77971ccaf44606afba35f7a75902690892f14cc6ce3582317b8afdb801 frontend/src/hooks/use-workspace.ts
+$ docker exec <CID> node --version
+v24.12.0
+Exit 0
+$ docker exec <CID> npm --version
+11.6.2
+Exit 0
+$ docker exec <CID> npm ci --no-audit --no-fund --fetch-retries=2
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 276 packages in 29s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+Exit 0
+$ docker exec <CID> npm test
+
+> mini-issue-tracker@1.0.0 pretest
+> node scripts/ensure-env.mjs
+
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ valid comments preserve text, order, strict author and length (329.546324ms)
+✔ missing issue, CLOSED allows comments (68.243053ms)
+✔ equal comment timestamps preserve id order and exact whitespace (73.00904ms)
+✔ minimal creation trims title and sets defaults (298.901399ms)
+✔ Unicode title boundary 2 (54.775856ms)
+✔ Unicode title boundary 3 (53.267322ms)
+✔ Unicode title boundary 120 (54.445583ms)
+✔ Unicode title boundary 121 (52.819141ms)
+✔ list and details, missing and invalid IDs (48.685563ms)
+✔ separate filters, AND, empty and invalid query (58.831353ms)
+✔ partial update, strict null and atomic validation (63.271358ms)
+✔ assign, reassign, preserve omission and unassign (52.348541ms)
+✔ complete status matrix and CLOSED editing (84.22591ms)
+✔ file persistence, idempotent init and failed PATCH across restart (64.634529ms)
+✔ forbidden properties, invalid JSON and validation precedence (47.907757ms)
+✔ Client pages: stable offsets, totals and literal search (106.197377ms)
+✔ creation validates description boundaries without storing rejected requests (50.884741ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (47.001693ms)
+✔ empty description clears only the description (45.999872ms)
+✔ invalid status bodies leave the entire issue unchanged (49.731222ms)
+✔ invalid creation priority stores no issue across restart (63.5577ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2527.124456
+Exit 0
+$ docker exec <CID> mkdir backend/tests-acceptance frontend/lr3-tests
+
+Exit 0
+$ docker cp <KIT>\tests-acceptance\fixture.ts <CID>:/project/backend/tests-acceptance/fixture.ts
+$ docker exec <CID> sha256sum backend/tests-acceptance/fixture.ts
+1bec193730db05b4bfb504d4214149f247ec231f5e5af2bf3b75d817745f0393 backend/tests-acceptance/fixture.ts
+$ docker cp <KIT>\tests-acceptance\functional.test.ts <CID>:/project/backend/tests-acceptance/functional.test.ts
+$ docker exec <CID> sha256sum backend/tests-acceptance/functional.test.ts
+e30e5779292cf66b0d47afadf35320b097ac15e659e70a085c2cb7d7ac5a059d backend/tests-acceptance/functional.test.ts
+$ docker cp <KIT>\tests-acceptance\access.test.ts <CID>:/project/backend/tests-acceptance/access.test.ts
+$ docker exec <CID> sha256sum backend/tests-acceptance/access.test.ts
+8432c5a639cbe777c6bd56047b7babf5d04c7cdfb122574886f8c51e263e1e5e backend/tests-acceptance/access.test.ts
+$ docker cp <KIT>\tests-acceptance\tsconfig.json <CID>:/project/backend/tests-acceptance/tsconfig.json
+$ docker exec <CID> sha256sum backend/tests-acceptance/tsconfig.json
+1e4d93af22d9d524bcb89107f26c066a35b37bfbf8a24bcd67b646eb586b4fca backend/tests-acceptance/tsconfig.json
+$ docker cp <TOOLS>\concurrent.test.ts <CID>:/project/frontend/lr3-tests/concurrent.test.ts
+$ docker exec <CID> sha256sum frontend/lr3-tests/concurrent.test.ts
+64da971b513502ef4416592c9121748612ec29dd3bd98bbec84d40d5529d5a80 frontend/lr3-tests/concurrent.test.ts
+$ docker cp <TOOLS>\editing.test.ts <CID>:/project/frontend/lr3-tests/editing.test.ts
+$ docker exec <CID> sha256sum frontend/lr3-tests/editing.test.ts
+54a8c60abc2605887d025950b560e75a294946d7d77d0cff1c18e9be424a49c6 frontend/lr3-tests/editing.test.ts
+$ docker cp <TOOLS>\fixture.ts <CID>:/project/frontend/lr3-tests/fixture.ts
+$ docker exec <CID> sha256sum frontend/lr3-tests/fixture.ts
+14b1978f1cd8033d6c86d074f6147814c5930298f94c343e36cf71c69f435a7c frontend/lr3-tests/fixture.ts
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-acceptance/functional.test.ts
+✔ F1 AC-03-07 | OPEN, priority alone, full PATCH and GET twice (342.99951ms)
+ℹ medium -> high -> low. HTTP 200 on both PATCH and GET. All seven other fields preserved.
+✔ F2 OPEN | assign, reassign, preserve on rename, reject non-member, clear (238.231344ms)
+✔ F3 CLOSED | editable, reassignable, commentable, terminal (162.43175ms)
+ℹ CLOSED owner -> member -> null saved. Repeat 200, both exit attempts 409. Issue and comment unchanged.
+✔ F4 T13 AC-07-03 | baseline BEFORE mixed PATCH, immediate read and SQLite restart (177.530927ms)
+ℹ 422 validation_error body.priority. Full issue, comments and project users equal before, after and after restart.
+✔ F5 AC-02-03/05 | issue path ID on seven routes, errors and state (220.173859ms)
+ℹ 7 routes. Missing 1 and 9007199254740991 -> 404. Eight invalid forms incl. 9007199254740992 -> 422 path.id. Existing 1 and 01 resolved.
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2003.718118
+Exit 0
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-acceptance/access.test.ts
+✔ S1 | login errors, real session, logout and replay of retired cookie (505.443552ms)
+ℹ Login errors 401, login and logout 200, old session 401 on identity, project and write. Registration session still valid.
+✔ S2 | guest and outsider cannot read or change private project, issue or comments (455.246933ms)
+ℹ 19 protected operations per identity. Guest 401, outsider 404, forged author 403. Owner read-back unchanged.
+✔ S3 | owner invitation, public preview, authenticated acceptance, single use and role limits (304.042679ms)
+ℹ Preview 200, unauthenticated acceptance 401, acceptance 200, reuse 410. Member writes allowed, owner actions 403, owner removal 409.
+✔ S4 | invite at registration, per-project membership and loss of access after removal (150.445409ms)
+ℹ Unshared project 404. Removal 200, assignee cleared, comment preserved. Valid session, direct project and issue access revoked.
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2261.839891
+Exit 0
+$ docker exec <CID> npm run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+Exit 0
+$ docker exec <CID> node backend/node_modules/typescript/bin/tsc -p backend/tests-acceptance/tsconfig.json
+
+Exit 0
+$ docker exec <CID> npm run lint
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+Exit 0
+$ docker exec <CID> npm run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> backend@1.0.0 build
+> tsc
+
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-REY54nmk.js   150.76 kB │ gzip: 51.40 kB
+✓ built in 1.64s
+Exit 0
+$ docker port <CID> 5173/tcp
+$ docker exec <CID> test ! -e /tmp/lr3-synthetic.db
+
+Exit 0
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3000 -e DATABASE_PATH=/tmp/lr3-synthetic.db -e ALLOWED_ORIGINS=http://127.0.0.1:55459 <CID> node backend/dist/server.js
+$ docker exec -d -e API_TARGET=http://127.0.0.1:3000 <CID> node node_modules/vite/bin/vite.js preview frontend --host 0.0.0.0 --port 5173 --strictPort
+Frontend 200. Anonymous /api/auth/me 401.
+$ node --test --test-concurrency=1 --test-reporter=spec concurrent.test.ts editing.test.ts
+✔ P1 NestJS: the owner's title and the invited member's description both persist (3082.6143ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+ℹ B PATCH /api/issues/1 {"description":"Description from B"} → 200 {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+ℹ A PATCH /api/issues/1 {"title":"Title from A"} → 200 {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-17T20:38:33.488Z","display_number":1,"status":"OPEN"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:33.488Z"}
+✔ P1: cancel, no changes, both fields and clearing the description (5144.2952ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=5
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=6
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/3 → 404
+ℹ A POST /api/projects/3/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/3 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/3 → 200
+ℹ Two distinct contexts, project_id=3, owner=5, member=6
+ℹ A POST /api/projects/3/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ A GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ PATCH requests after cancel, unmodified and reverted forms: 0
+ℹ A PATCH /api/issues/2 {"title":"Two edits","description":"  Keep spaces  "} → 200 {"id":2,"display_number":1,"title":"Two edits","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Two edits","description":"  Keep spaces  ","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ A PATCH /api/issues/2 {"description":""} → 200 {"id":2,"display_number":1,"title":"Two edits","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"Two edits","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ A PATCH /api/issues/2 {"title":"New title"} → 200 {"id":2,"display_number":1,"title":"New title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"New title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ A PATCH /api/issues/2 {"description":"New description"} → 200 {"id":2,"display_number":1,"title":"New title","description":"New description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+ℹ B GET /api/issues/2 → 200
+ℹ Read issue {"id":2,"display_number":1,"title":"New title","description":"New description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:36.868Z"}
+✔ P1: reopening IN_PROGRESS, CLOSED editing and separate assignee/priority updates (3154.5731ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=7
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=8
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/4 → 404
+ℹ A POST /api/projects/4/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/4 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/4 → 200
+ℹ Two distinct contexts, project_id=4, owner=7, member=8
+ℹ A POST /api/projects/4/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status IN_PROGRESS
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"IN_PROGRESS","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status OPEN
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3/status → 200
+ℹ Requested status CLOSED
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Original title","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3 {"title":"Updated while closed"} → 200 {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":null,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3 {"assignee_id":8} → 200
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"medium","assignee_id":8,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3 {"priority":"high"} → 200
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Initial description","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ A PATCH /api/issues/3 {"description":"Still closed"} → 200 {"id":3,"display_number":1,"title":"Updated while closed","description":"Still closed","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ B GET /api/issues/3 → 200
+ℹ Read issue {"id":3,"display_number":1,"title":"Updated while closed","description":"Still closed","status":"CLOSED","priority":"high","assignee_id":8,"created_at":"2026-12-17T20:38:41.941Z"}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12347.4237
+ Browser exit 0
+$ docker rm -f <CID>
+<CID>
+Verified 90910cad0267ac2a63dc4e8c9caf1274a48dd907 + stage 3 + acceptance tests
+
+Exit 0
+UTC 2026-12-17T20:38:46.130+00:00

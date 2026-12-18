@@ -1,0 +1,25 @@
+--- reports/lr3/t-ai-draft.txt (TypeScript)
++++ backend/tests/lr3-ai.test.ts
+@@ -169,12 +169,21 @@
+ test("AI-06: Save button and O'Brien survive POST and GET exactly", async (t) => {
+   const { app } = await context(t);
+   const ids = new Set<number>();
+   for (const title of ["Save button", "O'Brien"]) {
+-    const issue = await postIssue(app, { title });
++    const response = await app.inject({
++      method: "POST",
++      url: "/issues",
++      payload: { title },
++    });
++    assert.equal(response.statusCode, 201, title);
++    const issue = response.json() as Issue;
++    assert.ok(Number.isInteger(issue.id) && issue.id > 0);
+     ids.add(issue.id);
++
+     const stored = await getIssue(app, issue.id);
+     assert.equal(stored.title, title);
++    assert.equal(issue.title, title);
+     assert.deepEqual(stored, issue);
+   }
+   assert.equal(ids.size, 2);
+ });

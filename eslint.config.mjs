@@ -1,10 +1,19 @@
+import globals from "globals";
 import js from "@eslint/js";
 import ts from "typescript-eslint";
 import vue from "eslint-plugin-vue";
 export default ts.config(
-  { ignores: ["**/dist/**", "**/node_modules/**"] },
+  { ignores: ["**/dist/**", "**/node_modules/**", "**/coverage/**", "archive/**"] },
   js.configs.recommended,
   ...ts.configs.recommended,
+  {
+    files: ["**/*.mjs", "**/*.cjs"],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["e2e/storage.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
   ...vue.configs["flat/recommended"],
   {
     files: ["**/*.vue"],

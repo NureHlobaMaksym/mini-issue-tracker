@@ -1,0 +1,19 @@
+$ docker run --rm lr3integrationtg49vto6-test npm run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json && tsc -p tests-acceptance && tsc -p tests-remaining
+
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+
+
+> check
+> tsc -p tsconfig.json
+
+
+exit=0

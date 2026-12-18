@@ -1,0 +1,12 @@
+diff --git a/README.md b/README.md
+index 64a4712a979a4cdf6bebb1566f09743732974466..cc64f4ba3a8a92dd4f6143ce0179e8258876bba9 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # Mini Issue Tracker
+ 
++For the integrated LR3 version, see the [current architecture, API and test guide](docs/lr3-current.md). The original LR1 documents describe the historical specification.
++
+ A project and issue tracker with account registration, invitations, member management, a drag-and-drop board, assignment and comments.
+ 
+ Built with NestJS, TypeORM, SQLite, Vue 3 and TypeScript. Requires Node.js 24+ and Docker Compose.

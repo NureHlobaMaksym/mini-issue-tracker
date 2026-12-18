@@ -1,0 +1,20 @@
+Branch = lab03-m3-fixed
+HEAD = bd4c77cf0c49df489782819b48cd8d5a549cad93
+Target git blob = 551b993c44b048969ffcf9032e2f045fa191734e
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m3-fixed
+cwd = .
+command = npm.cmd run lint
+UTC start = 2026-12-14T23:54:01.511Z
+Tests: SHA-256, LF and Git blobs verified before run. Isolated TEMP and TMP = m3-lint-es9s39ak
+--- stdout + stderr ---
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+
+
+--- end ---
+exit = 0
+wall_ms = 3610.6789
+UTC end = 2026-12-14T23:54:05.122Z
+Test and target files verified after run. Remaining temporary SQLite directories = 0

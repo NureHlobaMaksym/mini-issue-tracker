@@ -1,0 +1,10 @@
+UTC 2026-12-17T18:27:13.554+00:00
+Working directory: isolated export of 1874968
+$ npm.cmd ci --no-audit --no-fund
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 250 packages in 9s
+
+Exit code: 0
+UTC 2026-12-17T18:27:22.946+00:00

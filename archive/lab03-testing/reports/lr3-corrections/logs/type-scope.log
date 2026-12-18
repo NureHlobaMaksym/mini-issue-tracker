@@ -1,0 +1,45 @@
+UTC 2026-12-17T14:10:23.164+00:00
+Working directory: project root
+$ node backend/node_modules/typescript/bin/tsc -p backend/tsconfig.corrections.json --showConfig
+{
+    "compilerOptions": {
+        "target": "es2023",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "outDir": "./dist",
+        "rootDir": "./",
+        "noUncheckedIndexedAccess": true,
+        "noEmit": true,
+        "moduleDetection": "force",
+        "allowSyntheticDefaultImports": true,
+        "resolvePackageJsonExports": true,
+        "resolvePackageJsonImports": true,
+        "resolveJsonModule": true,
+        "useDefineForClassFields": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strictBindCallApply": true,
+        "strictPropertyInitialization": true,
+        "strictBuiltinIteratorReturn": true,
+        "alwaysStrict": true,
+        "useUnknownInCatchVariables": true
+    },
+    "files": [
+        "./tests-corrections/issue-id.test.ts",
+        "./tests-corrections/priority.test.ts"
+    ],
+    "include": [
+        "tests-corrections/**/*.ts"
+    ],
+    "exclude": [
+        "<ROOT>/backend/dist"
+    ]
+}
+
+Exit code: 0
+UTC 2026-12-17T14:10:23.249+00:00

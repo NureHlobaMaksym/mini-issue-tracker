@@ -1,0 +1,7 @@
+UTC 2026-12-17T18:30:23.758+00:00
+Working directory: project root
+$ node frontend/node_modules/typescript/bin/tsc -p <TOOLS>\tsconfig.json
+frontend/tests-corrections/workspace.ts(4,54): error TS7016: Could not find a declaration file for module 'playwright-core'. '<TOOLS>/node_modules/playwright-core/index.js' implicitly has an 'any' type.
+
+Exit code: 2
+UTC 2026-12-17T18:30:25.365+00:00

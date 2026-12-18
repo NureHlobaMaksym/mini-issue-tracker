@@ -1,0 +1,36 @@
+$ C:\Users\Anna\AppData\Local\Temp\lr3-integration-tg49vto6\r0-verify\node_modules\.bin\tsx.cmd --test --test-name-pattern=AI-06 tests/lr3-ai.test.ts
+(node:11044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ AI-06: Save button and O'Brien survive POST and GET exactly (687.0621ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2161.6352
+
+✖ failing tests:
+
+test at tests\lr3-ai.test.ts:169:1
+✖ AI-06: Save button and O'Brien survive POST and GET exactly (687.0621ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OBrien'
+  - "O'Brien"
+  
+      at TestContext.<anonymous> (C:\Users\Anna\AppData\Local\Temp\lr3-integration-tg49vto6\r0-verify\backend\tests\lr3-ai.test.ts:184:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OBrien',
+    expected: "O'Brien",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+exit=1

@@ -1,0 +1,27 @@
+2026-12-17T18:40:14.607+00:00
+Parsed all 4 PowerShell blocks from reproduce.md using System.Management.Automation.Language.Parser: no parse errors.
+Historical checkout preflight only. No replay.cjs execution.
+project> git clone --no-hardlinks --no-checkout --single-branch --branch lab03-verified . <HISTORY>
+Cloning into '<HISTORY>'...
+done.
+warning: refs/tags/lab03-verified 714a6748cf4aa2774ae45605f3db680c42e020d6 is not a commit!
+Exit code: 0
+<HISTORY>> git -c core.autocrlf=false switch --detach lab03-verified
+HEAD is now at 1874968 docs(lr3): finalize laboratory report
+Exit code: 0
+<HISTORY>> git status --porcelain
+
+Exit code: 0
+<HISTORY>> git rev-parse HEAD
+1874968560d755b503c2ea0b2582f063c41bf586
+Exit code: 0
+<HISTORY>> git rev-parse 6f6007a^{commit}
+6f6007a460f350b74d2c0c37f854fd462266d36a
+Exit code: 0
+<HISTORY>> git rev-parse b72512d^{commit}
+b72512dc4ce1beafacfa08e7c57a44940c396a8f
+Exit code: 0
+<HISTORY>> git ls-files scripts/lr3/replay.cjs
+scripts/lr3/replay.cjs
+Exit code: 0
+Temporary clone removed.

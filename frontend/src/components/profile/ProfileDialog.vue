@@ -10,7 +10,6 @@
         v-model="name"
         label="Ім’я"
         autocomplete="name"
-        :maxlength="limits.name.max"
         required
         :disabled="saving"
       /><AppInput

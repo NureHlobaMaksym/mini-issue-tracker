@@ -1,0 +1,84 @@
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:41164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (768.4781ms)
+✔ T12: missing issue, CLOSED allows comments (33.0742ms)
+(node:12340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (749.2879ms)
+✔ T02: Unicode title boundary 2 (31.2092ms)
+✔ T02: Unicode title boundary 3 (27.2951ms)
+✔ T02: Unicode title boundary 120 (26.6274ms)
+✔ T02: Unicode title boundary 121 (26.2965ms)
+✔ T03: list and details, missing and invalid IDs (28.5253ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (32.7681ms)
+✔ T07: partial update, strict null and atomic validation (32.1907ms)
+✔ T08: assign, reassign, preserve omission and unassign (33.4466ms)
+✔ T09–T10: complete status matrix and CLOSED editing (55.8893ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (33.9173ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (21.4655ms)
+✔ Client pages: stable offsets, totals and literal search (47.3133ms)
+(node:13136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (760.5228ms)
+✔ AI-02: two valid filters have an empty intersection (32.4054ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (32.7992ms)
+✔ AI-04: invalid status bodies preserve the entire issue (30.2651ms)
+✔ AI-05: rejected HIGH creates no issue across restart (36.464ms)
+✖ AI-06: Save button and O'Brien survive POST and GET exactly (32.5079ms)
+✔ AI-07: unknown assignee prevents a valid priority change (28.8007ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (34.9663ms)
+(node:45132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (786.476ms)
+✔ S-02: missing issue and field-specific filter errors (28.4592ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (35.3006ms)
+✔ S-04: clearing description preserves every other field (27.3287ms)
+✔ S-05: each self-transition preserves the full stored issue (44.7301ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (35.0199ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (28.5876ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (34.8074ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1872.6583
+
+✖ failing tests:
+
+test at tests\lr3-ai.test.ts:169:1
+✖ AI-06: Save button and O'Brien survive POST and GET exactly (32.5079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OBrien'
+  - "O'Brien"
+  
+      at TestContext.<anonymous> (C:\KHNURE\ШІуПІ\lab03-m3\backend\tests\lr3-ai.test.ts:184:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OBrien',
+    expected: "O'Brien",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\KHNURE\ШІуПІ\lab03-m3\backend
+npm error workspace backend@1.0.0
+npm error location C:\KHNURE\ШІуПІ\lab03-m3\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx --test tests/*.test.ts

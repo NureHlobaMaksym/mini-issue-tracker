@@ -1,0 +1,84 @@
+$ docker run --name lr3integrationtg49vto6-coverage lr3integrationtg49vto6-test npm run coverage:backend
+
+> mini-issue-tracker@1.0.0 coverage:backend
+> npm run coverage --workspace backend
+
+
+> backend@1.0.0 coverage
+> c8 --all --src src --include "src/**/*.ts" --extension .ts --reporter=text-summary --reporter=json-summary --reporter=html node --import ./test-env.mjs --import tsx --test --test-concurrency=1 tests/*.test.ts tests-acceptance/*.test.ts tests-remaining/*.test.ts
+
+✔ S1 | login errors, real session, logout and replay of retired cookie (691.548557ms)
+ℹ Login errors 401, login and logout 200, old session 401 on identity, project and write. Registration session still valid.
+✔ S2 | guest and outsider cannot read or change private project, issue or comments (508.006403ms)
+ℹ 19 protected operations per identity. Guest 401, outsider 404, forged author 403. Owner read-back unchanged.
+✔ S3 | owner invitation, public preview, authenticated acceptance, single use and role limits (385.600899ms)
+ℹ Preview 200, unauthenticated acceptance 401, acceptance 200, reuse 410. Member writes allowed, owner actions 403, owner removal 409.
+✔ S4 | invite at registration, per-project membership and loss of access after removal (228.7192ms)
+ℹ Unshared project 404. Removal 200, assignee cleared, comment preserved. Valid session, direct project and issue access revoked.
+✔ F1 AC-03-07 | OPEN, priority alone, full PATCH and GET twice (466.355958ms)
+ℹ medium -> high -> low. HTTP 200 on both PATCH and GET. All seven other fields preserved.
+✔ F2 OPEN | assign, reassign, preserve on rename, reject non-member, clear (236.147167ms)
+✔ F3 CLOSED | editable, reassignable, commentable, terminal (231.588992ms)
+ℹ CLOSED owner -> member -> null saved. Repeat 200, both exit attempts 409. Issue and comment unchanged.
+✔ F4 T13 AC-07-03 | baseline BEFORE mixed PATCH, immediate read and SQLite restart (248.111233ms)
+ℹ 422 validation_error body.priority. Full issue, comments and project users equal before, after and after restart.
+✔ F5 AC-02-03/05 | issue path ID on seven routes, errors and state (311.1626ms)
+ℹ 7 routes. Missing 1 and 9007199254740991 -> 404. Eight invalid forms incl. 9007199254740992 -> 422 path.id. Existing 1 and 01 resolved.
+✔ P6 | README links the current guide and the guide lists the actual Nest operations (308.693112ms)
+ℹ Nest operations=34 guide rows=34 README link=true
+✔ P7 | interactive docs and the generated OpenAPI document are public (90.988298ms)
+ℹ /docs -> 200
+ℹ /docs/ -> 200
+ℹ /docs/json -> 200
+✔ P7 | check generated routes, query and path parameters, auth, schemas and real responses (489.246548ms)
+ℹ 34 live operations verified against generated paths. 42 actual responses checked with Ajv.
+✔ P8 | search #2 keeps the original issue after soft deletion, creation and restart (691.569757ms)
+ℹ before #2 expected id=2, actual ids=2
+ℹ after DELETE #2 expected id=2, actual ids=2
+ℹ after restart #2 expected id=2, actual ids=2
+✔ P8 | two projects, two sessions, repeated concurrent POST and restart (528.999197ms)
+ℹ Batch 1: 18 unique IDs. Both projects verified.
+ℹ Batch 2: 34 unique IDs. Both projects verified.
+ℹ Batch 3: 50 unique IDs. Both projects verified.
+ℹ Batch 4: 66 unique IDs. Both projects verified.
+ℹ Batch 5: 82 unique IDs. Both projects verified.
+✔ P10 | code points, no normalization, UTF-8 round trip after SQLite restart (532.064258ms)
+ℹ Title 2/3/120/121, description 2000/2001, comment 1000/1001. Full GET and restart preserved apostrophes, combining marks, emoji and edge spaces.
+✔ valid comments preserve text, order, strict author and length (385.79095ms)
+✔ missing issue, CLOSED allows comments (63.531254ms)
+✔ equal comment timestamps preserve id order and exact whitespace (57.438724ms)
+✔ minimal creation trims title and sets defaults (375.338253ms)
+✔ Unicode title boundary 2 (55.713081ms)
+✔ Unicode title boundary 3 (62.366623ms)
+✔ Unicode title boundary 120 (66.355572ms)
+✔ Unicode title boundary 121 (65.383185ms)
+✔ list and details, missing and invalid IDs (56.007838ms)
+✔ separate filters, AND, empty and invalid query (71.690658ms)
+✔ partial update, strict null and atomic validation (100.093419ms)
+✔ assign, reassign, preserve omission and unassign (65.514311ms)
+✔ complete status matrix and CLOSED editing (126.704256ms)
+✔ file persistence, idempotent init and failed PATCH across restart (80.020959ms)
+✔ forbidden properties, invalid JSON and validation precedence (77.266471ms)
+✔ Client pages: stable offsets, totals and literal search (83.118906ms)
+✔ creation validates description boundaries without storing rejected requests (55.614302ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (55.004994ms)
+✔ empty description clears only the description (60.01927ms)
+✔ invalid status bodies leave the entire issue unchanged (75.846946ms)
+✔ invalid creation priority stores no issue across restart (85.043902ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21000.040294
+
+=============================== Coverage summary ===============================
+Statements   : 96.48% ( 3214/3331 )
+Branches     : 79.45% ( 588/740 )
+Functions    : 95.27% ( 262/275 )
+Lines        : 96.48% ( 3214/3331 )
+================================================================================
+
+exit=0

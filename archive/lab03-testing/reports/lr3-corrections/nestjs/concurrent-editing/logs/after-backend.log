@@ -1,0 +1,6 @@
+UTC 2026-12-17T18:58:58.147+00:00
+Working directory: <TEMP>\nest
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3000 -e DATABASE_PATH=/tmp/lr3-synthetic.db -e ALLOWED_ORIGINS=http://127.0.0.1:52358 lr3-nest-8tavvd5z-fixed node backend/dist/server.js
+
+Exit code: 0
+UTC 2026-12-17T18:58:58.456+00:00

@@ -1,0 +1,12 @@
+Base 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+git apply --check + apply OK 5a20bfcafb18741e7638b55b07fd14388a7eeb30bae7946a530e769726f416a2  reports/lr3-corrections/nestjs/concurrent-editing/fix.patch
+Stage 3 automation + stage 4 tests-acceptance copied
+git apply --check + apply OK ac07dee525a47dc55569948b794f41c52cd67e30a4160bac093c7af6af9049a7  reports/lr3-corrections/nestjs/remaining-issues/patches/P8.patch
+git apply --check + apply OK f9edc4146747b9aac5c8bbf4c0236662add7ecee9ace3518da53219d4b680205  reports/lr3-corrections/nestjs/remaining-issues/patches/P9.patch
+git apply --check + apply OK 90753d5475f767a96faa9feb557f7398143b40e11ba2978bffa5a14d06d63719  reports/lr3-corrections/nestjs/remaining-issues/patches/P10.patch
+git apply --check + apply OK 47854f6d8e51798a359dcafdb7fe4d58c73ccf7c76a719b73406839c86bc5663  reports/lr3-corrections/nestjs/remaining-issues/patches/P6.patch
+git apply --check + apply OK ee686ec0cbedfb302a7108cda1e9978ca22fc351390ee011ec619764c2505a1a  reports/lr3-corrections/nestjs/remaining-issues/patches/P7.patch
+Stage 5 tests, storage check, browser scripts, docs copied
+Local heads and tags 17 SHA256 4801bf7ea97a77986c1cd61f5c1dad476c6002249eeaac841c7b528d0ae1a034
+--cached 244 SHA256 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+--others 189 SHA256 4581a6faa7404d28822cd5b8d940ad7d7c193bab2b9365f604aaf29accd038a7

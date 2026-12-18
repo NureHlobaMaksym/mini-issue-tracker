@@ -71,9 +71,14 @@ export const authService = {
   ) => {
     if (register && form.name.trim().length < FIELD_LIMITS.name.min)
       return "Вкажіть ім’я.";
+    if (register && [...form.name.trim()].length > FIELD_LIMITS.name.max)
+      return `Ім’я має містити не більше ${FIELD_LIMITS.name.max} символів.`;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       return "Вкажіть коректну електронну адресу.";
-    if (form.password.length < (register ? FIELD_LIMITS.password.min : 1))
+    const length = [...form.password].length;
+    if (length > FIELD_LIMITS.password.max)
+      return `Пароль має містити не більше ${FIELD_LIMITS.password.max} символів.`;
+    if (length < (register ? FIELD_LIMITS.password.min : 1))
       return register
         ? `Пароль має містити щонайменше ${FIELD_LIMITS.password.min} символів.`
         : "Введіть пароль.";

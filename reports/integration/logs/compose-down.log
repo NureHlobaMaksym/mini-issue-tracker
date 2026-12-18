@@ -1,0 +1,11 @@
+$ docker compose -p lr3integrationtg49vto6 down --volumes
+ Container lr3integrationtg49vto6-backend-1 Stopping 
+ Container lr3integrationtg49vto6-backend-1 Stopped 
+ Container lr3integrationtg49vto6-backend-1 Removing 
+ Container lr3integrationtg49vto6-backend-1 Removed 
+ Volume lr3integrationtg49vto6_tracker-data Removing 
+ Network lr3integrationtg49vto6_default Removing 
+ Volume lr3integrationtg49vto6_tracker-data Removed 
+ Network lr3integrationtg49vto6_default Removed 
+
+exit=0

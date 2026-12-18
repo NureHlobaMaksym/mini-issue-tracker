@@ -1,0 +1,90 @@
+UTC 2026-12-17T14:08:33.292+00:00
+Working directory: project root
+$ node --import tsx --test backend/tests-corrections/*.test.ts
+(node:28116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AC-02-05: issue ID in GET /issues/{id} (651.8701ms)
+ℹ id=1: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740991: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740992: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=-1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1.5: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=abc: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1e0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=+1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ created id=1: 200 {"id":1,"title":"Valid issue","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T14:08:34.678Z"}
+✔ AC-02-05: issue ID in PATCH /issues/{id} (27.8279ms)
+ℹ id=1: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740991: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740992: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=-1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1.5: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=abc: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1e0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=+1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ created id=1: 200 {"id":1,"title":"Updated title","description":"","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T14:08:34.706Z"}
+✔ AC-02-05: issue ID in PATCH /issues/{id}/status (23.1829ms)
+ℹ id=1: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740991: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740992: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=-1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1.5: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=abc: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1e0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=+1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ created id=1: 200 {"id":1,"title":"Valid issue","description":"","status":"IN_PROGRESS","priority":"medium","assignee_id":null,"created_at":"2026-12-17T14:08:34.731Z"}
+✔ AC-02-05: issue ID in GET /issues/{id}/comments (22.9301ms)
+ℹ id=1: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740991: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740992: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=-1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1.5: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=abc: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1e0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=+1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ created id=1: 200 []
+✔ AC-02-05: issue ID in POST /issues/{id}/comments (26.1229ms)
+ℹ id=1: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740991: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740992: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=-1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1.5: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=abc: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1e0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=+1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ created id=1: 201 {"id":1,"issue_id":1,"author_id":1,"text":"OK","created_at":"2026-12-17T14:08:34.781Z"}
+✔ AC-02-05: issue ID in GET /issues/{id}/comments/page (21.7403ms)
+ℹ id=1: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740991: 404 {"error":{"code":"issue_not_found","message":"Заявку не знайдено."}}
+ℹ id=9007199254740992: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=-1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1.5: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=abc: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=1e0: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ id=+1: 422 {"error":{"code":"validation_error","message":"ID має бути додатним цілим числом.","field":"path.id"}}
+ℹ created id=1: 200 {"items":[],"total":0}
+(node:34284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AC-03-07: priority-only PATCH persists medium -> high -> low (656.4359ms)
+ℹ GET /issues/1 before: {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"medium","assignee_id":2,"created_at":"2026-12-17T14:08:34.772Z"}
+ℹ PATCH /issues/1 priority=high: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T14:08:34.772Z"}
+ℹ GET /issues/1: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"high","assignee_id":2,"created_at":"2026-12-17T14:08:34.772Z"}
+ℹ PATCH /issues/1 priority=low: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"low","assignee_id":2,"created_at":"2026-12-17T14:08:34.772Z"}
+ℹ GET /issues/1: 200 {"id":1,"title":"Keep the title","description":"  Preserve these spaces  ","status":"OPEN","priority":"low","assignee_id":2,"created_at":"2026-12-17T14:08:34.772Z"}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1494.6301
+
+Exit code: 0
+UTC 2026-12-17T14:08:34.831+00:00

@@ -5,15 +5,12 @@
       v-model="workspace.draft.title"
       label="Назва"
       placeholder="Назва заявки"
-      :maxlength="limits.issueTitle.max"
       required
-      :minlength="limits.issueTitle.min"
       :disabled="workspace.saving"
     /><AppInput
       v-model="workspace.draft.description"
       label="Опис"
       multiline
-      :maxlength="limits.description"
       :rows="4"
       :disabled="workspace.saving"
     />

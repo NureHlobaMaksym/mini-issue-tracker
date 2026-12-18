@@ -21,7 +21,7 @@
       icon="Search"
       placeholder="Пошук заявок"
       :aria-label="'Пошук: ' + column.label"
-      :maxlength="limits.search"
+      :search-limit="limits.search"
       class="column-search"
     />
     <div class="column-scroll">

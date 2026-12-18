@@ -1,0 +1,39 @@
+UTC 2026-12-15T00:12:21.743Z
+HEAD 6f6007a460f350b74d2c0c37f854fd462266d36a
+cwd .
+command node --import tsx scripts/lr3/security-controls.cjs reports/lr3/security-logs/http-controls.json
+--- stdout and stderr ---
+(node:45400) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+T1 6f6007a460f350b74d2c0c37f854fd462266d36a backend tree 70eb9f36b5a4c621869add04b63bde5f58783d5f listening false
+POST 201 GET 200 1 Save button Save button
+POST 201 GET 200 2 O'Brien O'Brien
+synthetic author_id 1 201 no credentials
+synthetic author_id 2 201 no credentials
+V01 POST /issues 422 validation_error body.title unchanged true noInternalDetails true
+V02 POST /issues 422 validation_error body.description unchanged true noInternalDetails true
+V03 POST /issues/1/comments 422 validation_error body.text unchanged true noInternalDetails true
+V04 POST /issues 422 validation_error body.extra unchanged true noInternalDetails true
+V05 PATCH /issues/1 422 validation_error body.extra unchanged true noInternalDetails true
+V06 PATCH /issues/1/status 422 validation_error body.status unchanged true noInternalDetails true
+V07 POST /issues 422 validation_error body.priority unchanged true noInternalDetails true
+V08 PATCH /issues/1 422 validation_error body.assignee_id unchanged true noInternalDetails true
+V09 POST /issues/1/comments 422 validation_error body.author_id unchanged true noInternalDetails true
+V10 POST /issues/1/comments 422 validation_error body.author_id unchanged true noInternalDetails true
+V11 PATCH /issues/1 422 validation_error body.assignee_id unchanged true noInternalDetails true
+V12 PATCH /issues/1 422 validation_error body.priority unchanged true noInternalDetails true
+V13 POST /issues 422 validation_error body.description unchanged true noInternalDetails true
+V14 POST /issues 422 validation_error body unchanged true noInternalDetails true
+V15 POST /issues 422 validation_error body unchanged true noInternalDetails true
+V16 GET /issues?status=unknown 422 validation_error query.status unchanged true noInternalDetails true
+V17 GET /issues?priority=HIGH 422 validation_error query.priority unchanged true noInternalDetails true
+V18 GET /issues/9007199254740991 404 issue_not_found - unchanged true noInternalDetails true
+V19 GET /issues/9007199254740992 422 validation_error path.id unchanged true noInternalDetails true
+V20 PATCH /issues/1 422 validation_error body.assignee_id unchanged true noInternalDetails true
+V21 POST /issues 500 internal_error - unchanged true noInternalDetails true
+after lock POST 201
+exchanges 155 observations 21 cleaned true source unchanged true
+--- end ---
+exit 0
+UTC 2026-12-15T00:12:30.702Z
+All pre-existing tracked and non-ignored files unchanged.

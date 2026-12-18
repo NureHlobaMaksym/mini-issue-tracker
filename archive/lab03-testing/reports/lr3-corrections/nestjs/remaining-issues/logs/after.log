@@ -1,0 +1,316 @@
+UTC 2026-12-17T22:11:37.032+00:00
+$ python -u replay.py --repo <CLONE> --browser <CHROME> --phase after --export <OPENAPI>
+Verified input manifest SHA-256 fdf5cbf64fb9ee2de7dd69392511803b0566632b27006bbb69f4f29235ce9f81
+Verified test, fixture, configuration, tooling lock and patch.
+$ npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+added 4 packages in 1s
+Exit 0
+$ npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+added 15 packages in 1s
+Exit 0
+$ node node_modules/typescript/bin/tsc -p tsconfig.json
+
+Exit 0
+AFTER 90910cad0267ac2a63dc4e8c9caf1274a48dd907 node:24.12.0-bookworm@sha256:929c026d5a4e4a59685b3c1dbc1a8c3eb090aa95373d3a4fd668daa2493c8331
+Verified in container 1 files, batch SHA-256 90825153e7eba8f3e0e37fdc30cf022899a5568f69710c189d267e6f49495278
+$ docker exec <CID> git apply --no-index --check fix.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index fix.patch
+
+Exit 0
+Stage 3 hook d612ce77971ccaf44606afba35f7a75902690892f14cc6ce3582317b8afdb801
+Verified in container 4 files, batch SHA-256 4837cb20aea447cd76e2b8f7f338ce499c60c2461a4f42920db8e96bcc653db0
+Verified in container 6 files, batch SHA-256 bf51fca1a4299e8a6e4202dc8f7f29d573db7979049cdcd3e581c9fb60eb86cd
+$ docker exec <CID> git apply --no-index --check P8.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index P8.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index --check P9.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index P9.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index --check P10.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index P10.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index --check P6.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index P6.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index --check P7.patch
+
+Exit 0
+$ docker exec <CID> git apply --no-index P7.patch
+
+Exit 0
+$ docker exec <CID> node --version
+v24.12.0
+Exit 0
+$ docker exec <CID> npm --version
+11.6.2
+Exit 0
+$ docker exec <CID> npm ci --no-audit --no-fund --fetch-retries=2
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+
+added 278 packages in 47s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+Exit 0
+$ docker exec <CID> npm test
+
+> mini-issue-tracker@1.0.0 pretest
+> node scripts/ensure-env.mjs
+
+> mini-issue-tracker@1.0.0 test
+> npm test --workspace backend
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+✔ valid comments preserve text, order, strict author and length (325.012954ms)
+✔ missing issue, CLOSED allows comments (64.256211ms)
+✔ equal comment timestamps preserve id order and exact whitespace (58.180842ms)
+✔ minimal creation trims title and sets defaults (298.23306ms)
+✔ Unicode title boundary 2 (58.413956ms)
+✔ Unicode title boundary 3 (48.9249ms)
+✔ Unicode title boundary 120 (58.579753ms)
+✔ Unicode title boundary 121 (44.251646ms)
+✔ list and details, missing and invalid IDs (50.568499ms)
+✔ separate filters, AND, empty and invalid query (62.085816ms)
+✔ partial update, strict null and atomic validation (59.865292ms)
+✔ assign, reassign, preserve omission and unassign (48.845295ms)
+✔ complete status matrix and CLOSED editing (109.780059ms)
+✔ file persistence, idempotent init and failed PATCH across restart (76.928113ms)
+✔ forbidden properties, invalid JSON and validation precedence (57.949766ms)
+✔ Client pages: stable offsets, totals and literal search (176.36758ms)
+✔ creation validates description boundaries without storing rejected requests (92.666301ms)
+✔ equal issue timestamps preserve id order with separate and combined filters (67.387871ms)
+✔ empty description clears only the description (39.671214ms)
+✔ invalid status bodies leave the entire issue unchanged (51.219814ms)
+✔ invalid creation priority stores no issue across restart (71.360937ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2697.093044
+Exit 0
+Verified in container 11 files, batch SHA-256 7eb78c496fd79cd6a7cb4d8e31597049f7c95962dc551f9f37096f84b227c6a3
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-acceptance/functional.test.ts
+✔ F1 AC-03-07 | OPEN, priority alone, full PATCH and GET twice (357.925116ms)
+ℹ medium -> high -> low. HTTP 200 on both PATCH and GET. All seven other fields preserved.
+✔ F2 OPEN | assign, reassign, preserve on rename, reject non-member, clear (208.116589ms)
+✔ F3 CLOSED | editable, reassignable, commentable, terminal (163.462763ms)
+ℹ CLOSED owner -> member -> null saved. Repeat 200, both exit attempts 409. Issue and comment unchanged.
+✔ F4 T13 AC-07-03 | baseline BEFORE mixed PATCH, immediate read and SQLite restart (195.733785ms)
+ℹ 422 validation_error body.priority. Full issue, comments and project users equal before, after and after restart.
+✔ F5 AC-02-03/05 | issue path ID on seven routes, errors and state (234.743461ms)
+ℹ 7 routes. Missing 1 and 9007199254740991 -> 404. Eight invalid forms incl. 9007199254740992 -> 422 path.id. Existing 1 and 01 resolved.
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2096.327314
+Exit 0
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-acceptance/access.test.ts
+✔ S1 | login errors, real session, logout and replay of retired cookie (503.040719ms)
+ℹ Login errors 401, login and logout 200, old session 401 on identity, project and write. Registration session still valid.
+✔ S2 | guest and outsider cannot read or change private project, issue or comments (405.779461ms)
+ℹ 19 protected operations per identity. Guest 401, outsider 404, forged author 403. Owner read-back unchanged.
+✔ S3 | owner invitation, public preview, authenticated acceptance, single use and role limits (311.898327ms)
+ℹ Preview 200, unauthenticated acceptance 401, acceptance 200, reuse 410. Member writes allowed, owner actions 403, owner removal 409.
+✔ S4 | invite at registration, per-project membership and loss of access after removal (187.479283ms)
+ℹ Unshared project 404. Removal 200, assignee cleared, comment preserved. Valid session, direct project and issue access revoked.
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2282.802407
+Exit 0
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-remaining/numbering.test.ts tests-remaining/unicode.test.ts
+✔ P8 | search #2 keeps the original issue after soft deletion, creation and restart (377.058035ms)
+ℹ before #2 expected id=2, actual ids=2
+ℹ after DELETE #2 expected id=2, actual ids=2
+ℹ after restart #2 expected id=2, actual ids=2
+✔ P8 | two projects, two sessions, repeated concurrent POST and restart (393.047349ms)
+ℹ Batch 1: 18 unique IDs. Both projects verified.
+ℹ Batch 2: 34 unique IDs. Both projects verified.
+ℹ Batch 3: 50 unique IDs. Both projects verified.
+ℹ Batch 4: 66 unique IDs. Both projects verified.
+ℹ Batch 5: 82 unique IDs. Both projects verified.
+✔ P10 | code points, no normalization, UTF-8 round trip after SQLite restart (364.345319ms)
+ℹ Title 2/3/120/121, description 2000/2001, comment 1000/1001. Full GET and restart preserved apostrophes, combining marks, emoji and edge spaces.
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2824.988934
+Exit 0
+$ docker exec -w /project/backend <CID> node --import tsx --test --test-concurrency=1 --test-reporter=spec tests-remaining/contract.test.ts
+✔ P6 | README links the current guide and the guide lists the actual Nest operations (216.270107ms)
+ℹ Nest operations=34 guide rows=34 README link=true
+✔ P7 | interactive docs and the generated OpenAPI document are public (60.431616ms)
+ℹ /docs -> 200
+ℹ /docs/ -> 200
+ℹ /docs/json -> 200
+✔ P7 | check generated routes, query and path parameters, auth, schemas and real responses (326.521418ms)
+ℹ 34 live operations verified against generated paths. 42 actual responses checked with Ajv.
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1487.427388
+Exit 0
+$ docker exec <CID> npm run check
+
+> mini-issue-tracker@1.0.0 check
+> npm run check --workspaces
+
+> backend@1.0.0 check
+> tsc --noEmit && tsc -p tsconfig.tests.json
+
+> frontend@1.0.0 check
+> vue-tsc --noEmit
+Exit 0
+$ docker exec <CID> node backend/node_modules/typescript/bin/tsc -p backend/tests-acceptance/tsconfig.json
+
+Exit 0
+$ docker exec <CID> node backend/node_modules/typescript/bin/tsc -p backend/tests-remaining/tsconfig.json
+
+Exit 0
+$ docker exec <CID> npm run lint
+
+> mini-issue-tracker@1.0.0 lint
+> eslint backend frontend --max-warnings 0
+Exit 0
+$ docker exec <CID> npm run build
+
+> mini-issue-tracker@1.0.0 build
+> npm run build --workspaces
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+> backend@1.0.0 build
+> tsc
+
+> frontend@1.0.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1660 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-V1gRth8f.css   20.91 kB │ gzip:  5.29 kB
+dist/assets/index-CS8-WFH3.js   150.96 kB │ gzip: 51.54 kB
+✓ built in 1.80s
+Exit 0
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3000 -e DATABASE_PATH=/tmp/browser-5173.db -e ALLOWED_ORIGINS=http://127.0.0.1:63759 <CID> node backend/dist/server.js
+
+Exit 0
+$ docker exec -d -e API_TARGET=http://127.0.0.1:3000 <CID> node node_modules/vite/bin/vite.js preview frontend --host 0.0.0.0 --port 5173 --strictPort
+
+Exit 0
+Frontend 200. Anonymous /api/auth/me 401.
+$ node --test --test-concurrency=1 --test-reporter=spec concurrent.test.ts editing.test.ts
+✔ P1 NestJS: the owner's title and the invited member's description both persist (3106.3603ms)
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-17T22:13:39.163Z","display_number":1,"status":"OPEN"}
+✔ P1: cancel, no changes, both fields and clearing the description (5248.5639ms)
+ℹ PATCH requests after cancel, unmodified and reverted forms: 0
+✔ P1: reopening IN_PROGRESS, CLOSED editing and separate assignee/priority updates (3699.1564ms)
+ℹ Requested status IN_PROGRESS
+ℹ Requested status OPEN
+ℹ Requested status CLOSED
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12824.9762
+Exit 0
+$ docker exec -d -e API_HOST=127.0.0.1 -e API_PORT=3001 -e DATABASE_PATH=/tmp/browser-5174.db -e ALLOWED_ORIGINS=http://127.0.0.1:63760 <CID> node backend/dist/server.js
+
+Exit 0
+$ docker exec -d -e API_TARGET=http://127.0.0.1:3001 <CID> node node_modules/vite/bin/vite.js preview frontend --host 0.0.0.0 --port 5174 --strictPort
+
+Exit 0
+Frontend 200. Anonymous /api/auth/me 401.
+$ node --test --test-concurrency=1 --test-reporter=spec comments.test.ts unicode-ui.test.ts extensions.test.ts swagger.test.ts
+✔ P9 | open cards converge, preserve draft and do not duplicate replies (32440.5986ms)
+ℹ B open thread expected=1 actual=1
+ℹ A open thread expected=1 actual=1
+ℹ A open thread expected=22 actual=22
+ℹ B open thread expected=22 actual=22
+ℹ 22 distinct comments in server order in both contexts, including a full intervening page.
+✔ P10 | LR2 profile, project, search and registration match actual Zod limits (1651.4144ms)
+ℹ API accepted 80/500/500/120 code points, rejected +1. Registration password 7/128/129 -> 422/201/422.
+ℹ Registration form retained 80/80 and 128/128 code points.
+ℹ Full values from Vue matched API reads for profile and project.
+✔ P7 | Swagger UI loads local assets and executes GET /health through the proxy (1803.589ms)
+ℹ Swagger UI rendered 34 operations. GET /api/health 200. No third-party requests.
+✔ P10 | actual typing in create, edit and comment controls, validation and GET (3150.6684ms)
+ℹ Typed 120 code points, retained 120
+ℹ Typed 2001 code points, retained 2001
+ℹ Typed 2000 code points, retained 2000
+ℹ Typed 2 code points, retained 2
+ℹ Typed 121 code points, retained 121
+ℹ Typed 123 code points, retained 123
+ℹ Typed 2000 code points, retained 2000
+ℹ Typed 1001 code points, retained 1001
+ℹ Typed 1000 code points, retained 1000
+ℹ Three valid writes only. Exact cross-session GET for title, description and comment.
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40474.4184
+Exit 0
+Verified in container 1 files, batch SHA-256 d81e2bb7b80d6287403910752a5c0ee475bef7f01f522c0a0270a8f21a7cfbf2
+$ docker exec <CID> node storage.cjs /tmp/browser-5174.db
+Read-only SQLite: exact titles and descriptions on both created and edited issues, one matching comment with edge spaces and combining mark.
+Exit 0
+$ node -e require('@apidevtools/swagger-parser').validate('openapi.json').then(s=>console.log('Validated OpenAPI', s.openapi, 'paths', Object.keys(s.paths).length)).catch(e=>{console.error(e.message);process.exit(1)})
+Validated OpenAPI 3.0.3 paths 26
+Exit 0
+GET /api/docs/json SHA-256 1c0055183905cf7f8e826beeef688b2d40326ff0f02d20ea4befade9b3f7f747
+Removed disposable container
+Verified after on 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+
+Exit 0
+UTC 2026-12-17T22:14:37.471+00:00

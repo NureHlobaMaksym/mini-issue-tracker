@@ -1,0 +1,96 @@
+Branch = lab03-m3-fixed
+HEAD = bd4c77cf0c49df489782819b48cd8d5a549cad93
+Target git blob = f6f4f32755eb1b61238351c0aa6821eb3be51486
+T1 reference = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Worktree = ../lab03-m3-fixed
+cwd = .
+command = npm.cmd test --workspace backend
+UTC start = 2026-12-14T23:52:29.080Z
+Tests: SHA-256, LF and Git blobs verified before run. Isolated TEMP and TMP = m3-fail-t1-29fjlips
+--- stdout + stderr ---
+
+> backend@1.0.0 test
+> tsx --test tests/*.test.ts
+
+(node:13932) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T11: valid comments preserve text, order, strict author and length (672.3854ms)
+✔ T12: missing issue, CLOSED allows comments (30.9619ms)
+(node:9048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ T01: minimal creation trims title and sets defaults (654.0369ms)
+✔ T02: Unicode title boundary 2 (26.6956ms)
+✔ T02: Unicode title boundary 3 (29.9066ms)
+✔ T02: Unicode title boundary 120 (24.3541ms)
+✔ T02: Unicode title boundary 121 (23.5136ms)
+✔ T03: list and details, missing and invalid IDs (30.0277ms)
+✔ T04–T06: separate filters, AND, empty and invalid query (31.8669ms)
+✔ T07: partial update, strict null and atomic validation (28.6655ms)
+✔ T08: assign, reassign, preserve omission and unassign (36.3031ms)
+✔ T09–T10: complete status matrix and CLOSED editing (48.2988ms)
+✔ T13: file persistence, idempotent init and failed PATCH across restart (30.4823ms)
+✔ T14: forbidden properties, invalid JSON and validation precedence (20.8759ms)
+✔ Client pages: stable offsets, totals and literal search (45.6313ms)
+(node:29380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI-01: description boundaries and rejected writes (663.3108ms)
+✔ AI-02: two valid filters have an empty intersection (34.3397ms)
+✔ AI-03: equal timestamps use ascending IDs with filters (30.2696ms)
+✔ AI-04: invalid status bodies preserve the entire issue (32.1792ms)
+✔ AI-05: rejected HIGH creates no issue across restart (37.1554ms)
+✖ AI-06: Save button and O'Brien survive POST and GET exactly (27.081ms)
+✔ AI-07: unknown assignee prevents a valid priority change (27.4515ms)
+✔ AI-08: failed mixed PATCH preserves pre-request state across restart (34.5178ms)
+(node:28760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ S-01: normalized Unicode titles, defaults and rejected writes (664.5233ms)
+✔ S-02: missing issue and field-specific filter errors (33.2718ms)
+✔ S-03: CLOSED preserves title and assignee after each conflict (34.8088ms)
+✔ S-04: clearing description preserves every other field (26.3071ms)
+✔ S-05: each self-transition preserves the full stored issue (40.2962ms)
+✔ S-06: CLOSED comment lifecycle, missing issue and invalid author (36.5215ms)
+✔ S-07: raw comment length includes spaces and tied times use ID order (30.1401ms)
+✔ S-08: restart preserves the issue, comment and exact user directory (36.5307ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1807.3923
+
+✖ failing tests:
+
+test at tests\lr3-ai.test.ts:169:1
+✖ AI-06: Save button and O'Brien survive POST and GET exactly (27.081ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OBrien'
+  - "O'Brien"
+  
+      at TestContext.<anonymous> (C:\KHNURE\ШІуПІ\lab03-m3-fixed\backend\tests\lr3-ai.test.ts:184:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OBrien',
+    expected: "O'Brien",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\KHNURE\ШІуПІ\lab03-m3-fixed\backend
+npm error workspace backend@1.0.0
+npm error location C:\KHNURE\ШІуПІ\lab03-m3-fixed\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx --test tests/*.test.ts
+
+--- end ---
+exit = 1
+wall_ms = 2831.6532
+UTC end = 2026-12-14T23:52:31.912Z
+Test and target files verified after run. Remaining temporary SQLite directories = 0

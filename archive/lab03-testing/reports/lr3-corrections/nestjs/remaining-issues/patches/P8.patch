@@ -1,0 +1,14 @@
+diff --git a/backend/src/modules/issues/issue.repository.ts b/backend/src/modules/issues/issue.repository.ts
+index c755b61b81efad81a01a6bddec52cf8b67212a39..0a511af1ab264bb48b3ed2b875a5a47296da3653 100644
+--- a/backend/src/modules/issues/issue.repository.ts
++++ b/backend/src/modules/issues/issue.repository.ts
+@@ -9,7 +9,8 @@ import type { Issue } from "./interfaces/issue.interface.js";
+ @Injectable()
+ export class IssueRepository {
+   private ordinal(alias = "issue") {
+-    return `(SELECT COUNT(*) FROM issues previous WHERE previous.project_id=${alias}.project_id AND previous.deleted_at IS NULL AND (previous.created_at < ${alias}.created_at OR (previous.created_at=${alias}.created_at AND previous.id<=${alias}.id)))`;
++    // IDs increase on insert. Keep soft-deleted rows in their original project slots.
++    return `(SELECT COUNT(*) FROM issues previous WHERE previous.project_id=${alias}.project_id AND previous.id<=${alias}.id)`;
+   }
+   serialize(entity: IssueEntity, displayNumber: number): Issue {
+     const {

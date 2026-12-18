@@ -1,0 +1,78 @@
+UTC 2026-12-17T18:57:21.755+00:00
+Working directory: <TEMP>\tools
+$ node --test --test-concurrency=1 concurrent.test.ts
+✖ P1 NestJS: the owner's title and the invited member's description both persist (3015.4438ms)
+ℹ Browser 158.0.8127.108, explicit executable
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/register → 201
+ℹ A POST /api/auth/logout → 200
+ℹ A GET /api/auth/me → 401
+ℹ A POST /api/auth/login (Vue) → 200
+ℹ A GET /api/auth/me → 200
+ℹ A authenticated user_id=3
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/register → 201
+ℹ B POST /api/auth/logout → 200
+ℹ B GET /api/auth/me → 401
+ℹ B POST /api/auth/login (Vue) → 200
+ℹ B GET /api/auth/me → 200
+ℹ B authenticated user_id=4
+ℹ A POST /api/projects → 201
+ℹ B GET /api/projects/2 → 404
+ℹ A POST /api/projects/2/invitations → 201
+ℹ B POST /api/invitations/accept → 200
+ℹ A GET /api/auth/me → 200
+ℹ A GET /api/projects/2 → 200
+ℹ B GET /api/auth/me → 200
+ℹ B GET /api/projects/2 → 200
+ℹ Two distinct contexts, project_id=2, owner=3, member=4
+ℹ A POST /api/projects/2/issues {"title":"Original title","description":"Initial description","priority":"medium","assignee_id":null} → 201 {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:57:23.358Z"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:57:23.358Z"}
+ℹ B PATCH /api/issues/1 {"title":"Original title","description":"Description from B"} → 200 {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:57:23.358Z"}
+ℹ B GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Original title","description":"Description from B","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:57:23.358Z"}
+ℹ A PATCH /api/issues/1 {"title":"Title from A","description":"Initial description"} → 200 {"id":1,"display_number":1,"title":"Title from A","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:57:23.358Z"}
+ℹ Expected after A {"title":"Title from A","description":"Description from B","priority":"medium","assignee_id":null,"id":1,"created_at":"2026-12-17T18:57:23.358Z","display_number":1,"status":"OPEN"}
+ℹ A GET /api/issues/1 → 200
+ℹ Read issue {"id":1,"display_number":1,"title":"Title from A","description":"Initial description","status":"OPEN","priority":"medium","assignee_id":null,"created_at":"2026-12-17T18:57:23.358Z"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3414.81
+
+✖ failing tests:
+
+test at concurrent.test.ts:5:1
+✖ P1 NestJS: the owner's title and the invited member's description both persist (3015.4438ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      assignee_id: null,
+      created_at: '2026-12-17T18:57:23.358Z',
+  +   description: 'Initial description',
+  -   description: 'Description from B',
+      display_number: 1,
+      id: 1,
+      priority: 'medium',
+      status: 'OPEN',
+      title: 'Title from A'
+
+      at TestContext.<anonymous> (file:///<TEMP>/tools/concurrent.test.ts:29:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 1, display_number: 1, title: 'Title from A', description: 'Initial description', status: 'OPEN', priority: 'medium', assignee_id: null, created_at: '2026-12-17T18:57:23.358Z' },
+    expected: { title: 'Title from A', description: 'Description from B', priority: 'medium', assignee_id: null, id: 1, created_at: '2026-12-17T18:57:23.358Z', display_number: 1, status: 'OPEN' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+Exit code: 1
+UTC 2026-12-17T18:57:25.219+00:00

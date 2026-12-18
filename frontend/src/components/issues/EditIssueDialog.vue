@@ -9,8 +9,6 @@
       <AppInput
         v-model="draft.title"
         label="Назва"
-        :maxlength="limits.issueTitle.max"
-        :minlength="limits.issueTitle.min"
         required
         :disabled="saving"
       /><AppInput
@@ -18,7 +16,6 @@
         label="Опис"
         multiline
         :rows="5"
-        :maxlength="limits.description"
         :disabled="saving"
       />
       <div v-if="detailError" class="inline-error" role="alert">

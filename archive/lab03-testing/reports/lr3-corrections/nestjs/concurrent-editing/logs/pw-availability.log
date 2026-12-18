@@ -1,0 +1,8 @@
+UTC 2026-12-17T18:49:52.798+00:00
+Working directory: <TEMP>
+$ npm.cmd view playwright-core@1.65.2 version dist.integrity --registry=https://registry.npmjs.org --fetch-retries=0 --fetch-timeout=8000 --prefer-online
+version = '1.65.2'
+dist.integrity = 'sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA=='
+
+Exit code: 0
+UTC 2026-12-17T18:49:54.732+00:00

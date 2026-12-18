@@ -1,0 +1,39 @@
+2026-12-17T14:16:25.422060+00:00
+MATCH with baseline.log: branch, commits, files from HEAD, local branch and tag references, both diff checks.
+lab03-testing HEAD = lab03-verified^{commit} = 1874968560d755b503c2ea0b2582f063c41bf586
+R0 = b72512dc4ce1beafacfa08e7c57a44940c396a8f
+T1 = 6f6007a460f350b74d2c0c37f854fd462266d36a
+Tracked paths from HEAD = 244
+Working tree SHA-256 (ordered raw path, NUL, binary SHA-256 of file bytes) = 930c968eb80cd7e32c87ebce676c713d8b9873f3f389fe66c14175433f7b2710
+git show-ref --heads --tags (SHA-256 of UTF-8 output, trimmed) = 5b9a8e17bf0e7cf57f495252883212cafe710475a8d509b70a93fe1db6757368
+git diff --exit-code HEAD -- [exit 0]
+git diff --exit-code --cached HEAD -- [exit 0]
+Unchanged refs/heads: 10
+Unchanged refs/tags: 7
+
+Git object identity at HEAD
+R0 match 70eb9f36b5a4c621869add04b63bde5f58783d5f backend/src
+R0 match e2d7a490f4d31f20c04ba6306d9caaf82754180c frontend/src
+R0 match 2b04cbae47f6cee686418cc617a3256084e87711 .agents
+R0 match 418d55c562ba8f0da733e9891d5ecaabbee0df76 package-lock.json
+R0 match 50c0dacb37d5c0087292191436efa63188001844 backend/tests/comments.test.ts
+R0 match 9e5ba4491f47242635bcf80419c25aa281e15b6f backend/tests/context.ts
+R0 match 1b3a889ea9cfdb3074aff141ba706093159dc54d backend/tests/issues.test.ts
+T1 match 85d6395a8be21057b8f4ddac6b0b79fe9ecbd746 backend/tests
+Verified 18b68d0028cbd2b10a1af915d83a3b2de4e5e623 reports/lr3
+Verified f02be1e444b44205802feec7ac761b6cfa750496 reports/lr3/t-ai-draft.txt
+Verified af8ac13598fa31e8027a41e2cb741a18b339fbdc docs/traceability.csv
+
+Historical evidence checks only. No mutation or coverage runs.
+Patch matches git diff --full-index --binary against parent 4ac66ec0d9dae52235943e9c55fbfc88403a617a reports/lr3/fixes/m1-fix.patch
+Patch matches git diff --full-index --binary against parent 2bc711dd2d3a1106815dbe5d661101f69d97dbe9 reports/lr3/fixes/m3-fix.patch
+Patch matches git diff --full-index --binary against parent f454d6af025aafd8ec1be0c0c1dcff5af4975b63 reports/lr3/mutations/m1.patch
+Patch matches git diff --full-index --binary against parent ad2262a293bb752875956540d0b3ccbdbefc2329 reports/lr3/mutations/m2.patch
+Patch matches git diff --full-index --binary against parent bd4c77cf0c49df489782819b48cd8d5a549cad93 reports/lr3/mutations/m3.patch
+12/12 archived logs match logSha256 in reports/lr3/mutation-results.json.
+
+Stage 1 results
+Matches isolated control SHA-256 a0548935cb9ed67141173f6b6c2e3fedcd9de8a76ac7c71a68e5d1043b2cc052 backend/tests-corrections/priority.test.ts
+Matches isolated control SHA-256 0ce6b54e8dd5ca4e829bc9600a95add823b360d5239af6b6dd96537ea52cdb4d reports/lr3-corrections/sensitivity/priority-no-write.patch
+All 15 command logs checked. Only control-fail.log has exit 1.
+Untracked files restricted to backend/tests-corrections/, backend/tsconfig.corrections.json, docs/lab-03-addendum.md, reports/lr3-corrections/.

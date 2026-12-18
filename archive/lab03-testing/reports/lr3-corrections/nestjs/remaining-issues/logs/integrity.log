@@ -1,0 +1,66 @@
+LR3 / stage 5 / P6-P10 / 2026-12-17
+git version 2.52.0.windows.1, Python 3.12.10, Docker 29.4.1, host Node v24.12.0, Chrome 158.0.8127.108
+
+Before
+UTC 2026-12-17T21:52:07.472+00:00
+Branch lab03-testing HEAD = lab03-verified = 1874968560d755b503c2ea0b2582f063c41bf586
+lab02-final = 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Local heads and tags 17 SHA256 4801bf7ea97a77986c1cd61f5c1dad476c6002249eeaac841c7b528d0ae1a034
+--cached 244 SHA256 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+--others 164 SHA256 a3a3e15c54cef0fb0698bfe442f9b635070eb0605195c7cde5f6138b4997787a
+inputs.sha256 7 OK
+prior.sha256 79 OK
+
+$ git clone --no-checkout --no-hardlinks --no-tags --local . <CLONE>
+$ git -C <CLONE> -c core.autocrlf=false switch --detach 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Detached, initial porcelain status empty.
+$ git -C <CLONE> -c core.autocrlf=false apply --check <STAGE3>/fix.patch
+$ git -C <CLONE> -c core.autocrlf=false apply <STAGE3>/fix.patch
+Exact initial diff = stage 3 patch SHA-256 5a20bfcafb18741e7638b55b07fd14388a7eeb30bae7946a530e769726f416a2.
+Copied backend/tests-acceptance/ from stage 4, unchanged.
+Independent git archive, git apply --no-index --check and git apply --no-index:
+fix.patch, P8, P9, P10, P6, P7. All exited 0.
+25 patched files match independent export, new guide matches isolated clone.
+Final before/after replays verify the same test batches in clean, disposable containers.
+Both replay containers and the development container removed.
+
+Selected development diagnostics before the two final replays
+- Exploratory profile assumption (UTF-16 length) disproved by HTTP PATCH:
+  200 !== 422
+  Installed Zod 4.6.7 max(80) counted 80 emoji, rejected 81. Final tests first verify API limits.
+- OpenAPI format hint in the initial Ajv probe:
+  Error: unknown format "password" is used in schema at path "#/components/schemas/Register/properties/password"
+  Registered string format hint, retained password length and type checks.
+- Preliminary lint:
+  11:5  warning  Prop 'searchLimit' requires a default value to be set  vue/require-default-prop
+  Added default 0. No rules disabled. Final eslint --max-warnings 0 exited 0.
+No changes to the test files between the two recorded phases.
+Host paths and container identifiers replaced by placeholders. Repeated setup output,
+duplicate failure reports with stack traces, and trailing whitespace omitted.
+
+After
+UTC 2026-12-17T22:14:54.632+00:00
+Branch lab03-testing HEAD = lab03-verified = 1874968560d755b503c2ea0b2582f063c41bf586
+lab02-final = 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Local heads and tags 17 SHA256 4801bf7ea97a77986c1cd61f5c1dad476c6002249eeaac841c7b528d0ae1a034
+--cached 244 SHA256 130c45120b2f95526d89a0ea5b7695dedda6b40b61ac3b1e6aff1c0c0032bc78
+--others 164 SHA256 a3a3e15c54cef0fb0698bfe442f9b635070eb0605195c7cde5f6138b4997787a
+inputs.sha256 7 OK
+prior.sha256 79 OK
+MATCH. Previous tracked changes only (stage 2 patch checked byte-for-byte)
+frontend/src/hooks/use-workspace.ts
+frontend/src/services/issue.service.ts
+Main and lab02-final 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+R0 lab02-implemented b72512dc4ce1beafacfa08e7c57a44940c396a8f
+No staged changes in lab03-testing. git diff --check and git diff --cached --check both 0.
+Aggregate = SHA256(sorted Git path bytes + NUL + raw SHA256 of working file bytes, concatenated).
+Git ls-files -z --cached and --others --exclude-standard, excluding only remaining-issues/.
+Refs = SHA256(trimmed UTF-8 output of git for-each-ref --format="%(refname) %(objectname)" refs/heads refs/tags).
+inputs.sha256 and prior.sha256 in the snapshots refer to stage 3.
+
+Stage 5 SHA-256
+5bbf41063d37b332c36622458d86ccd67c13adb77d9edc85a8b6bd046b4b3cb2  replay.py
+fdf5cbf64fb9ee2de7dd69392511803b0566632b27006bbb69f4f29235ce9f81  inputs.sha256
+57f79a207eecd2095e66f8726a6c09018565a071cc3a9cead33c57fab1c38510  logs/before.log
+46a08dcb546d9445d0b9d082c394cd463ca5581bcd1a059a9e2f01ba9becc274  logs/after.log
+1c0055183905cf7f8e826beeef688b2d40326ff0f02d20ea4befade9b3f7f747  docs/openapi.json

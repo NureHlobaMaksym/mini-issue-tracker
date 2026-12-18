@@ -1,0 +1,8 @@
+2026-12-17T18:59:53.477+00:00
+Both temporary detached clones at 90910cad0267ac2a63dc4e8c9caf1274a48dd907
+Tracked changes after applying fix.patch in second clone:
+19	9	frontend/src/hooks/use-workspace.ts
+SHA-256 5a20bfcafb18741e7638b55b07fd14388a7eeb30bae7946a530e769726f416a2  fix.patch
+SHA-256 d612ce77971ccaf44606afba35f7a75902690892f14cc6ce3582317b8afdb801  frontend/src/hooks/use-workspace.ts
+Git diff identical in primary and clean clone. Patched file matches running fixed container byte-for-byte. Test and fixture hashes match before/after.
+SHA-256 9d519ac0d790297c9518ed8350d5a9e9f29044ef54be2ed9d669303a49eb18ff  package-lock.json (Git archive base, unchanged, checked in both app containers)

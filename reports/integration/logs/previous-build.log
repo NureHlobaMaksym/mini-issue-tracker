@@ -1,0 +1,11 @@
+$ docker exec -w /old lr3-ci-tg49vto6 npm run build --workspace backend
+
+> backend@1.0.0 prebuild
+> node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> backend@1.0.0 build
+> tsc
+
+
+exit=0

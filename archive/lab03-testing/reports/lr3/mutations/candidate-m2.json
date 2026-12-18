@@ -1,0 +1,695 @@
+{
+  "scenario": "m2",
+  "phase": "candidate",
+  "base": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+  "head": "b72512dc4ce1beafacfa08e7c57a44940c396a8f",
+  "branch": "lab03-m2",
+  "worktree": "lab03-m2",
+  "changed": [
+    "backend/src/modules/issues/issue.controller.ts",
+    "backend/src/modules/issues/issue.service.ts"
+  ],
+  "sha256": {
+    "backend/src/modules/issues/issue.controller.ts": "94886f0b8e509307fbe98e9e7c0f3e629168ec434696d18c2df8ed0bba786308",
+    "backend/src/modules/issues/issue.service.ts": "d5d51a74d7b15742ded00c5d8957f0b322fbd5190afe620b3caa082a135cd044",
+    "backend/dist/modules/issues/issue.controller.js": "ee1c7517d4499841ac965477ac3c7c0648bcd58a0b91de90897030e17b262005",
+    "backend/dist/modules/issues/issue.service.js": "99c2417dd87b13879c34471d7607c8bf539589a4a686368313de668b7ae740d7",
+    "backend/dist/app.js": "dabc904c1c80d88d26801f2d2d810773d2933786996fb2f10437544138c0e94a",
+    "package-lock.json": "10d5e630a7019375de4043344325544f1796b08a8603dab14e93cb45358daeac"
+  },
+  "started": "2026-12-14T23:05:28.203Z",
+  "node": "v24.12.0",
+  "sqlite": "3.50.4",
+  "transport": "Fastify.inject",
+  "exchanges": [
+    {
+      "step": "create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Priority control",
+          "priority": "medium"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "147",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:05:28.903Z"
+        }
+      }
+    },
+    {
+      "step": "assign",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "assignee_id": 1
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "144",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:05:28.903Z"
+        }
+      }
+    },
+    {
+      "step": "before",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "144",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:05:28.903Z"
+        }
+      }
+    },
+    {
+      "step": "mixed",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/1",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 999
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "117",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Невідомий користувач.",
+            "field": "body.assignee_id"
+          }
+        }
+      }
+    },
+    {
+      "step": "after",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "142",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "high",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:05:28.903Z"
+        }
+      }
+    },
+    {
+      "step": "other.create",
+      "request": {
+        "method": "POST",
+        "url": "/issues",
+        "payload": {
+          "title": "Unaffected issue"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "147",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "invalid.priority",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "title": "New title",
+          "priority": "urgent"
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "133",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\"",
+            "field": "body.priority"
+          }
+        }
+      }
+    },
+    {
+      "step": "invalid.priority.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "147",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "invalid.assignee",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "assignee_id": 3
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "117",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Невідомий користувач.",
+            "field": "body.assignee_id"
+          }
+        }
+      }
+    },
+    {
+      "step": "invalid.assignee.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "147",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "string.assignee",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "priority": "high",
+          "assignee_id": "1"
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "124",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Invalid input: expected number, received string",
+            "field": "body.assignee_id"
+          }
+        }
+      }
+    },
+    {
+      "step": "string.assignee.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "147",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "extra.field",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 999,
+          "extra": true
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "117",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Невідомий користувач.",
+            "field": "body.assignee_id"
+          }
+        }
+      }
+    },
+    {
+      "step": "extra.field.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "147",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "medium",
+          "assignee_id": null,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "valid.pair",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "priority": "low",
+          "assignee_id": 2
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "141",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "low",
+          "assignee_id": 2,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "valid.pair.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "141",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "OPEN",
+          "priority": "low",
+          "assignee_id": 2,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "close",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2/status",
+        "payload": {
+          "status": "CLOSED"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "143",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "low",
+          "assignee_id": 2,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "closed.invalid",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 999
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "117",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Невідомий користувач.",
+            "field": "body.assignee_id"
+          }
+        }
+      }
+    },
+    {
+      "step": "closed.invalid.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "143",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "low",
+          "assignee_id": 2,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "closed.valid",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/2",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 1
+        }
+      },
+      "response": {
+        "statusCode": 409,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "113",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "state_conflict",
+            "message": "Закриту заявку не можна редагувати."
+          }
+        }
+      }
+    },
+    {
+      "step": "closed.valid.get",
+      "request": {
+        "method": "GET",
+        "url": "/issues/2"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "143",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 2,
+          "title": "Unaffected issue",
+          "description": "",
+          "status": "CLOSED",
+          "priority": "low",
+          "assignee_id": 2,
+          "created_at": "2026-12-14T23:05:28.915Z"
+        }
+      }
+    },
+    {
+      "step": "missing.invalid",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/999",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 999
+        }
+      },
+      "response": {
+        "statusCode": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "117",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "validation_error",
+            "message": "Невідомий користувач.",
+            "field": "body.assignee_id"
+          }
+        }
+      }
+    },
+    {
+      "step": "missing.valid",
+      "request": {
+        "method": "PATCH",
+        "url": "/issues/999",
+        "payload": {
+          "priority": "high",
+          "assignee_id": 1
+        }
+      },
+      "response": {
+        "statusCode": 404,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "84",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "error": {
+            "code": "issue_not_found",
+            "message": "Заявку не знайдено."
+          }
+        }
+      }
+    },
+    {
+      "step": "target.final",
+      "request": {
+        "method": "GET",
+        "url": "/issues/1"
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "142",
+          "date": "Mon, 14 Dec 2026 23:05:28 GMT",
+          "connection": "keep-alive"
+        },
+        "body": {
+          "id": 1,
+          "title": "Priority control",
+          "description": "",
+          "status": "OPEN",
+          "priority": "high",
+          "assignee_id": 1,
+          "created_at": "2026-12-14T23:05:28.903Z"
+        }
+      }
+    }
+  ],
+  "database": "lr3-control-7HTc7e/control.db",
+  "ready": true,
+  "listening": false,
+  "observed": {
+    "before": {
+      "id": 1,
+      "title": "Priority control",
+      "description": "",
+      "status": "OPEN",
+      "priority": "medium",
+      "assignee_id": 1,
+      "created_at": "2026-12-14T23:05:28.903Z"
+    },
+    "statusCode": 422,
+    "after": {
+      "id": 1,
+      "title": "Priority control",
+      "description": "",
+      "status": "OPEN",
+      "priority": "high",
+      "assignee_id": 1,
+      "created_at": "2026-12-14T23:05:28.903Z"
+    },
+    "persisted": {
+      "id": 1,
+      "title": "Priority control",
+      "description": "",
+      "status": "OPEN",
+      "priority": "high",
+      "assignee_id": 1,
+      "created_at": "2026-12-14T23:05:28.903Z"
+    }
+  },
+  "passed": true,
+  "cleaned": true,
+  "finished": "2026-12-14T23:05:28.929Z"
+}

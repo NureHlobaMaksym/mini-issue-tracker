@@ -1,0 +1,82 @@
+UTC 2026-12-17T18:49:54.733+00:00
+Working directory: <TEMP>\nest
+$ npm.cmd ci --no-audit --no-fund --prefer-offline
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.468.0: Package deprecated. Please use @lucide/vue instead.
+npm warn cleanup Failed to remove some directories [
+npm warn cleanup   [
+npm warn cleanup     '\\\\?\\<TEMP>\\nest\\node_modules',
+npm warn cleanup     [Error: EPERM: operation not permitted, rmdir '<TEMP>\nest\node_modules\fast-json-stringify\node_modules\ajv\node_modules'] {
+npm warn cleanup       errno: -4048,
+npm warn cleanup       code: 'EPERM',
+npm warn cleanup       syscall: 'rmdir',
+npm warn cleanup       path: '<TEMP>\\nest\\node_modules\\fast-json-stringify\\node_modules\\ajv\\node_modules'
+npm warn cleanup     }
+npm warn cleanup   ],
+npm warn cleanup   [
+npm warn cleanup     '\\\\?\\<TEMP>\\nest\\node_modules\\fast-json-stringify\\node_modules',
+npm warn cleanup     [Error: EPERM: operation not permitted, rmdir '<TEMP>\nest\node_modules\fast-json-stringify\node_modules\ajv\lib'] {
+npm warn cleanup       errno: -4048,
+npm warn cleanup       code: 'EPERM',
+npm warn cleanup       syscall: 'rmdir',
+npm warn cleanup       path: '<TEMP>\\nest\\node_modules\\fast-json-stringify\\node_modules\\ajv\\lib'
+npm warn cleanup     }
+npm warn cleanup   ]
+npm warn cleanup ]
+npm error code 1
+npm error path <TEMP>\nest\node_modules\better-sqlite3
+npm error command failed
+npm error command <WINDOWS>\system32\cmd.exe /d /s /c node-gyp rebuild
+npm error gyp info it worked if it ends with ok
+npm error gyp info using node-gyp@11.4.2
+npm error gyp info using node@24.12.0 | win32 | x64
+npm error gyp info find Python using Python version 3.12.10 found at "<PROFILE>\AppData\Local\Programs\Python\Python312\python.exe"
+npm error gyp http GET https://nodejs.org/download/release/v24.12.0/node-v24.12.0-headers.tar.gz
+npm error gyp http 200 https://nodejs.org/download/release/v24.12.0/node-v24.12.0-headers.tar.gz
+npm error gyp http GET https://nodejs.org/download/release/v24.12.0/SHASUMS256.txt
+npm error gyp http GET https://nodejs.org/download/release/v24.12.0/win-x64/node.lib
+npm error gyp http 200 https://nodejs.org/download/release/v24.12.0/SHASUMS256.txt
+npm error gyp http 200 https://nodejs.org/download/release/v24.12.0/win-x64/node.lib
+npm error gyp ERR! find VS
+npm error gyp ERR! find VS msvs_version not set from command line or npm config
+npm error gyp ERR! find VS VCINSTALLDIR not set, not running in VS Command Prompt
+npm error gyp ERR! find VS could not use PowerShell to find Visual Studio 2017 or newer, try re-running with '--loglevel silly' for more details.
+npm error gyp ERR! find VS
+npm error gyp ERR! find VS Failure details: undefined
+npm error gyp ERR! find VS unknown version "undefined" found at "<PROGRAMS>\Microsoft Visual Studio\18\Community"
+npm error gyp ERR! find VS unknown version "undefined" found at "<PROGRAMS>\Microsoft SQL Server Management Studio 22\Release"
+npm error gyp ERR! find VS checking VS2022 (17.14.38010.16) found at:
+npm error gyp ERR! find VS "<PROGRAMS>\Microsoft Visual Studio\2022\Community"
+npm error gyp ERR! find VS - found "Visual Studio C++ core features"
+npm error gyp ERR! find VS - missing any VC++ toolset
+npm error gyp ERR! find VS could not find a version of Visual Studio 2017 or newer to use
+npm error gyp ERR! find VS not looking for VS2017 as it is only supported up to Node.js 21
+npm error gyp ERR! find VS not looking for VS2017 as it is only supported up to Node.js 21
+npm error gyp ERR! find VS not looking for VS2017 as it is only supported up to Node.js 21
+npm error gyp ERR! find VS not looking for VS2015 as it is only supported up to Node.js 18
+npm error gyp ERR! find VS not looking for VS2013 as it is only supported up to Node.js 8
+npm error gyp ERR! find VS
+npm error gyp ERR! find VS **************************************************************
+npm error gyp ERR! find VS You need to install the latest version of Visual Studio
+npm error gyp ERR! find VS including the "Desktop development with C++" workload.
+npm error gyp ERR! find VS For more information consult the documentation at:
+npm error gyp ERR! find VS https://github.com/nodejs/node-gyp#on-windows
+npm error gyp ERR! find VS **************************************************************
+npm error gyp ERR! find VS
+npm error gyp ERR! configure error
+npm error gyp ERR! stack Error: Could not find any Visual Studio installation to use
+npm error gyp ERR! stack at VisualStudioFinder.fail (<PROGRAMS>\nodejs\node_modules\npm\node_modules\node-gyp\lib\find-visualstudio.js:118:11)
+npm error gyp ERR! stack at VisualStudioFinder.findVisualStudio (<PROGRAMS>\nodejs\node_modules\npm\node_modules\node-gyp\lib\find-visualstudio.js:74:17)
+npm error gyp ERR! stack at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+npm error gyp ERR! stack at async createBuildDir (<PROGRAMS>\nodejs\node_modules\npm\node_modules\node-gyp\lib\configure.js:112:18)
+npm error gyp ERR! stack at async run (<PROGRAMS>\nodejs\node_modules\npm\node_modules\node-gyp\bin\node-gyp.js:81:18)
+npm error gyp ERR! System Windows_NT 10.0.26300
+npm error gyp ERR! command "<PROGRAMS>\\nodejs\\node.exe" "<PROGRAMS>\\nodejs\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js" "rebuild"
+npm error gyp ERR! cwd <TEMP>\nest\node_modules\better-sqlite3
+npm error gyp ERR! node -v v24.12.0
+npm error gyp ERR! node-gyp -v v11.4.2
+npm error gyp ERR! not ok
+npm error A complete log of this run can be found in: <PROFILE>\AppData\Local\npm-cache\_logs\2026-12-17T18_49_55_139Z-debug-0.log
+
+Exit code: 1
+UTC 2026-12-17T18:50:20.861+00:00
